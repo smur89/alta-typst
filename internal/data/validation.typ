@@ -12,7 +12,7 @@
 #import "canonical.typ": _preference-tables
 #import "sections.typ": _section-specs
 #import "../util/dates.typ": _check-date-template, _date-format-aliases
-#import "../util/values.typ": _placeholder-re, _present-str
+#import "../util/values.typ": _lang-re, _placeholder-re, _present-str
 
 // `link-contact-info` channels: checked here, resolved per channel in
 // `data/contacts.typ`.
@@ -211,8 +211,6 @@
     )
   }
 }
-
-#let _lang-re = regex("^[a-z]{2,3}$")
 
 #let _label-rules = (
   // Deprecated (#239), and merged into the preference's icons by

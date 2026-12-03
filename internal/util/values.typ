@@ -20,6 +20,10 @@
 // placeholders are rejected by `_validate-labels`.
 #let _placeholder-re = regex("\{(\w+)\}")
 
+// A language code as Typst's `text.lang` takes it: ISO 639, two or
+// three lowercase letters.
+#let _lang-re = regex("^[a-z]{2,3}$")
+
 #let _fill-template(template, values) = template.replace(
   _placeholder-re,
   m => values.at(m.captures.first()),

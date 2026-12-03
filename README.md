@@ -22,7 +22,7 @@
 - **A Typst template.** Themes for the look, Typst's own `set` and `show` rules for the rest: the page, the font, the language, any part of the CV.
 - **Any layout.** Two columns at any ratio, any section in either column, or a single column for applicant-tracking systems (ATS).
 - **A rich header.** A photo, a contact bar with icons for common networks, and an optional QR code to your homepage for printed copies.
-- **Every string translatable**, month names included. The labels follow `set text(lang: ..)`, with English and [Irish](internal/data/labels-ga.toml) built in.
+- **Every string translatable**, month names included. The labels follow `set text(lang: ..)`, or a `resume.json`'s `meta.language`, with English and [Irish](internal/data/labels-ga.toml) built in.
 - **Print- and archive-ready.** PDF metadata comes from your data, and the output compiles as PDF/A and PDF/UA-1.
 
 The full example, every section in use, over two pages ([source](https://github.com/smur89/alta-typst/blob/v1.10.0/examples/example-full.typ) <!-- x-release-please-version -->, [PDF](examples/example_full.pdf)):
@@ -162,7 +162,7 @@ The contact bar shows `basics.email`, `phone`, `location`, `url` and `profiles`,
 
 ### Labels and language
 
-Every string the template prints is a label, and the labels follow the document's language, set with Typst's own rule after the show line: `#set text(lang: "ga")`. The language also drives hyphenation, smart quotes and the PDF's language tag. English and Irish are built in ([a CV in Irish](https://github.com/smur89/alta-typst/blob/v1.10.0/examples/example-ga.typ) <!-- x-release-please-version -->); any other language keeps the English labels. Override any of them for the whole document with the template's `labels`:
+Every string the template prints is a label, and the labels follow the document's language, set with Typst's own rule after the show line: `#set text(lang: "ga")`. A CV whose `meta.language` names its language (`"ga"`) is drawn in it when you haven't set one. The language also drives hyphenation, smart quotes and the PDF's language tag. English and Irish are built in ([a CV in Irish](https://github.com/smur89/alta-typst/blob/v1.10.0/examples/example-ga.typ) <!-- x-release-please-version -->); any other language keeps the English labels. Override any of them for the whole document with the template's `labels`:
 
 ```typst
 #show: altacv.with(labels: (

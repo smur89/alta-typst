@@ -8,7 +8,7 @@
 #import "../util/fields.typ": (
   _array-or-empty, _dict-or-empty, _field, _string-at,
 )
-#import "../util/values.typ": _present, _round-half
+#import "../util/values.typ": _lang-re, _present, _round-half
 
 // A `references[]` entry's flag: only a real boolean counts, so a
 // stray `"yes"` doesn't hide a quote. Rendering reads it kebab-case
@@ -270,6 +270,21 @@
     } else { item })
     .filter(_present)
     .dedup()
+}
+
+// A CV's `meta.language` (BCP 47, JSON Resume 1.8.0) as `set text(..)`
+// takes it (`adapter.language`), a script subtag skipped; `none` for a
+// missing tag or one whose language isn't two or three letters.
+#let _cv-language(cv) = {
+  let tag = _string-at(
+    _dict-or-empty(_dict-or-empty(cv).at("meta", default: none)),
+    "language",
+  )
+  if tag == none { return none }
+  let (lang, ..rest) = lower(tag.trim()).split("-")
+  if lang.match(_lang-re) == none { return none }
+  let region = rest.find(part => part.match(regex("^[a-z]{2}$")) != none)
+  (lang: lang, region: region)
 }
 
 // Names as the publication owners are matched: trimmed, lowercased;

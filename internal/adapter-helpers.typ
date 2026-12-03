@@ -10,8 +10,8 @@
 #import "data/canonical.typ": _markdown-cv
 #import "data/contacts.typ": _contact-rows, _linked-contacts
 #import "data/cv.typ": (
-  _altacv, _entry-skills, _entry-type, _language-rating, _location-parts,
-  _type-groups, _work-title, _work-type,
+  _altacv, _cv-language, _entry-skills, _entry-type, _language-rating,
+  _location-parts, _type-groups, _work-title, _work-type,
 )
 #import "data/cv-checks.typ": (
   _check-basics-location, _check-location, _location-text-rule,
@@ -202,6 +202,21 @@
 /// - groups (array): The CV's top-level `skills`.
 /// -> array
 #let entry-skills(entry, groups) = _entry-skills(entry, groups)
+
+/// The language `alta()` draws `cv` in, for `set text(..)`: its
+/// `meta.language` (`"pt-BR"` is `(lang: "pt", region: "br")`) while
+/// the document's language is still Typst's default, English with no
+/// region, so any other `set text(lang: ..)` wins; else `(:)`, which
+/// sets nothing. Call it in `context`.
+///
+/// - cv (dictionary): The CV.
+/// -> dictionary
+#let language(cv) = {
+  let cv-language = if text.lang == "en" and text.region == none {
+    _cv-language(cv)
+  }
+  if cv-language == none { (:) } else { cv-language }
+}
 
 /// A `work[]` entry's title as `alta()` prints it: its `position`, or
 /// `label` for a career break (`type: "career-break"`).

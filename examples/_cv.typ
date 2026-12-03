@@ -40,6 +40,8 @@
 // so do the language fluencies, which the template maps to rating
 // dots.
 #let _ga = (
+  // Picks the package's Irish labels, months and hyphenation.
+  meta: (language: "ga"),
   basics: (
     label: "Innealtóir Bogearraí Sinsearach",
     summary: [

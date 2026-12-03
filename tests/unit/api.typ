@@ -49,6 +49,7 @@
     "format-date",
     "group-by-type",
     "labels",
+    "language",
     "location-parts",
     "markdown",
     "preferences",
