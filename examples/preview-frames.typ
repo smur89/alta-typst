@@ -29,13 +29,7 @@
 #import "../lib.typ": alta, altacv, cv-footer, maps-providers, tag, themes
 #import "_cv.typ": cv, in-irish, no-image
 
-// Frames 4, 8 and 12 render in Irish: `set text(lang: "ga")` picks the
-// package's Irish labels, with the CV's content translated to match
-// (`in-irish`), to demonstrate localisation.
-#let in-ga(body) = {
-  set text(lang: "ga")
-  body
-}
+// Frames 4, 8 and 12 render in Irish (`in-irish`).
 
 // Baseline preferences the per-frame overrides patch on top of. A
 // richer-than-defaults setup (ISO short-date, OSM maps, CEFR-style
@@ -79,7 +73,7 @@
 }
 
 // Each frame is `(cv: …, theme: …, prefs: …)`, with `wrap` (rules
-// around its template: `restyled`, `in-ga`) where it sets one. Frames using
+// around its template: `restyled`) where it sets one. Frames using
 // `no-image(cv)` drop the photo; frames using `cv`, or
 // `in-irish(cv)` (the content in Irish), keep it. Dict
 // spread (`base + (key: value)`) is Typst's equivalent of Scala's
@@ -168,8 +162,7 @@
   // on the right — the flipped twin of frame 6's QR layout, exercising
   // the same feature under `photo-position: left`. Section columns
   // swap emphasis (compact / support blocks lead, work and volunteer
-  // move right). In Irish: the headings, months and footer
-  // (`in-ga`) and the content (`in-irish`).
+  // move right). In Irish (`in-irish`).
   (
     cv: in-irish(cv),
     theme: themes.crimson,
@@ -188,7 +181,6 @@
         ),
         right-column-sections: ("work", "volunteer"),
       ),
-    wrap: in-ga,
   ),
 
   // ── Frame 5 ─ bauhaus + no image + centred + equal columns ──────
@@ -285,8 +277,7 @@
   // A second single column (`column-ratio: 1`), this one under a
   // rounded photo on the left, led by education, with body text
   // justified to both edges.
-  // In Irish: the headings, months and footer (`in-ga`) and
-  // the content (`in-irish`).
+  // In Irish (`in-irish`).
   (
     cv: in-irish(cv),
     theme: themes.teal,
@@ -298,10 +289,10 @@
         left-column-sections: ("education", "work", "projects"),
         right-column-sections: ("skills", "languages"),
       ),
-    wrap: body => in-ga({
+    wrap: body => {
       set par(justify: true)
       body
-    }),
+    },
   ),
 
   // ── Frame 9 ─ catppuccin + no image + right-aligned + narrow panel left
@@ -395,8 +386,7 @@
   // A larger photo (`photo-size: 8em`) on the right, the contact
   // bar set up for paper (unlinked, profiles printed as URLs,
   // `github.com/…`, in place of usernames), with volunteer leading the main column (`column-ratio: 0.62`).
-  // In Irish: the headings, months and footer (`in-ga`) and
-  // the content (`in-irish`).
+  // In Irish (`in-irish`).
   (
     cv: in-irish(cv),
     theme: themes.navy,
@@ -422,7 +412,6 @@
           "interests",
         ),
       ),
-    wrap: in-ga,
   ),
 )
 

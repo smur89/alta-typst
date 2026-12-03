@@ -23,6 +23,7 @@
 #import "footers.typ": _cv-details, _footer-rule
 #import "../sections/footer.typ": _footer
 #import "../adapter/json-resume.typ": _resume
+#import "adapter-helpers.typ": language
 
 // The merged options, the read CV and the `ctx` every renderer takes
 // with its data, in `context`: the labels follow `text.lang`, under
@@ -60,6 +61,13 @@
     ctx: ctx,
     details: _cv-details(cv, labels),
   )
+}
+
+// `body` in the CV's language (`adapter.language`), so the labels,
+// dates and hyphenation follow it.
+#let _in-cv-language(cv, body) = context {
+  set text(..language(cv))
+  body
 }
 
 // What `alta()` leaves for the content after it, in both forms: the
@@ -178,12 +186,12 @@
   context {
     let scope = here()
     show <alta-internal-footer>: _footer-rule(built, labels, scope)
-    show <alta-internal-cv>: it => _alta-content(
+    show <alta-internal-cv>: it => _in-cv-language(it.value.cv, _alta-content(
       it.value.cv,
       scope,
       labels: it.value.labels,
       preferences: it.value.preferences,
-    )
+    ))
     body
   }
 }
@@ -218,11 +226,11 @@
   // (standalone's `set page` would fail inside a container) and ends
   // where the template's scope does. Without the template the metadata
   // renders nothing.
-  [#_alta-standalone(
+  [#_in-cv-language(cv, _alta-standalone(
     cv,
     labels: labels,
     preferences: preferences,
-  )<alta-internal-standalone>]
+  ))<alta-internal-standalone>]
   [#metadata((
     cv: cv,
     labels: labels,

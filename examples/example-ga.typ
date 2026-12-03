@@ -1,4 +1,4 @@
-// A CV in Irish. `set text(lang: "ga")` picks the package's Irish
+// A CV in Irish. Its `meta.language: "ga"` picks the package's Irish
 // labels (`internal/data/labels-ga.toml`): the section headings, the
 // "I láthair" suffix for open-ended date ranges and abbreviated Irish
 // month names. The content is in Irish too, so the document reads
@@ -10,6 +10,7 @@
 #import "../lib.typ": alta, altacv
 
 #let cv = (
+  meta: (language: "ga"),
   basics: (
     name: "Caoimhe Ní Bhriain",
     label: "Innealtóir Bogearraí Sinsearach",
@@ -97,5 +98,7 @@
 )
 
 #show: altacv
+// The document's own language, for the PDF's language tag; the CV would
+// be drawn in Irish from its `meta.language` alone.
 #set text(lang: "ga")
 #alta(cv)

@@ -471,8 +471,12 @@
 ///   preference keys (`column-ratio`, `date-format`, …), merged over
 ///   its defaults and checked (`adapter.preferences()`).
 /// -> content
-#let resume(cv, preferences: (:)) = context _resume(
-  adapter.markdown(cv),
-  adapter.labels(),
-  adapter.preferences(overrides: preferences),
-)
+#let resume(cv, preferences: (:)) = context {
+  set text(..adapter.language(cv))
+  // In a context of its own, so the labels see that language.
+  context _resume(
+    adapter.markdown(cv),
+    adapter.labels(),
+    adapter.preferences(overrides: preferences),
+  )
+}

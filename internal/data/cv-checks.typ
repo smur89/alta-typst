@@ -222,7 +222,7 @@
   // `version` and `canonical` are read leniently (`_string-at`).
   _check-rules(
     cv.meta,
-    (lastModified: _text-rule),
+    (lastModified: _text-rule, language: _string-rule),
     prefix: "meta.",
     optional: true,
   )
