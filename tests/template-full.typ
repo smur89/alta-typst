@@ -129,7 +129,7 @@
   ),
   languages: (
     (language: "English", fluency: "Native"),
-    (language: "French", custom: (altacv: (rating: 2.5))),
+    (language: "French", scale: (framework: "CEFR", level: "B1")),
   ),
   interests: (
     (name: "Music", keywords: ("Trad", "Jazz")),

@@ -72,7 +72,7 @@
     languages: (
       (language: "English", fluency: "Native"),
       // 3.5: full, half and empty dots.
-      (language: "Spanish", custom: (altacv: (rating: 3.5))),
+      (language: "Spanish", scale: (framework: "ILR", level: "3+")),
     ),
     publications: (
       (

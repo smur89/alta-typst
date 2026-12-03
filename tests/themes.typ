@@ -23,7 +23,7 @@
   ),
   languages: (
     (language: "English", fluency: "Native"),
-    (language: "French", custom: (altacv: (rating: 3.5))),
+    (language: "French", scale: (framework: "ILR", level: "3+")),
   ),
 )
 

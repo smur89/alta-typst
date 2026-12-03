@@ -10,8 +10,8 @@
 #import "data/canonical.typ": _markdown-cv
 #import "data/contacts.typ": _contact-rows, _linked-contacts
 #import "data/cv.typ": (
-  _altacv, _entry-rating, _entry-type, _fluency-terms, _location-parts,
-  _type-groups, _work-title, _work-type,
+  _altacv, _entry-type, _language-rating, _location-parts, _type-groups,
+  _work-title, _work-type,
 )
 #import "data/cv-checks.typ": (
   _check-basics-location, _check-location, _location-text-rule,
@@ -143,10 +143,10 @@
   rows.map(row => row.map(as-contact)).join((linebreak(),), default: ())
 }
 
-/// A language's fluency as `alta()` rates it: its
-/// `custom.altacv.rating`, else its `fluency` term (`"Native"`,
-/// `"Professional Working"`, …) on a scale of `max`, to the half;
-/// `none` for any other term, which `alta()` shows as text.
+/// A language's fluency as `alta()` rates it: its `scale`
+/// (`(framework: "CEFR", level: "C1")`), else its `fluency` term
+/// (`"Native"`, `"Professional Working"`, …), on a scale of `max`, to
+/// the half; `none` when none gives one, which `alta()` shows as text.
 ///
 /// - entry (dictionary): A `languages[]` entry.
 /// - max (int): The scale's top.
@@ -154,15 +154,10 @@
 #let fluency-rating(
   entry,
   max: _default-preferences.max-rating,
-) = _entry-rating(
-  entry,
-  "fluency",
-  _fluency-terms,
-  max,
-)
+) = _language-rating(entry, max)
 
 /// One of altacv's own fields, from its `custom.altacv` namespace on
-/// the CV or an entry: `focusAreas`, a skill's or language's `rating`,
+/// the CV or an entry: `focusAreas`, a skill's `rating`,
 /// an award's `url`.
 ///
 /// - obj (dictionary): The CV, or one of its entries.

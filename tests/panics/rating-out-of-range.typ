@@ -1,5 +1,5 @@
-// expect: languages[].custom.altacv.rating must be between 0 and 5, got: 6
+// expect: skills[].custom.altacv.rating must be between 0 and 5, got: 6
 #import "/lib.typ": alta
 
-#let cv = (basics: (name: "Jane Doe"))
-#alta(cv + (languages: ((language: "Irish", custom: (altacv: (rating: 6))),)))
+#let skill = (name: "Infra", keywords: ("AWS",), custom: (altacv: (rating: 6)))
+#alta((skills: (skill,)))

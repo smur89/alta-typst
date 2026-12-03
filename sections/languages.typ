@@ -1,9 +1,8 @@
-// Languages: rating dots when `_entry-rating` gives a number (a
-// `custom.altacv.rating`, or a `fluency` in `_fluency-terms`), else
+// Languages: rating dots when `_language-rating` gives a number, else
 // the `fluency` text alone.
 
 #import "../internal/util/fields.typ": _string-at
-#import "../internal/data/cv.typ": _entry-rating, _fluency-terms
+#import "../internal/data/cv.typ": _language-rating
 #import "../internal/primitives.typ": _divider-space
 #import "../internal/components/frame.typ": _section
 #import "../internal/components/ratings.typ": _rating-row
@@ -13,7 +12,7 @@
   items,
   lang => _rating-row(
     lang.language,
-    _entry-rating(lang, "fluency", _fluency-terms, prefs.max-rating),
+    _language-rating(lang, prefs.max-rating),
     prefs.max-rating,
     fallback: _string-at(lang, "fluency"),
   ),

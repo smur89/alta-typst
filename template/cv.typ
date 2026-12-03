@@ -97,7 +97,11 @@
 
   languages: (
     (language: "English", fluency: "Native"),
-    (language: "Irish", fluency: "Professional Working"),
+    (
+      language: "Irish",
+      fluency: "Professional Working",
+      scale: (framework: "CEFR", level: "B2"),
+    ),
   ),
 
   education: (

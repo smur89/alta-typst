@@ -39,8 +39,8 @@
     languages: (
       (language: "Gaeilge", fluency: "Native"),
       (language: "Béarla", fluency: "Native"),
-      (language: "Français", custom: (altacv: (rating: 3))),
-      (language: "Español", custom: (altacv: (rating: 2.5))),
+      (language: "Français", scale: (framework: "ILR", level: "3")),
+      (language: "Español", scale: (framework: "ILR", level: "2+")),
     ),
   ),
 )
