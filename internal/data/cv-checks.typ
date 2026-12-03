@@ -19,6 +19,12 @@
 #let _text-rule = _type-rule((str, content), "a string or content")
 #let _string-rule = _type-rule((str,), "a string")
 #let _texts-rule = _list-rule((str, content), "an array of strings or content")
+// An entry's `skills`, checked once resolved (`_entry-skills`) to
+// names, `_texts-rule`'s test; the message names the input's shapes.
+#let _skill-refs-rule = (
+  _texts-rule.first(),
+  "an array of skill names or skill dictionaries",
+)
 
 // A dict where a list belongs fails here, not deep in a renderer.
 // Returns `entries`.

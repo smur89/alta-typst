@@ -10,8 +10,8 @@
 #import "data/canonical.typ": _markdown-cv
 #import "data/contacts.typ": _contact-rows, _linked-contacts
 #import "data/cv.typ": (
-  _altacv, _entry-type, _language-rating, _location-parts, _type-groups,
-  _work-title, _work-type,
+  _altacv, _entry-skills, _entry-type, _language-rating, _location-parts,
+  _type-groups, _work-title, _work-type,
 )
 #import "data/cv-checks.typ": (
   _check-basics-location, _check-location, _location-text-rule,
@@ -191,6 +191,17 @@
 /// - cv (dictionary): The CV.
 /// -> dictionary
 #let markdown(cv) = _markdown-cv(cv)
+
+/// An entry's `skills` (JSON Resume 1.9.0) as `alta()` shows them, a
+/// tag each: a string the `id`, else the `name`, of one of `groups`,
+/// shown by its name, else as written; a skill object by its `name`;
+/// in order, without repeats.
+///
+/// - entry (dictionary): A `work[]`, `volunteer[]`, `education[]` or
+///   `projects[]` entry.
+/// - groups (array): The CV's top-level `skills`.
+/// -> array
+#let entry-skills(entry, groups) = _entry-skills(entry, groups)
 
 /// A `work[]` entry's title as `alta()` prints it: its `position`, or
 /// `label` for a career break (`type: "career-break"`).

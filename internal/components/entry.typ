@@ -7,7 +7,7 @@
 #import "../util/values.typ": _present
 #import "../primitives.typ": (
   _accent-text, _date-fact, _fact-line, _joined, _link-if, _location-fact,
-  _preamble, _range,
+  _preamble, _range, _tag-row,
 )
 
 // A small line under an entry's heading, a referee's attribution, from
@@ -113,11 +113,13 @@
   )
 }
 
-// An entry's closing lines, the keywords lead then the keywords, as
-// paragraphs a line's leading apart. The keyword line is the
-// `<alta-keywords>` part, so a show rule can set its paragraph.
-#let _entry-keywords(lead, line) = _unjustified(context {
+// An entry's closing lines, its skills as a row of tags, the keywords
+// lead, then the keywords, as paragraphs a line's leading apart. The
+// keyword line is the `<alta-keywords>` part, so a show rule can set
+// its paragraph.
+#let _entry-keywords(skills, lead, line) = _unjustified(context {
   set par(spacing: par.leading)
+  if skills.len() > 0 { par(_tag-row(skills)) }
   if lead != none { par(lead) }
   if line != none { _part("keywords", par(line)) }
 })
@@ -131,15 +133,16 @@
 // accent), the person's `roles` and short `details` (a credential
 // ID); the `period` and the `location` sit at the right edge beside
 // the title and the facts line. Without a title, the facts line
-// leads. The `keywords` (a project's stack, education's courses) end
-// the entry as one line; `keywords-lead` is a line of its own above
-// them (education's area and score), so it doesn't read as one of
-// them. A `body` (an entry written in markup's own prose, `blocks.typ`)
+// leads. The `skills` the entry used are a row of tags, and the
+// `keywords` (a project's stack, education's courses) end the entry as
+// one line; `keywords-lead` is a line of its own above them
+// (education's area and score), so it doesn't read as one of them. A `body` (an entry written in markup's own prose, `blocks.typ`)
 // follows the highlights as it is, so the keywords still end the entry.
 //
 // Every fact is data, which the entry joins with the theme's
 // separators. Each slot's shape, `()` when absent:
 // - `roles`, `details`, `keywords`: items, each a fact of its own.
+// - `skills`: names, each a tag.
 // - `period`: a range's two sides (`_date-span`), joined by `range`.
 // - `location`: one place's parts, joined by `items`.
 // - `subtitle`, `keywords-lead`: fact groups, as `_fact-line` takes:
@@ -166,6 +169,7 @@
   summary: none,
   highlights: (),
   body: none,
+  skills: (),
   keywords-lead: (),
   keywords: (),
   level: auto,
@@ -193,6 +197,7 @@
   for bullet in highlights [- #bullet]
   body
   _entry-keywords(
+    skills.filter(_present),
     _fact-line(..keywords-lead),
     // Filtered first: a labelled `""` counts as present.
     _joined("keywords", keywords.filter(_present).map(_part.with("keyword"))),

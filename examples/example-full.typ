@@ -14,7 +14,8 @@
 //     (one a string with inline Markdown: a link and bold), keywords.
 //   • Volunteer: distinct organisation/position shape.
 //   • Areas of focus: `custom.altacv.focusAreas`, a short list.
-//   • Skills: two tag groups.
+//   • Skills: two tag groups, one with an `id`; Acme and the volunteer
+//     role show their `skills` as tags.
 //   • Languages: a `fluency` string and CEFR `scale`s.
 //   • Education: `studyType` + `score` + `courses`, plus the `area`
 //     fallback for an entry missing `studyType`.
@@ -129,6 +130,8 @@
           four product teams.],
         [Mentored three engineers from mid to senior level.],
       ),
+      // A group by its `id`, and a skill object.
+      skills: ("infra", (name: "Event sourcing")),
       keywords: ("Scala", "Go", "Kafka", "Kubernetes"),
     ),
     (
@@ -160,6 +163,7 @@
       url: "https://coderdojo.com",
       position: "Mentor",
       startDate: ago(years: 6),
+      skills: ("Teaching",),
       summary: [Volunteer-led coding club introducing young people to programming.],
       highlights: (
         [Weekly mentoring sessions for 10–14 year-olds learning to code.],
@@ -172,6 +176,8 @@
     (name: "Languages", keywords: ("Scala", "Haskell", "Python", "Go", "Rust")),
     (
       name: "Infra",
+      // A handle entries' `skills` can name the group by.
+      id: "infra",
       keywords: ("Kafka", "AWS", "Terraform", "Docker", "Kubernetes"),
     ),
   ),

@@ -9,7 +9,7 @@ Everything the package reads and exports. The [README](../README.md) shows how t
 
 ## Data schema
 
-The CV follows JSON Resume 1.11.0 ([schema](https://jsonresume.org/schema/)), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Every field is optional, and every document in JSON Resume's conformance suite renders. The one difference: a top-level key JSON Resume doesn't define panics, so a misspelt section (`publication:`) doesn't silently disappear; put extension data in `custom`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged: `basics.pronouns` (which JSON Resume [removed](https://github.com/jsonresume/jsonresume.org/pull/629)), a location's `address` and `postalCode`, and, for now, entries' `skills` and `skills[].id`, `meta.language` and `meta.translations`.
+The CV follows JSON Resume 1.11.0 ([schema](https://jsonresume.org/schema/)), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Every field is optional, and every document in JSON Resume's conformance suite renders. The one difference: a top-level key JSON Resume doesn't define panics, so a misspelt section (`publication:`) doesn't silently disappear; put extension data in `custom`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged: `basics.pronouns` (which JSON Resume [removed](https://github.com/jsonresume/jsonresume.org/pull/629)), a location's `address` and `postalCode`, and, for now, `meta.language` and `meta.translations`.
 
 **Inline Markdown** in a string is read in JSON Resume's prose fields: every `summary`, work's and projects' `highlights`, and projects' `description`. `**strong**`, `*emphasis*` (or `_emphasis_`), `` `code` `` and `[links](https://example.com)` render as bold, italic, code and a link in the accent colour; only `http`, `https` and `mailto` links link, any other shows its label. An underscore marks emphasis only at a word's edge, so `snake_case` stays, and a backslash keeps a mark literal (`\*`). Block syntax (headings, lists) stays text, as do marks in any other field. Content values are drawn as they are. The PDF's description keeps the words without the marks.
 
@@ -65,14 +65,15 @@ Every entry section has the same layout: the title with its date at the right ed
 | `startDate` / `endDate` | string | A period, per [Dates](#dates); a single `date` is one date. |
 | `summary` | string or content | A short paragraph of context. |
 | `highlights` | array of content | A bulleted list of accomplishments. |
+| `skills` | array of strings or skill objects | The skills the entry used, as a row of tags above its keywords. A string is the `id`, else the `name`, of a [skill group](#sections) and shows the group's name, else it shows as written; a skill object (`{name, level, keywords}`) shows its `name`, and one without a name nothing. Repeats show once. |
 | `keywords`, `courses` | array of strings | One line at the end of the entry, joined with ` · `. Skills and interests show keywords their own way (below). |
 
 | Section | Title | Facts line | Also reads |
 |---|---|---|---|
-| `work` | `position`, or `labels.career-break` for a career break | `name` (linked by `url`) · `type` | `location`, dates, `summary`, `highlights`, `keywords` |
-| `volunteer` | `position` | `organization` (linked by `url`) | `location`, dates, `summary`, `highlights` |
-| `education` | `studyType`, else `area` | `institution` (linked by `url`) | `location`, dates, `summary`, `courses`; a line above the courses with `area` (when `studyType` is the title) and `score` |
-| `projects` | `name` (linked by `url`) | `entity · roles` | dates, `summary`, `highlights`, `keywords`, `type` |
+| `work` | `position`, or `labels.career-break` for a career break | `name` (linked by `url`) · `type` | `location`, dates, `summary`, `highlights`, `skills`, `keywords` |
+| `volunteer` | `position` | `organization` (linked by `url`) | `location`, dates, `summary`, `highlights`, `skills` |
+| `education` | `studyType`, else `area` | `institution` (linked by `url`) | `location`, dates, `summary`, `skills`, `courses`; a line above the courses with `area` (when `studyType` is the title) and `score` |
+| `projects` | `name` (linked by `url`) | `entity · roles` | dates, `summary`, `highlights`, `skills`, `keywords`, `type` |
 | `certificates` | `name` (linked by `url`) | `issuer · credentialId` | `date`, `expiryDate` (makes the date a range), `summary` |
 | `awards` | `title` (linked by `custom.altacv.url`) | `awarder` | `date`, `summary` |
 
@@ -91,7 +92,7 @@ A **work** entry's `type` is how the role was held. JSON Resume's recommended va
 | `identifiers` | Persistent IDs keyed by scheme: `DOI 10.1000/182 · arXiv 2101.00001`. `doi`, `arxiv` and `pmid` are linked; others print as given. |
 | `type` | Groups publications under a heading per type, each with its icon (`publication-icons`). `article`, `book`, `patent`, `thesis` and `talk` have built-in headings (`labels.publication-types`); any other type is headed as written unless you add it there (deprecated: give it a heading in `labels.publication-types`). Untyped entries are articles. |
 
-**Skills** are `{name, level, keywords}` groups: the name as a category tag, then the keywords as tags. A `level` of `Beginner`, `Novice`, `Intermediate`, `Advanced`, `Expert` or `Master` (any case) shows as dots, scaled to `max-rating`; any other level shows as text. `skill-level-display` forces `"rating"` (a level that doesn't map then panics) or `"text"`. Groups with no keywords are skipped.
+**Skills** are `{name, level, keywords, id}` groups: the name as a category tag, then the keywords as tags. A `level` of `Beginner`, `Novice`, `Intermediate`, `Advanced`, `Expert` or `Master` (any case) shows as dots, scaled to `max-rating`; any other level shows as text. `skill-level-display` forces `"rating"` (a level that doesn't map then panics) or `"text"`. Groups with no keywords are skipped. `id` isn't drawn; entries' `skills` can name the group by it.
 
 **Languages** are `{language, fluency, scale}`. A `scale`, the level on a published scale (`{framework: "CEFR", level: "C1"}`), shows as dots for the frameworks that map onto `max-rating`: CEFR (A1 to C2, six even steps), JLPT (N5 to N1), HSK (1 to 6) and ILR (0 to 5, its plus levels half a step), any case, to the half. Without one, or with a framework or level it doesn't know, the `fluency` decides: LinkedIn's fluency terms (`Native`, `Bilingual`, `Full Professional`, `Professional Working`, `Limited Working`, `Elementary`, any case) show as dots, and other strings as text. An entry with neither shows the language alone.
 
@@ -349,6 +350,7 @@ The `adapter` module holds the readers `alta()` maps a CV with, for [your own ma
 | `adapter.location-parts(location)` | A location's city, region and country code that are set, in that order, for you to join. |
 | `adapter.basics-contacts(basics, linked:, maps-provider:, full-urls:, icons:)` | The contact bar's records from `basics`, for `cv-header(contacts: ..)`. |
 | `adapter.fluency-rating(entry, max:)` | A language's rating from its `scale` or its `fluency` term, else `none`. |
+| `adapter.entry-skills(entry, groups)` | An entry's `skills` as `alta()` shows them, a name each ([entry fields](#sections)), `groups` the CV's top-level `skills`. |
 | `adapter.entry-type(entry)` | A project's or publication's `type`, trimmed, or `none` when it's untyped. |
 | `adapter.work-type(entry, types)` | A work entry's `type` as `alta()` prints it, from `types` (`adapter.labels().work-types`), or `none` when it's untyped or a career break. |
 | `adapter.markdown(cv)` | The CV with its prose fields' inline Markdown read as `alta()` reads it, for a mapping given the raw CV (`resume()` applies it). |

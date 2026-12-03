@@ -19,6 +19,7 @@
   period: _entry-period(project, format-date, labels.present),
   summary: _field(project, "summary"),
   highlights: project.at("highlights", default: ()),
+  skills: project.at("skills", default: ()),
   keywords: project.at("keywords", default: ()),
 )
 

@@ -21,6 +21,7 @@
   location: _location-parts(entry.at("location", default: none)),
   summary: _field(entry, "summary"),
   highlights: entry.at("highlights", default: ()),
+  skills: entry.at("skills", default: ()),
 )
 
 #let _work(entries, (labels, format-date, ..)) = _section(

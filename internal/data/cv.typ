@@ -5,7 +5,9 @@
 
 #import "../design/icon-set.typ": _network-aliases
 #import "../util/dates.typ": _date-span
-#import "../util/fields.typ": _dict-or-empty, _field, _string-at
+#import "../util/fields.typ": (
+  _array-or-empty, _dict-or-empty, _field, _string-at,
+)
 #import "../util/values.typ": _present, _round-half
 
 // A `references[]` entry's flag: only a real boolean counts, so a
@@ -251,6 +253,23 @@
     _skill-levels,
     prefs.max-rating,
   ))
+}
+
+// An entry's `skills` as the names it shows (`adapter.entry-skills`);
+// a nameless skill object, with nothing to show, is dropped, and any
+// other value left for the checks.
+#let _entry-skills(entry, groups) = {
+  let groups = _array-or-empty(groups).filter(g => type(g) == dictionary)
+  let named(item, key) = groups.find(g => g.at(key, default: none) == item)
+  _array-or-empty(entry.at("skills", default: none))
+    .map(item => if type(item) == str {
+      let group = ("id", "name").map(k => named(item, k)).find(g => g != none)
+      if group == none { item } else { group.at("name", default: item) }
+    } else if type(item) == dictionary {
+      item.at("name", default: none)
+    } else { item })
+    .filter(_present)
+    .dedup()
 }
 
 // Names as the publication owners are matched: trimmed, lowercased;

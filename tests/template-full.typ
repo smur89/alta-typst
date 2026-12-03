@@ -51,6 +51,7 @@
         [Moved settlement to an event-sourced ledger.],
         [Cut p99 latency by 40%.],
       ),
+      skills: ("Event sourcing",),
       keywords: ("Scala", "Kafka"),
     ),
     (

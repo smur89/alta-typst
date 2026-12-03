@@ -96,6 +96,8 @@
 /// - keywords-lead (array): A line of its own above the keywords
 ///   (education's area and score), so it doesn't read as one of them:
 ///   groups of facts, as `subtitle` takes.
+/// - skills (array): Skills the entry used, a row of tags above the
+///   keywords.
 /// - keywords (array): A line of keywords ending the entry.
 /// - body (content): The highlights, or any other prose; optional.
 /// -> content
@@ -110,6 +112,7 @@
   location: none,
   details: (),
   summary: none,
+  skills: (),
   keywords-lead: (),
   keywords: (),
   ..body,
@@ -169,6 +172,7 @@
         details: details,
         summary: summary,
         body: body,
+        skills: skills,
         keywords-lead: keywords-lead,
         keywords: keywords,
         level: parent.level + 1,
