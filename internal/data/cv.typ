@@ -134,13 +134,29 @@
   }
 }
 
-// A `projects[]` or `publications[]` entry's `type`, trimmed, or
-// `none` when it's untyped: missing, not a string, or blank. The one
-// reading of it, so `_canonical-cv`, the sections' grouping and the
-// public `adapter` can't disagree on which entries are typed.
+// A `projects[]`, `publications[]` or `work[]` entry's `type`,
+// trimmed, or `none` when it's untyped: missing, not a string, or
+// blank. The one reading of it, so `_canonical-cv`, the sections and
+// the public `adapter` can't disagree on which entries are typed.
 #let _entry-type(entry) = {
   let raw = _string-at(entry, "type")
   if raw != none and raw.trim() != "" { raw.trim() }
+}
+
+// A `work[]` entry's `type` as it prints. When every word is one of
+// `types`' keys (JSON Resume's recommended `full-time`, `contract`, …,
+// combinable as `part-time contract`), their labels in its order, the
+// first letter capitalised; else as written. `none` when untyped, or
+// for a `career-break`, which isn't how a role was held.
+#let _work-type(entry, types) = {
+  let type = _entry-type(entry)
+  if type == none { return none }
+  let words = lower(type).split()
+  if words == ("career-break",) { return none }
+  if not words.all(w => w in types) { return type }
+  let label = words.map(w => types.at(w)).join(" ")
+  let first = label.clusters().at(0, default: "")
+  upper(first) + label.slice(first.len())
 }
 
 // `items` grouped by `_entry-type`: `(group, items)` pairs in the

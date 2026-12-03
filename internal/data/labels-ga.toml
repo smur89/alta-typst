@@ -35,5 +35,13 @@ months = [
   "Iúil", "Lún", "MFó", "DFó", "Sam", "Nol",
 ]
 
+# `freelance` stays English until a translator settles on a term.
+[work-types]
+full-time  = "lánaimseartha"
+part-time  = "páirtaimseartha"
+contract   = "conradh"
+internship = "intéirneacht"
+temporary  = "sealadach"
+
 [publication-types]
 article = "Ailt"

@@ -44,7 +44,7 @@
 
 // Tables matched case-insensitively and merged entry by entry over
 // their defaults (`_strict-merge`'s `tables`).
-#let _label-tables = ("publication-types",)
+#let _label-tables = ("publication-types", "work-types")
 #let _preference-tables = (
   "publication-icons",
   "project-icons",
@@ -253,19 +253,24 @@
 
 // Runs before the merge over the defaults; a non-dictionary (overall
 // or as a table) passes through for `_strict-merge` to reject.
-#let _canonical-labels(overrides) = _map-at(
-  overrides,
-  "publication-types",
-  default: (:),
-  types => {
+#let _canonical-labels(overrides) = {
+  // `publication-types` is lowercased with its deprecated source below.
+  let lowered = _label-tables
+    .filter(t => t != "publication-types")
+    .fold(overrides, (acc, key) => _map-at(
+      acc,
+      key,
+      t => _lowercase-table(t, "labels." + key),
+    ))
+  _map-at(lowered, "publication-types", default: (:), types => {
     // #239: a set `labels.articles` heads `article`, unless
     // `publication-types.article` is set too.
     let articles = if "articles" in overrides {
       (article: overrides.articles)
     } else { (:) }
     articles + _lowercase-table(types, "labels.publication-types")
-  },
-)
+  })
+}
 
 // #239: the top-level `accent` colours the accent roles with one
 // colour (`_accent-roles`), as the internal `colours` preference that
