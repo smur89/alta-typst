@@ -79,11 +79,11 @@ This copies [`template/cv.typ`](template/cv.typ), a complete example CV, and [`t
 ```
 <!-- x-release-please-end -->
 
-`#show: altacv.with(..)` is the template; your own `set` and `show` rules go after it and win. `alta(cv)` draws the CV. Only `basics.name` is required. Fields that take a string also take Typst markup (`[Led the *platform* team]`); keep to plain strings if the data also lives in a `resume.json`. Dates are ISO 8601 (`2024`, `2024-06`, `2024-06-15`). The [data schema](docs/reference.md#data-schema) lists every section and field.
+`#show: altacv.with(..)` is the template; your own `set` and `show` rules go after it and win. `alta(cv)` draws the CV. Every field is optional, as in JSON Resume. Fields that take a string also take Typst markup (`[Led the *platform* team]`); keep to plain strings if the data also lives in a `resume.json`. Dates are ISO 8601 (`2024`, `2024-06`, `2024-06-15`). The [data schema](docs/reference.md#data-schema) lists every section and field.
 
 ### A `resume.json`
 
-Load a JSON Resume file with [gairm-import](https://typst.app/universe/package/gairm-import)'s `parse`, which checks it against the [schema](https://jsonresume.org/schema/) first, so a vanilla `resume.json` works without edits. `typst init` puts that schema beside `resume.json` as `resume.schema.json`; in an existing project, save [JSON Resume 1.7.0's](https://unpkg.com/@jsonresume/schema@1.7.0/schema.json) there:
+Load a JSON Resume file with [gairm-import](https://typst.app/universe/package/gairm-import)'s `parse`, which checks it against the [schema](https://jsonresume.org/schema/) first, so a vanilla `resume.json` works without edits. `typst init` puts that schema beside `resume.json` as `resume.schema.json`; in an existing project, save [JSON Resume 1.11.0's](https://unpkg.com/@jsonresume/schema@1.11.0/schema.json) there:
 
 <!-- x-release-please-start-version -->
 ```typst

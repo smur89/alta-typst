@@ -3,6 +3,7 @@
 // would then re-export every helper this imports.
 
 #import "util/dates.typ": _format-date
+#import "util/fields.typ": _field
 #import "data/options.typ": _merge-options, _template-labels
 #import "data/read.typ": _read-cv
 #import "data/metadata.typ": _pdf-metadata
@@ -43,12 +44,14 @@
     inside: inside,
   )
   let (cv, sections, json-resume) = _read-cv(cv, prefs)
+  // `none` without one: every field is optional.
+  let name = _field(cv.basics, "name")
   let ctx = (
     labels: labels,
     prefs: prefs,
     format-date: v => _format-date(v, prefs.date-format, labels.months),
-    owner: cv.basics.name,
-    owners: _owner-keys((cv.basics.name, ..prefs.owner-names)),
+    owner: name,
+    owners: _owner-keys((name, ..prefs.owner-names)),
   )
   (
     cv: cv,

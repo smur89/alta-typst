@@ -163,10 +163,10 @@
   parbreak()
 }
 
-// `photo` (framed by `_photo`) and `qr-url` are `none` when absent;
-// `photo-position` is the side of the text the photo takes: `left` or
-// `right`, or centred at the `top` or `bottom`. `title` sets the name
-// as the `title` element (`_name-line`).
+// `name`, `photo` (framed by `_photo`) and `qr-url` are `none` when
+// absent; `photo-position` is the side of the text the photo takes:
+// `left` or `right`, or centred at the `top` or `bottom`. `title` sets
+// the name as the `title` element (`_name-line`).
 #let _page-header(
   name: none,
   tagline: none,
@@ -186,13 +186,15 @@
   let qr-size = theme.header.qr * body-size
   _header-layout(
     align(text-align, {
-      let name = _part("name", name)
-      _name-line(
-        if uppercase { upper(name) } else { name },
-        theme,
-        body-size,
-        title: title,
-      )
+      if name != none {
+        let name = _part("name", name)
+        _name-line(
+          if uppercase { upper(name) } else { name },
+          theme,
+          body-size,
+          title: title,
+        )
+      }
       _tagline(tagline, objective, theme, body-size)
       _contact-bar(contacts, theme, body-size)
     }),

@@ -1,5 +1,5 @@
 // Generic value helpers: presence checks, joins, grouping, rounding,
-// label templates and URL encoding. Safe for every layer, components
+// label templates, URL encoding and content's plain text. Safe for every layer, components
 // included; the dict readers are in `fields.typ`. `_present` is the
 // canonical "is this field set" check.
 
@@ -78,3 +78,27 @@
       ))
       .to-dict()
 )
+
+// Content's text, as a string, for alt text and author matching
+// (`none` stays `none`): `document.title` is content, `[Jane Doe]` set
+// from a string. One case per kind of
+// element, the first that matches returning.
+#let _plain(it) = {
+  if it == none or type(it) == str { return it }
+  if it.has("text") { return _plain(it.text) }
+  if it.has("children") { return it.children.map(_plain).join(default: "") }
+  if it.has("body") { return _plain(it.body) }
+  if it.func() == smartquote { return if it.double { "\"" } else { "'" } }
+  if it.func() in ([ ].func(), linebreak) { return " " }
+  // A gap (`h(0.3em)`, `h(1fr)`) reads as a space; a negative kern,
+  // pulling its neighbours together, as nothing.
+  if it.func() == h {
+    let a = it.amount
+    let gap = if type(a) == fraction { a > 0fr } else {
+      let r = 0% + 0pt + a
+      r.ratio > 0% or r.length.abs > 0pt or r.length.em > 0
+    }
+    return if gap { " " } else { "" }
+  }
+  ""
+}

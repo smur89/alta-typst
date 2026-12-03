@@ -162,6 +162,7 @@
 // The root fields outside the sections: `basics` and `objective`.
 #let _check-root(cv, prefs) = {
   let basics = cv.basics
+  _check-type("basics", basics, (dictionary,), "a dictionary")
   _check-rules(basics, _basics-fields, prefix: "basics.", optional: true)
   _check-type(
     "basics.image",

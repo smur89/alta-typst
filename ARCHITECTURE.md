@@ -21,7 +21,7 @@ Paths are under `internal/` unless noted. A module imports only from its own lay
 
 | Layer | Path | Holds | May import |
 |---|---|---|---|
-| util | `util/` | generic helpers: presence checks, joins, grouping, a deep merge, checks, date formatting; the dict readers (`_field`, `_string-at`) in `fields.typ` | — |
+| util | `util/` | generic helpers: presence checks, joins, grouping, a deep merge, checks, date formatting, content's plain text (`_plain`); the dict readers (`_field`, `_string-at`) in `fields.typ` | — |
 | design | `design/` | the theme (`theme.typ`) and its checks (`theme-checks.typ`), document styles, the built-in themes and palettes, icon set | util |
 | data | `data/` | reading and checking the CV, labels and preferences; their defaults; the contact bar's entries from `basics` (`contacts.typ`); the readers that know JSON Resume's shape (`_location-parts`, `_entry-period`, a publication's `_authors` and its identifiers (`_identifiers`, `_identifier-refs`, `_identifier-url`), a skill's `_skill-rating`, in `cv.typ`), shared by the sections and the markup blocks | util, design |
 | context | `context.typ` | render-time `state` set by `alta()` and `altacv` | design, data |

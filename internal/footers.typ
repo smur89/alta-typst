@@ -26,7 +26,7 @@
 // `meta.version` is verbatim: the schema's own example already carries
 // the "v".
 #let _cv-details(cv, labels) = (
-  owner: cv.basics.name,
+  owner: _field(cv.basics, "name"),
   last-modified: _field(cv.meta, "last-modified"),
   version: _string-at(cv.meta, "version"),
   page-number: labels.page-number,

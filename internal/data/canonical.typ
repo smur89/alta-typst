@@ -190,8 +190,9 @@
   cv => _map-entries(cv, "publications", _canonical-type),
   cv => _map-entries(cv, "projects", _trim-type),
   cv => _references-on-request(cv, prefs),
-  // Absent `meta` reads as empty, so its readers needn't default it.
-  cv => (meta: (:)) + cv,
+  // Absent `basics` and `meta` read as empty, so their readers needn't
+  // default them.
+  cv => (basics: (:), meta: (:)) + cv,
 ).fold(cv, (acc, step) => step(acc))
 
 // `table` with each key mapped by `f`. Two keys mapping onto one panic,
