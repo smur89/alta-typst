@@ -2,7 +2,8 @@
 // `@jsonresume/schema`): the vendored schema judges each resume case
 // as the manifest says, and `alta()` renders each valid one, in the
 // template and standalone, minus unknown top-level keys, which panic
-// by design.
+// by design. Hidden: the PDF/A check would fail on glyphs CI's fonts
+// lack (unicode.json's CJK name), which is not what this tests.
 
 #import "/lib.typ": alta, altacv
 #import "@preview/gairm-import:1.0.0": parse, schema-from-json-schema, validate
@@ -38,7 +39,7 @@
       .to-dict())
 )
 
-#for cv in cvs { alta(cv) }
+#for cv in cvs { hide(alta(cv)) }
 
 #show: altacv
-#for cv in cvs { alta(cv) }
+#for cv in cvs { hide(alta(cv)) }
