@@ -4,12 +4,11 @@
 
 #import "/internal/data/cv.typ": _entry-rating, _skill-levels, _term-rating
 
-#let _skill-rating(group, max) = _entry-rating(
-  group,
-  "level",
+#let _skill-rating(group, max) = _entry-rating(group, () => _term-rating(
+  group.at("level", default: none),
   _skill-levels,
   max,
-)
+))
 
 // _skill-rating: `custom.altacv.rating` wins, known levels scale to
 // `max` (case-insensitive, trimmed) and round to the half, and an

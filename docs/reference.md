@@ -9,7 +9,7 @@ Everything the package reads and exports. The [README](../README.md) shows how t
 
 ## Data schema
 
-The CV follows JSON Resume 1.11.0 ([schema](https://jsonresume.org/schema/)), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Every field is optional, and every document in JSON Resume's conformance suite renders. The one difference: a top-level key JSON Resume doesn't define panics, so a misspelt section (`publication:`) doesn't silently disappear; put extension data in `custom`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged: `basics.pronouns` (which JSON Resume [removed](https://github.com/jsonresume/jsonresume.org/pull/629)), a location's `address` and `postalCode`, and, for now, entries' `skills` and `skills[].id`, `languages[].scale`, `meta.language` and `meta.translations`.
+The CV follows JSON Resume 1.11.0 ([schema](https://jsonresume.org/schema/)), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Every field is optional, and every document in JSON Resume's conformance suite renders. The one difference: a top-level key JSON Resume doesn't define panics, so a misspelt section (`publication:`) doesn't silently disappear; put extension data in `custom`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged: `basics.pronouns` (which JSON Resume [removed](https://github.com/jsonresume/jsonresume.org/pull/629)), a location's `address` and `postalCode`, and, for now, entries' `skills` and `skills[].id`, `meta.language` and `meta.translations`.
 
 **Inline Markdown** in a string is read in JSON Resume's prose fields: every `summary`, work's and projects' `highlights`, and projects' `description`. `**strong**`, `*emphasis*` (or `_emphasis_`), `` `code` `` and `[links](https://example.com)` render as bold, italic, code and a link in the accent colour; only `http`, `https` and `mailto` links link, any other shows its label. An underscore marks emphasis only at a word's edge, so `snake_case` stays, and a backslash keeps a mark literal (`\*`). Block syntax (headings, lists) stays text, as do marks in any other field. Content values are drawn as they are. The PDF's description keeps the words without the marks.
 
@@ -41,7 +41,7 @@ altacv reads four optional fields the JSON Resume schema has no place for, from 
 | Field | Effect |
 |---|---|
 | `custom.altacv.focusAreas` (root) | An "Areas of Focus" section of prose bullets. Its section key and label are `focus-areas`. |
-| `languages[].custom.altacv.rating` | An exact rating, 0 to `max-rating` in 0.5 steps; wins over `fluency`. |
+| `languages[].custom.altacv.rating` | An exact rating, 0 to `max-rating` in 0.5 steps; wins over `scale` and `fluency`. Prefer JSON Resume's `scale` where a published framework fits. |
 | `skills[].custom.altacv.rating` | The same for a skill group; wins over `level`. |
 | `awards[].custom.altacv.url` | Links the award title. |
 
@@ -95,7 +95,7 @@ A **work** entry's `type` is how the role was held. JSON Resume's recommended va
 
 **Skills** are `{name, level, keywords}` groups: the name as a category tag, then the keywords as tags. A `level` of `Beginner`, `Novice`, `Intermediate`, `Advanced`, `Expert` or `Master` (any case) shows as dots, scaled to `max-rating`; any other level shows as text. `skill-level-display` forces `"rating"` (a level that doesn't map then panics) or `"text"`. Groups with no keywords are skipped.
 
-**Languages** are `{language, fluency}`. LinkedIn's fluency terms (`Native`, `Bilingual`, `Full Professional`, `Professional Working`, `Limited Working`, `Elementary`, any case) show as dots; other strings show as text. An exact [rating extension](#extensions) wins. An entry with neither shows the language alone.
+**Languages** are `{language, fluency, scale}`. A `scale`, the level on a published scale (`{framework: "CEFR", level: "C1"}`), shows as dots for the frameworks that map onto `max-rating`: CEFR (A1 to C2, six even steps), JLPT (N5 to N1), HSK (1 to 6) and ILR (0 to 5, its plus levels half a step), any case, to the half. Without one, LinkedIn's fluency terms (`Native`, `Bilingual`, `Full Professional`, `Professional Working`, `Limited Working`, `Elementary`, any case) show as dots; other strings, and any other framework, show the `fluency` as text. An exact [rating extension](#extensions) wins over both. An entry with none of them shows the language alone.
 
 **Interests** are `{name, keywords}` lines: `Music: Trad, Jazz`. For prose bullets, use `custom.altacv.focusAreas`.
 
@@ -350,7 +350,7 @@ The `adapter` module holds the readers `alta()` maps a CV with, for [your own ma
 | `adapter.format-date(value, format:, months:)` | A JSON Resume date formatted per `date-format`: `"2024-06"` reads `"Jun 2024"`. |
 | `adapter.location-parts(location)` | A location's city, region and country code that are set, in that order, for you to join. |
 | `adapter.basics-contacts(basics, linked:, maps-provider:, full-urls:, icons:)` | The contact bar's records from `basics`, for `cv-header(contacts: ..)`. |
-| `adapter.fluency-rating(entry, max:)` | A language's rating from its `custom.altacv.rating` or its `fluency` term, else `none`. |
+| `adapter.fluency-rating(entry, max:)` | A language's rating from its `custom.altacv.rating`, its `scale` or its `fluency` term, else `none`. |
 | `adapter.entry-type(entry)` | A project's or publication's `type`, trimmed, or `none` when it's untyped. |
 | `adapter.work-type(entry, types)` | A work entry's `type` as `alta()` prints it, from `types` (`adapter.labels().work-types`), or `none` when it's untyped or a career break. |
 | `adapter.markdown(cv)` | The CV with its prose fields' inline Markdown read as `alta()` reads it, for a mapping given the raw CV (`resume()` applies it). |

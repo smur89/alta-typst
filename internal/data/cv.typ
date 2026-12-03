@@ -125,14 +125,71 @@
   if match != none { _round-half(match.last() * max) }
 }
 
-// An entry's rating on a scale of `max`: its `custom.altacv.rating`,
-// else its `field`'s `_term-rating`.
-#let _entry-rating(entry, field, terms, max) = {
-  let value = _altacv(entry, "rating")
-  if value != none { value } else {
-    _term-rating(entry.at(field, default: none), terms, max)
+// Published language scales (`languages[].scale`, JSON Resume 1.9.0):
+// each level as a fraction of the full scale, as `_term-rating` takes.
+#let _scale-levels = (
+  cefr: (
+    "A1": 1 / 6,
+    "A2": 2 / 6,
+    "B1": 3 / 6,
+    "B2": 4 / 6,
+    "C1": 5 / 6,
+    "C2": 1.0,
+  ),
+  jlpt: ("N5": 0.2, "N4": 0.4, "N3": 0.6, "N2": 0.8, "N1": 1.0),
+  hsk: ("1": 1 / 6, "2": 2 / 6, "3": 3 / 6, "4": 4 / 6, "5": 5 / 6, "6": 1.0),
+  // 0 is no proficiency; a plus level is half a step up.
+  ilr: (
+    "0": 0.0,
+    "0+": 0.1,
+    "1": 0.2,
+    "1+": 0.3,
+    "2": 0.4,
+    "2+": 0.5,
+    "3": 0.6,
+    "3+": 0.7,
+    "4": 0.8,
+    "4+": 0.9,
+    "5": 1.0,
+  ),
+)
+
+// A `languages[].scale` as a rating on a scale of `max`, to the half,
+// its framework matched ignoring case; `none` for a framework or level
+// `_scale-levels` doesn't know.
+#let _scale-rating(scale, max) = {
+  let framework = if type(scale) == dictionary {
+    _string-at(scale, "framework")
+  }
+  if framework != none {
+    _term-rating(
+      scale.at("level", default: none),
+      _scale-levels.at(lower(framework.trim()), default: (:)),
+      max,
+    )
   }
 }
+
+// An entry's rating: its `custom.altacv.rating`, else the first of
+// `fallbacks` (each a function giving a rating or `none`, tried in
+// order) that gives one.
+#let _entry-rating(entry, ..fallbacks) = {
+  let custom = _altacv(entry, "rating")
+  if custom != none { return custom }
+  for fallback in fallbacks.pos() {
+    let rating = fallback()
+    if rating != none { return rating }
+  }
+}
+
+// A language's rating on a scale of `max`: by its `scale`, else its
+// `fluency` term; `none` when neither gives one, so `fluency` shows
+// as text.
+#let _language-rating(entry, max) = _entry-rating(
+  entry,
+  () => _scale-rating(entry.at("scale", default: none), max),
+  () => _term-rating(entry.at("fluency", default: none), _fluency-terms, max),
+)
 
 // A `projects[]`, `publications[]` or `work[]` entry's `type`,
 // trimmed, or `none` when it's untyped: missing, not a string, or
@@ -190,7 +247,11 @@
 // `skill-level-display`: where it has one (`auto`, `"rating"`), else
 // `none`, so the level shows as text.
 #let _skill-rating(group, prefs) = if prefs.skill-level-display != "text" {
-  _entry-rating(group, "level", _skill-levels, prefs.max-rating)
+  _entry-rating(group, () => _term-rating(
+    group.at("level", default: none),
+    _skill-levels,
+    prefs.max-rating,
+  ))
 }
 
 // Names as the publication owners are matched: trimmed, lowercased;
