@@ -69,6 +69,7 @@
         [Migrated a customer-facing monolith to event-driven services, *halving p99 latency*.],
         [Rolled out an event-sourcing platform now used by four product teams.],
       ),
+      skills: ("infra", "Event sourcing"),
     ),
     (
       name: "Liffey Labs",
@@ -92,7 +93,7 @@
 
   skills: (
     (name: "Languages", keywords: ("Scala", "Haskell", "Go")),
-    (name: "Infra", keywords: ("Kafka", "AWS", "Kubernetes")),
+    (name: "Infra", id: "infra", keywords: ("Kafka", "AWS", "Kubernetes")),
   ),
 
   languages: (

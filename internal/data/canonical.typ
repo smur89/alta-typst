@@ -11,7 +11,7 @@
 #import "../util/markdown.typ": _inline-markdown
 #import "../util/values.typ": _group-by, _map-at
 #import "../design/theme.typ": _accent-roles
-#import "cv.typ": _altacv-ns, _entry-type, _reference-usable
+#import "cv.typ": _altacv-ns, _entry-skills, _entry-type, _reference-usable
 
 // #239: the deprecated top-level homes of altacv's non-spec fields,
 // lifted into `custom.altacv` (which wins when both are set).
@@ -37,6 +37,9 @@
     highlights: _markdown-list,
   ),
 )
+
+// The sections whose entries list the `skills` they used (1.9.0).
+#let _entry-skill-sections = ("work", "volunteer", "education", "projects")
 
 // #239: sections whose `description` is a deprecated alias of `summary`.
 #let _summary-alias-sections = ("work", "volunteer", "projects")
@@ -228,6 +231,17 @@
   cv => _map-entries(cv, "publications", _canonical-type),
   cv => _map-entries(cv, "projects", _trim-type),
   cv => _references-on-request(cv, prefs),
+  // Each entry's `skills` as the names it shows (`_entry-skills`).
+  cv => {
+    let groups = cv.at("skills", default: ())
+    _entry-skill-sections.fold(cv, (acc, key) => _map-entries(
+      acc,
+      key,
+      e => if "skills" in e {
+        e + (skills: _entry-skills(e, groups))
+      } else { e },
+    ))
+  },
   _markdown-cv,
   // Absent `basics` and `meta` read as empty, so their readers needn't
   // default them.

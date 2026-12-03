@@ -95,7 +95,7 @@
 
 // work[] and volunteer[]: the same entry, the organisation under a
 // different key; only work titles a career break and shows its type
-// and keywords.
+// and keywords. Both show the skills they used.
 #let _role(e, title, org, ctx, details: (), keywords: ()) = entry(
   title: title,
   org: _field(e, org),
@@ -104,6 +104,7 @@
   date: _period(e, ctx),
   location: _location(e),
   summary: _field(e, "summary"),
+  skills: adapter.entry-skills(e, ctx.skill-groups),
   keywords: keywords,
   _bullets(e),
 )
@@ -138,6 +139,7 @@
     roles: p.at("roles", default: ()),
     date: _period(p, ctx),
     summary: if summary != none { summary } else { _field(p, "description") },
+    skills: adapter.entry-skills(p, ctx.skill-groups),
     keywords: p.at("keywords", default: ()),
     _bullets(p),
   )
@@ -264,6 +266,7 @@
       date: _period(e, ctx),
       location: _location(e),
       summary: _field(e, "summary"),
+      skills: adapter.entry-skills(e, ctx.skill-groups),
       keywords-lead: (
         (if study-type != none { area },),
         (_field(e, "score"),),
@@ -430,6 +433,8 @@
   let ctx = (
     labels: labels,
     prefs: prefs,
+    // What an entry's `skills` resolve against.
+    skill-groups: cv.at("skills", default: ()),
     owners: if owners.len() > 0 { owners } else { auto },
   )
   header(cv, ctx)

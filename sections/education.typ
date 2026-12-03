@@ -22,6 +22,7 @@
       period: _entry-period(edu, format-date, labels.present),
       location: _location-parts(edu.at("location", default: none)),
       summary: _field(edu, "summary"),
+      skills: edu.at("skills", default: ()),
       keywords-lead: (
         (if study-type != none { area },),
         (_field(edu, "score"),),

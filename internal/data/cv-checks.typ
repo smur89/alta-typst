@@ -19,6 +19,12 @@
 #let _text-rule = _type-rule((str, content), "a string or content")
 #let _string-rule = _type-rule((str,), "a string")
 #let _texts-rule = _list-rule((str, content), "an array of strings or content")
+// An entry's `skills`, once resolved (`_canonical-cv`): names, a
+// string or a group's content name.
+#let _skill-refs-rule = _list-rule(
+  (str, content),
+  "an array of skill names or skill dictionaries",
+)
 
 // A dict where a list belongs fails here, not deep in a renderer.
 // Returns `entries`.

@@ -10,7 +10,7 @@
 #import "cv.typ": _altacv, _reference-usable
 #import "cv-checks.typ": (
   _check-award, _check-entry-location, _check-language, _check-section-entries,
-  _check-skill, _string-rule, _text-rule, _texts-rule,
+  _check-skill, _skill-refs-rule, _string-rule, _text-rule, _texts-rule,
 )
 
 // What a renderer needs to draw an entry (its title, name, a keyword).
@@ -24,6 +24,7 @@
       url: _string-rule,
       summary: _text-rule,
       highlights: _texts-rule,
+      skills: _skill-refs-rule,
     )
 )
 #let _keyword-group = (
@@ -69,7 +70,7 @@
   skills: _keyword-group
     + (
       column: "right",
-      fields: _keyword-group.fields + (level: _text-rule),
+      fields: _keyword-group.fields + (level: _text-rule, id: _string-rule),
       check: _check-skill,
     ),
   languages: (
@@ -89,6 +90,7 @@
         score: _text-rule,
         summary: _text-rule,
         courses: _texts-rule,
+        skills: _skill-refs-rule,
       ),
     check: _check-entry-location,
   ),
@@ -127,6 +129,7 @@
         summary: _text-rule,
         highlights: _texts-rule,
         keywords: _texts-rule,
+        skills: _skill-refs-rule,
       ),
     keep: _has("name"),
   ),

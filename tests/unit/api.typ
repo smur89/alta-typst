@@ -43,6 +43,7 @@
     "basics-contacts",
     "custom",
     "entries",
+    "entry-skills",
     "entry-type",
     "fluency-rating",
     "format-date",
