@@ -51,14 +51,14 @@
     prefs: prefs,
     format-date: v => _format-date(v, prefs.date-format, labels.months),
     owner: name,
-    owners: _owner-keys((name, ..prefs.owner-names).filter(n => n != none)),
+    owners: _owner-keys((name, ..prefs.owner-names)),
   )
   (
     cv: cv,
     sections: sections,
     json-resume: json-resume,
     ctx: ctx,
-    details: _cv-details(cv, ctx),
+    details: _cv-details(cv, labels),
   )
 }
 
@@ -101,7 +101,7 @@
   )
   // For `altacv` to set at the top level: `set document` fails inside a
   // container, where this may sit (`#block(alta(cv))`).
-  [#metadata(_pdf-metadata(cv, sections, ctx))<alta-internal-document>]
+  [#metadata(_pdf-metadata(cv, sections, ctx.labels))<alta-internal-document>]
   // The mapping's prose takes the caller's `set par(justify: ..)`.
   _cv-marks(ctx.prefs, details, scope)
   // The caller's labels over the template's for this CV's blocks too
@@ -117,7 +117,7 @@
 #let _alta-standalone(cv, labels: (:), preferences: (:)) = context {
   let prepared = _prepare(cv, labels, preferences)
   let (cv, sections, ctx, details) = prepared
-  set document(.._pdf-metadata(cv, sections, ctx))
+  set document(.._pdf-metadata(cv, sections, ctx.labels))
   show: _standalone.with(ctx.prefs, ctx.labels, _footer.with(
     details,
     ctx.prefs,

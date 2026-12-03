@@ -164,10 +164,9 @@
 }
 
 // `name`, `photo` (framed by `_photo`) and `qr-url` are `none` when
-// absent;
-// `photo-position` is the side of the text the photo takes: `left` or
-// `right`, or centred at the `top` or `bottom`. `title` sets the name
-// as the `title` element (`_name-line`).
+// absent; `photo-position` is the side of the text the photo takes:
+// `left` or `right`, or centred at the `top` or `bottom`. `title` sets
+// the name as the `title` element (`_name-line`).
 #let _page-header(
   name: none,
   tagline: none,

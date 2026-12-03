@@ -4,22 +4,25 @@
 
 #import "/lib.typ": alta, altacv, avatar-placeholder
 
-#let names = state("names", ())
-#show <alta-name>: it => {
-  names.update(ns => ns + (it,))
+#let alts = state("alts", ())
+#show image: it => {
+  alts.update(a => a + (it.alt,))
   it
 }
 #let cv = (basics: (label: "Engineer", image: avatar-placeholder))
 
 #alta(cv)
-#context assert.eq(names.get(), (), message: "a name line with no title")
+#context assert.eq(
+  query(selector(<alta-name>).before(here())),
+  (),
+  message: "a name line, no title",
+)
 
 #set document(title: "Jo Bloggs")
 #alta(cv)
 #show: altacv
 #alta(cv)
-#context assert.eq(
-  names.final().len(),
-  2,
-  message: "no name line from the title",
-)
+#context {
+  assert.eq(query(<alta-name>).len(), 2, message: "no name line from the title")
+  assert.eq(alts.final(), (none, "Jo Bloggs", "Jo Bloggs"))
+}

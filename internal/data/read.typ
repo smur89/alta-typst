@@ -51,14 +51,6 @@
 // renderers get them. `focus-areas` isn't a CV key, but kept whole.
 #let _read-cv(cv, prefs) = {
   _check-type("cv", cv, (dictionary,), "a CV data dictionary")
-  // Every field is optional, as in JSON Resume (`{}` is a CV), but
-  // `basics`, when set, is the dictionary its readers expect.
-  _check-type(
-    "cv.basics",
-    cv.at("basics", default: none),
-    (dictionary, type(none)),
-    "a dictionary",
-  )
   // A misspelt section (`publication:`) would otherwise vanish silently.
   _check-unknown-keys(cv.keys(), _cv-keys, "CV top-level")
   let cv = _canonical-cv(cv, prefs)

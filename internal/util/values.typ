@@ -1,5 +1,5 @@
 // Generic value helpers: presence checks, joins, grouping, rounding,
-// label templates and URL encoding. Safe for every layer, components
+// label templates, URL encoding and content's plain text. Safe for every layer, components
 // included; the dict readers are in `fields.typ`. `_present` is the
 // canonical "is this field set" check.
 
@@ -79,8 +79,9 @@
       .to-dict()
 )
 
-// Content's text, for alt text, which takes a string: `document.title`
-// is content, `[Jane Doe]` set from a string. One case per kind of
+// Content's text, as a string, for alt text and author matching
+// (`none` stays `none`): `document.title` is content, `[Jane Doe]` set
+// from a string. One case per kind of
 // element, the first that matches returning.
 #let _plain(it) = {
   if it == none or type(it) == str { return it }

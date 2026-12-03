@@ -169,8 +169,11 @@
   _entry-rating(group, "level", _skill-levels, prefs.max-rating)
 }
 
-// Names as the publication owners are matched: trimmed, lowercased.
-#let _owner-keys(names) = names.map(n => lower(n.trim()))
+// Names as the publication owners are matched: trimmed, lowercased;
+// an absent one (`none`) dropped.
+#let _owner-keys(names) = (
+  names.filter(n => n != none).map(n => lower(n.trim()))
+)
 
 // A publication's `authors`, strings, in published order, trimmed,
 // each flagged when it's one of `owners` (`_owner-keys`), ignoring
