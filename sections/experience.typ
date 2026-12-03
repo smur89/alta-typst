@@ -3,11 +3,11 @@
 // line, optional term row + location, optional italic preamble,
 // bulleted highlights. They differ only in their section label and in
 // the dict key naming the organisation (`work` uses `name`,
-// `volunteer` uses `organization`), and `volunteer[]`
-// cannot have a `keywords` section
+// `volunteer` uses `organization`); only `work[]` has a `type`, after
+// the organisation, and a `keywords` section
 
 #import "../internal/util/fields.typ": _field
-#import "../internal/data/cv.typ": _entry-period, _location-parts
+#import "../internal/data/cv.typ": _entry-period, _location-parts, _work-type
 #import "../internal/components/entry.typ": _entry
 #import "../internal/components/frame.typ": _section
 
@@ -27,6 +27,7 @@
   e => _entry(
     labels,
     .._entry-slots(e, "name", format-date, labels),
+    details: (_work-type(e, labels.work-types),),
     // Read leniently: 1.8.0 didn't draw them, so accepted any value;
     // `_lenient-fields` dropped any but an array of text.
     keywords: e.at("keywords", default: ()),

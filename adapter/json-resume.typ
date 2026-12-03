@@ -94,11 +94,12 @@
 // publication authors (`_resume`).
 
 // work[] and volunteer[]: the same entry, the organisation under a
-// different key; only work shows keywords.
-#let _role(e, org, ctx, keywords: ()) = entry(
+// different key; only work shows its type and keywords.
+#let _role(e, org, ctx, details: (), keywords: ()) = entry(
   title: _field(e, "position"),
   org: _field(e, org),
   org-url: _field(e, "url"),
+  details: details,
   date: _period(e, ctx),
   location: _location(e),
   summary: _field(e, "summary"),
@@ -109,7 +110,13 @@
 #let work(cv, ctx) = _section(
   ctx.labels.work,
   adapter.entries(cv, "work"),
-  e => _role(e, "name", ctx, keywords: e.at("keywords", default: ())),
+  e => _role(
+    e,
+    "name",
+    ctx,
+    details: (adapter.work-type(e, ctx.labels.work-types),),
+    keywords: e.at("keywords", default: ()),
+  ),
 )
 
 #let volunteer(cv, ctx) = _section(

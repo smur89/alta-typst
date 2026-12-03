@@ -73,6 +73,16 @@ patent  = "Patents"
 thesis  = "Theses"
 talk    = "Talks"
 
+# A work entry's `type`: JSON Resume's recommended values. Lowercase:
+# the printed type's first letter is capitalised.
+[work-types]
+full-time  = "full-time"
+part-time  = "part-time"
+contract   = "contract"
+freelance  = "freelance"
+internship = "internship"
+temporary  = "temporary"
+
 # Deprecated for `preferences.publication-icons`: icons are styling,
 # not text to translate. Still honoured beneath the preference, which
 # wins key by key; removed in the next major (#239).

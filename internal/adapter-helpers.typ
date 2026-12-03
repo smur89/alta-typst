@@ -10,7 +10,7 @@
 #import "data/contacts.typ": _contact-rows, _linked-contacts
 #import "data/cv.typ": (
   _altacv, _entry-rating, _entry-type, _fluency-terms, _location-parts,
-  _type-groups,
+  _type-groups, _work-type,
 )
 #import "data/cv-checks.typ": (
   _check-basics-location, _check-location, _location-text-rule,
@@ -177,6 +177,15 @@
 /// -> str, none
 #let entry-type(entry) = _entry-type(entry)
 
+/// A `work[]` entry's `type` as `alta()` prints it, after the
+/// organisation, or `none`.
+///
+/// - entry (dictionary): A `work[]` entry.
+/// - types (dictionary): The labels, lowercase-keyed:
+///   `adapter.labels().work-types`.
+/// -> str, none
+#let work-type(entry, types) = _work-type(entry, types)
+
 /// Entries grouped by `type` (`entry-type`) as `alta()` groups them:
 /// `(group, items)` pairs in the order each group first appears.
 /// Pairs rather than a dictionary, as the untyped group may be `none`,
@@ -198,12 +207,13 @@
 /// and checked as `alta(labels: ..)`'s are. Keys are `alta()`'s
 /// kebab-case label names (`work`, `present`, `other-projects`);
 /// `months` is the twelve month names, `publication-types` a heading
-/// per publication `type` code, lowercase. Call it in `context`, where
+/// per publication `type` code and `work-types` a word per recommended
+/// work `type`, both lowercase-keyed. Call it in `context`, where
 /// the document's language is known.
 ///
 /// - overrides (dictionary): Labels to override, as `alta()`'s
-///   `labels:` takes them; a `publication-types` entry overrides that
-///   one heading.
+///   `labels:` takes them; a `publication-types` or `work-types` entry
+///   overrides that one label.
 /// -> dictionary
 #let labels(overrides: (:)) = (
   _merge-options(

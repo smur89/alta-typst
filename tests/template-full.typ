@@ -56,6 +56,7 @@
     (
       name: "Globex",
       position: "Software Engineer",
+      type: "contract",
       location: "Remote",
       startDate: "2018-01",
       endDate: "2022-02",

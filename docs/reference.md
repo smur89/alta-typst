@@ -9,7 +9,7 @@ Everything the package reads and exports. The [README](../README.md) shows how t
 
 ## Data schema
 
-The CV follows JSON Resume 1.11.0 ([schema](https://jsonresume.org/schema/)), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Every field is optional, and every document in JSON Resume's conformance suite renders. The one difference: a top-level key JSON Resume doesn't define panics, so a misspelt section (`publication:`) doesn't silently disappear; put extension data in `custom`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged: `basics.pronouns` (which JSON Resume [removed](https://github.com/jsonresume/jsonresume.org/pull/629)), a location's `address` and `postalCode`, and, for now, `work[].type`, entries' `skills` and `skills[].id`, `languages[].scale`, `meta.language` and `meta.translations`. Inline Markdown in prose fields prints as written for now.
+The CV follows JSON Resume 1.11.0 ([schema](https://jsonresume.org/schema/)), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Every field is optional, and every document in JSON Resume's conformance suite renders. The one difference: a top-level key JSON Resume doesn't define panics, so a misspelt section (`publication:`) doesn't silently disappear; put extension data in `custom`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged: `basics.pronouns` (which JSON Resume [removed](https://github.com/jsonresume/jsonresume.org/pull/629)), a location's `address` and `postalCode`, and, for now, entries' `skills` and `skills[].id`, `languages[].scale`, `meta.language` and `meta.translations`. Inline Markdown in prose fields prints as written for now.
 
 ### Top-level keys
 
@@ -69,7 +69,7 @@ Every entry section has the same layout: the title with its date at the right ed
 
 | Section | Title | Facts line | Also reads |
 |---|---|---|---|
-| `work` | `position` | `name` (linked by `url`) | `location`, dates, `summary`, `highlights`, `keywords` |
+| `work` | `position` | `name` (linked by `url`) · `type` | `location`, dates, `summary`, `highlights`, `keywords` |
 | `volunteer` | `position` | `organization` (linked by `url`) | `location`, dates, `summary`, `highlights` |
 | `education` | `studyType`, else `area` | `institution` (linked by `url`) | `location`, dates, `summary`, `courses`; a line above the courses with `area` (when `studyType` is the title) and `score` |
 | `projects` | `name` (linked by `url`) | `entity · roles` | dates, `summary`, `highlights`, `keywords`, `type` |
@@ -77,6 +77,8 @@ Every entry section has the same layout: the title with its date at the right ed
 | `awards` | `title` (linked by `custom.altacv.url`) | `awarder` | `date`, `summary` |
 
 An entry without its title field (`name` for projects and certificates, `title` for awards) is skipped.
+
+A **work** entry's `type` is how the role was held. JSON Resume's recommended values (`full-time`, `part-time`, `contract`, `freelance`, `internship`, `temporary`) print as their `labels.work-types`, and so does a combination of them, in its order with the first letter capitalised: `"part-time contract"` prints "Part-time contract". Any other type prints as written. A `career-break` adds nothing.
 
 **Projects** with a `type` are grouped under a heading per type, each with its icon (`project-icons`); untyped projects pool under `labels.other-projects` ("Other"). If no project has a type, the list is flat.
 
@@ -243,6 +245,7 @@ Every string the template prints. The defaults are [`internal/data/labels-en.tom
 | `document-title` | `"{name} — CV"`, the PDF title |
 | `months` | `("Jan", "Feb", …, "Dec")`, exactly twelve |
 | `publication-types` | `(article: "Articles", book: "Books", patent: "Patents", thesis: "Theses", talk: "Talks")`, merged entry by entry; other types print as given (deprecated) |
+| `work-types` | `(full-time: "full-time", part-time: "part-time", contract: "contract", freelance: "freelance", internship: "internship", temporary: "temporary")`, merged entry by entry |
 
 `page-number` and `document-title` are templates, so a translation can reorder them (`"Seite {current} von {total}"`). A missing required or unknown placeholder panics.
 
@@ -346,6 +349,7 @@ The `adapter` module holds the readers `alta()` maps a CV with, for [your own ma
 | `adapter.basics-contacts(basics, linked:, maps-provider:, full-urls:, icons:)` | The contact bar's records from `basics`, for `cv-header(contacts: ..)`. |
 | `adapter.fluency-rating(entry, max:)` | A language's rating from its `custom.altacv.rating` or its `fluency` term, else `none`. |
 | `adapter.entry-type(entry)` | A project's or publication's `type`, trimmed, or `none` when it's untyped. |
+| `adapter.work-type(entry, types)` | A work entry's `type` as `alta()` prints it, from `types` (`adapter.labels().work-types`), or `none` when it's untyped or a `career-break`. |
 | `adapter.group-by-type(items, key:, untyped:)` | `(group, items)` pairs by `type`, in the order each group first appears: a typed entry's group is `key(type)` (`lower` to ignore case), the untyped's `untyped`, which a type of that name shares. `alta()` groups projects with `untyped: labels.other-projects`, and publications with `key: lower, untyped: "article"`. |
 | `adapter.labels(overrides:)` | The labels in the document's language, the template's over them and `overrides` over both. Call it in `context`. |
 | `adapter.preferences(overrides:)` | Every preference, `overrides` merged over the defaults and checked. |

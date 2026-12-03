@@ -9,8 +9,8 @@
 //     `basics.url` and three profile networks, and a QR code to the
 //     homepage.
 //   • `meta` populates the PDF metadata date / keywords / description.
-//   • Work: open-ended + closed roles, `summary` preamble, highlights,
-//     keywords.
+//   • Work: open-ended + closed roles, a recommended `type` and a
+//     combined one, `summary` preamble, highlights, keywords.
 //   • Volunteer: distinct organisation/position shape.
 //   • Areas of focus: `custom.altacv.focusAreas`, a short list.
 //   • Skills: two tag groups.
@@ -116,6 +116,7 @@
       name: "Acme Corp",
       url: "https://acme.example.com",
       position: "Senior Software Engineer",
+      type: "full-time",
       location: "Dublin, Ireland",
       startDate: ago(years: 4),
       // `endDate` omitted → renders as "Present".
@@ -133,6 +134,7 @@
     (
       name: "Liffey Labs",
       position: "Software Engineer",
+      type: "part-time contract",
       location: "Remote",
       startDate: ago(years: 7),
       endDate: ago(years: 5),

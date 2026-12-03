@@ -52,7 +52,7 @@
 #let _section-specs = (
   work: (
     column: "left",
-    fields: _role + (name: _text-rule),
+    fields: _role + (name: _text-rule, type: _string-rule),
     check: _check-entry-location,
   ),
   volunteer: (

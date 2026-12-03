@@ -13,6 +13,9 @@
 //   2. `position` is optional in JSON Resume: entries without it render
 //      (org line leads, no role heading) rather than panic. An entry
 //      without an org skips the org line, leaving no blank gap.
+//   3. `type` follows the org on its line: a recommended value as its
+//      label, a combination word by word, free text as written; a
+//      career break adds nothing, and a type still shows without an org.
 
 #import "../lib.typ": alta
 
@@ -133,3 +136,31 @@
   query(link).map(l => l.dest).filter(d => not d.starts-with("mailto:")),
   ("https://acme.example.com",),
 )
+
+#pagebreak()
+
+#alta((
+  basics: (name: "Jane Doe", email: "jane@example.com"),
+  work: (
+    (
+      name: "Acme Corp",
+      position: "Engineer",
+      type: "full-time",
+      startDate: "2022-01",
+    ),
+    (
+      name: "Beta Ltd",
+      position: "Engineer",
+      type: "part-time contract",
+      startDate: "2021",
+    ),
+    (name: "Gamma", position: "Engineer", type: "Locum", startDate: "2020"),
+    (
+      type: "career-break",
+      startDate: "2019",
+      endDate: "2020",
+      summary: [Travelled.],
+    ),
+    (position: "Consultant", type: "freelance", startDate: "2018"),
+  ),
+))

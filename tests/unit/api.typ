@@ -50,5 +50,6 @@
     "labels",
     "location-parts",
     "preferences",
+    "work-type",
   ),
 )

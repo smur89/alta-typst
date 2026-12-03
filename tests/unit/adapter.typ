@@ -145,6 +145,25 @@
 #assert.eq(adapter.entry-type((type: " ")), none)
 #assert.eq(adapter.entry-type((:)), none)
 
+// work-type: recommended words labelled, the first capitalised; other
+// types as written; none for a career break or no type.
+#let types = (contract: "contract", part-time: "part-time")
+#assert.eq(adapter.work-type((type: "contract"), types), "Contract")
+#assert.eq(
+  adapter.work-type((type: " Part-time  CONTRACT "), types),
+  "Part-time contract",
+)
+#assert.eq(
+  adapter.work-type((type: "part-time locum"), types),
+  "part-time locum",
+)
+#assert.eq(adapter.work-type((type: "Career-Break"), types), none)
+#assert.eq(adapter.work-type((type: " "), types), none)
+#context assert.eq(
+  adapter.work-type((type: "internship"), adapter.labels().work-types),
+  "Internship",
+)
+
 // basics-contacts: the details, a linebreak, then the profiles, as
 // cv-header takes them, linked per `linked`.
 #let basics = (
