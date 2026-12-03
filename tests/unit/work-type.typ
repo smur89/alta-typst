@@ -3,17 +3,18 @@
 
 #import "/lib.typ": alta, altacv
 
-#let role(..type) = (name: "Acme", position: "Engineer", ..type.named())
+#let role = (name: "Acme", position: "Engineer")
 #let cv = (
   work: (
-    role(type: "part-time contract"),
-    role(type: "Locum"),
-    role(type: "career-break"),
-    role(),
+    role + (type: "part-time contract"),
+    role + (type: "Locum"),
+    role + (type: "career-break"),
+    role,
   ),
 )
-// Each facts line's text, gathered as it's laid out (it's built in
-// `context`, so a query sees no text).
+// Each facts line's text, gathered as it's laid out: it's built in
+// `context`, so a query sees no text, and the organisation is a run
+// of its own, so a string show rule can't match across it.
 #let seen = state("facts", ())
 #show <alta-facts>: it => {
   seen.update(l => l + ("",))

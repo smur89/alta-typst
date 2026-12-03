@@ -150,9 +150,8 @@
 // for a `career-break`, which isn't how a role was held.
 #let _work-type(entry, types) = {
   let type = _entry-type(entry)
-  if type == none { return none }
-  let words = lower(type).split()
-  if words == ("career-break",) { return none }
+  let words = if type != none { lower(type).split() }
+  if words in (none, ("career-break",)) { return none }
   if not words.all(w => w in types) { return type }
   let label = words.map(w => types.at(w)).join(" ")
   let first = label.clusters().at(0, default: "")

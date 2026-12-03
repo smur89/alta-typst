@@ -72,6 +72,7 @@
     (
       name: "Liffey Labs",
       position: "Software Engineer",
+      type: "contract",
       location: "Remote",
       startDate: "2019-06",
       endDate: "2022-01",

@@ -57,6 +57,7 @@
     (
       name: "Saotharlanna Life",
       position: "Innealtóir Bogearraí",
+      type: "contract",
       location: "Cian, Éire",
       startDate: "2019-06",
       endDate: "2021-12",
