@@ -353,7 +353,7 @@ The `adapter` module holds the readers `alta()` maps a CV with, for [your own ma
 | `adapter.fluency-rating(entry, max:)` | A language's rating from its `custom.altacv.rating` or its `fluency` term, else `none`. |
 | `adapter.entry-type(entry)` | A project's or publication's `type`, trimmed, or `none` when it's untyped. |
 | `adapter.work-type(entry, types)` | A work entry's `type` as `alta()` prints it, from `types` (`adapter.labels().work-types`), or `none` when it's untyped or a career break. |
-| `adapter.markdown(value)` | A prose field's inline Markdown as content, as `alta()` reads it; a string with no marks, content or `none` as it is. |
+| `adapter.markdown(cv)` | The CV with its prose fields' inline Markdown read as `alta()` reads it, for a mapping given the raw CV (`resume()` applies it). |
 | `adapter.work-title(entry, label)` | A work entry's title as `alta()` prints it: its `position`, or `label` (`adapter.labels().career-break`) for a career break. |
 | `adapter.group-by-type(items, key:, untyped:)` | `(group, items)` pairs by `type`, in the order each group first appears: a typed entry's group is `key(type)` (`lower` to ignore case), the untyped's `untyped`, which a type of that name shares. `alta()` groups projects with `untyped: labels.other-projects`, and publications with `key: lower, untyped: "article"`. |
 | `adapter.labels(overrides:)` | The labels in the document's language, the template's over them and `overrides` over both. Call it in `context`. |

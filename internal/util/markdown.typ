@@ -10,44 +10,40 @@
 #let _literal = regex(
   "\\\\([\\\\`*_\\[\\]()!#])|`([^`]+)`|\\[([^\\]]+)\\]\\(([^)\\s]+)\\)",
 )
-#let _strong = regex(
-  "\\*\\*([^*\\s](?:[^*]*[^*\\s])?)\\*\\*|__([^_\\s](?:[^_]*[^_\\s])?)__",
+// Text between `mark`s, starting and ending on a non-space, without
+// `char`, the mark's character.
+#let _span(mark, char) = (
+  mark + "([^" + char + "\\s](?:[^" + char + "]*[^" + char + "\\s])?)" + mark
 )
-#let _emphasis = regex(
-  "\\*([^*\\s](?:[^*]*[^*\\s])?)\\*|_([^_\\s](?:[^_]*[^_\\s])?)_",
-)
+#let _strong = regex(_span("\\*\\*", "*") + "|" + _span("__", "_"))
+#let _emphasis = regex(_span("\\*", "*") + "|" + _span("_", "_"))
+#let _any-mark = regex("[*_`\\[\\\\]")
 #let _word-char = regex("[\\p{L}\\p{N}_]")
 #let _safe-url = regex("(?i)^(https?://|mailto:)")
 
 // `text` split at `pattern`'s matches: each match through `on-match`,
 // the text between through `on-text`, joined.
 #let _split(text, pattern, on-match, on-text) = {
-  let (parts, last) = text
-    .matches(pattern)
-    .fold(((), 0), ((parts, last), m) => (
-      parts + (on-text(text.slice(last, m.start)), on-match(m)),
-      m.end,
-    ))
-  (parts + (on-text(text.slice(last)),)).join()
+  let matches = text.matches(pattern)
+  let starts = matches.map(m => m.start) + (text.len(),)
+  let ends = (0,) + matches.map(m => m.end)
+  let gaps = ends.zip(starts).map(((a, b)) => on-text(text.slice(a, b)))
+  gaps.zip(matches.map(on-match) + (none,)).flatten().join()
 }
-
-// An underscore mark counts only between non-word characters.
-#let _at-word-edge(text, m) = (
-  (m.start == 0 or text.slice(m.start - 1, m.start).match(_word-char) == none)
-    and (
-      m.end == text.len()
-        or text.slice(m.end).clusters().first().match(_word-char) == none
-    )
-)
 
 #let _emphasised(text) = _split(
   text,
   _emphasis,
   m => {
     let (star, under) = m.captures
-    if star != none { emph(star) } else if _at-word-edge(text, m) {
-      emph(under)
-    } else { m.text }
+    // An underscore mark counts only between non-word characters.
+    let at-edge = (
+      not text.slice(0, m.start).ends-with(_word-char)
+        and not text.slice(m.end).starts-with(_word-char)
+    )
+    if star != none { emph(star) } else if at-edge { emph(under) } else {
+      m.text
+    }
   },
   t => t,
 )
@@ -62,9 +58,7 @@
 // `value`'s inline Markdown as content; a string without any marks, or
 // a non-string, as it is.
 #let _inline-markdown(value) = {
-  if type(value) != str or not value.contains(regex("[*_`\\[\\\\]")) {
-    return value
-  }
+  if type(value) != str or not value.contains(_any-mark) { return value }
   _split(
     value,
     _literal,

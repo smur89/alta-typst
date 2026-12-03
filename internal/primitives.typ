@@ -3,7 +3,7 @@
 // `name`, `term`, `tag`, `divider`, `styled-link` are re-exported from `lib.typ` for
 // custom layouts; underscored helpers are internal.
 
-#import "design/styles.typ": _part
+#import "design/styles.typ": _link-look, _part
 #import "context.typ": _theme
 #import "design/theme.typ": _as-is
 #import "util/values.typ": _join-present, _plain, _present
@@ -292,9 +292,5 @@
 /// - dest (str, none): A URL to link it to.
 /// -> content
 #let styled-link(content, dest: none) = context {
-  let theme = _theme()
-  let styled = (theme.treatment.link)(
-    text(fill: theme.colours.accent, content),
-  )
-  _link-if(dest, styled)
+  _link-if(dest, _link-look(_theme(), content))
 }

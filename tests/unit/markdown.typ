@@ -7,9 +7,8 @@
 
 #import "/lib.typ": adapter, alta, altacv
 #import "/adapter/json-resume.typ": resume
+#import "/internal/util/markdown.typ": _inline-markdown as md
 #import "_plain.typ": plain
-
-#let md = adapter.markdown
 // Bold as `*…*`, emphasis and code as their text, a link as
 // `label<url>`, so a check pins each mark.
 #let shape(c) = if type(c) == str { c } else if c.func() == emph {
@@ -82,3 +81,9 @@
 #context assert.eq(bold.get(), 4, message: "in the template")
 #resume(cv)
 #context assert.eq(bold.get(), 6, message: "through resume() given the raw CV")
+
+// adapter.markdown: the CV with only its prose fields read.
+#let read = adapter.markdown(cv)
+#assert.eq(type(read.basics.summary), content)
+#assert.eq(type(read.work.first().highlights.first()), content)
+#assert.eq(read.volunteer, cv.volunteer)
