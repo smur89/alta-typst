@@ -15,8 +15,7 @@
 //   • Volunteer: distinct organisation/position shape.
 //   • Areas of focus: `custom.altacv.focusAreas`, a short list.
 //   • Skills: two tag groups.
-//   • Languages: a `fluency` string, a CEFR `scale`, and a half-dot
-//     `custom.altacv.rating`.
+//   • Languages: a `fluency` string and CEFR `scale`s.
 //   • Education: `studyType` + `score` + `courses`, plus the `area`
 //     fallback for an entry missing `studyType`.
 //   • Certificates: a full entry (link, credential ID, expiry), a dated
@@ -183,7 +182,7 @@
   languages: (
     (language: "English", fluency: "Native"),
     (language: "French", scale: (framework: "CEFR", level: "C1")),
-    (language: "Portuguese", custom: (altacv: (rating: 2.5))),
+    (language: "Portuguese", scale: (framework: "CEFR", level: "A2")),
   ),
 
   education: (

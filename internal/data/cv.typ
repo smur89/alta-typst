@@ -116,57 +116,57 @@
   "Master": 1.0,
 )
 
-// A `term` (one of `terms`) as a rating on a scale of `max`, rounded
-// to the half; `none` for anything else.
-#let _term-rating(term, terms, max) = {
+// The value of `term` in `terms`, matched trimmed and ignoring case;
+// `none` for a term it lacks or a non-string.
+#let _term-match(term, terms) = {
   if type(term) != str { return none }
   let key = lower(term.trim())
   let match = terms.pairs().find(((t, _)) => lower(t) == key)
-  if match != none { _round-half(match.last() * max) }
+  if match != none { match.last() }
 }
+
+// A `term` (one of `terms`) as a rating on a scale of `max`, rounded
+// to the half; `none` for anything else.
+#let _term-rating(term, terms, max) = {
+  let fraction = _term-match(term, terms)
+  if fraction != none { _round-half(fraction * max) }
+}
+
+// A rating fallback for `_entry-rating`: `entry`'s `field` as a term.
+#let _field-term(entry, field, terms, max) = () => _term-rating(
+  entry.at(field, default: none),
+  terms,
+  max,
+)
+
+// `levels`, lowest first, as evenly spaced fractions of the full
+// scale, the highest 1.
+#let _steps(..levels) = (
+  levels
+    .pos()
+    .enumerate()
+    .map(((i, level)) => (level, (i + 1) / levels.pos().len()))
+    .to-dict()
+)
 
 // Published language scales (`languages[].scale`, JSON Resume 1.9.0):
 // each level as a fraction of the full scale, as `_term-rating` takes.
 #let _scale-levels = (
-  cefr: (
-    "A1": 1 / 6,
-    "A2": 2 / 6,
-    "B1": 3 / 6,
-    "B2": 4 / 6,
-    "C1": 5 / 6,
-    "C2": 1.0,
-  ),
-  jlpt: ("N5": 0.2, "N4": 0.4, "N3": 0.6, "N2": 0.8, "N1": 1.0),
-  hsk: ("1": 1 / 6, "2": 2 / 6, "3": 3 / 6, "4": 4 / 6, "5": 5 / 6, "6": 1.0),
+  cefr: _steps("A1", "A2", "B1", "B2", "C1", "C2"),
+  jlpt: _steps("N5", "N4", "N3", "N2", "N1"),
+  hsk: _steps("1", "2", "3", "4", "5", "6"),
   // 0 is no proficiency; a plus level is half a step up.
-  ilr: (
-    "0": 0.0,
-    "0+": 0.1,
-    "1": 0.2,
-    "1+": 0.3,
-    "2": 0.4,
-    "2+": 0.5,
-    "3": 0.6,
-    "3+": 0.7,
-    "4": 0.8,
-    "4+": 0.9,
-    "5": 1.0,
-  ),
+  ilr: ("0": 0.0)
+    + _steps("0+", "1", "1+", "2", "2+", "3", "3+", "4", "4+", "5"),
 )
 
-// A `languages[].scale` as a rating on a scale of `max`, to the half,
-// its framework matched ignoring case; `none` for a framework or level
-// `_scale-levels` doesn't know.
+// A `languages[].scale` as a rating on a scale of `max`, to the half;
+// `none` for a framework or level `_scale-levels` doesn't know.
 #let _scale-rating(scale, max) = {
-  let framework = if type(scale) == dictionary {
-    _string-at(scale, "framework")
-  }
-  if framework != none {
-    _term-rating(
-      scale.at("level", default: none),
-      _scale-levels.at(lower(framework.trim()), default: (:)),
-      max,
-    )
+  let scale = _dict-or-empty(scale)
+  let levels = _term-match(_string-at(scale, "framework"), _scale-levels)
+  if levels != none {
+    _term-rating(scale.at("level", default: none), levels, max)
   }
 }
 
@@ -184,11 +184,12 @@
 
 // A language's rating on a scale of `max`: by its `scale`, else its
 // `fluency` term; `none` when neither gives one, so `fluency` shows
-// as text.
+// as text. #239: the deprecated `custom.altacv.rating` still wins
+// (`_entry-rating`), until it's removed.
 #let _language-rating(entry, max) = _entry-rating(
   entry,
   () => _scale-rating(entry.at("scale", default: none), max),
-  () => _term-rating(entry.at("fluency", default: none), _fluency-terms, max),
+  _field-term(entry, "fluency", _fluency-terms, max),
 )
 
 // A `projects[]`, `publications[]` or `work[]` entry's `type`,
@@ -247,8 +248,9 @@
 // `skill-level-display`: where it has one (`auto`, `"rating"`), else
 // `none`, so the level shows as text.
 #let _skill-rating(group, prefs) = if prefs.skill-level-display != "text" {
-  _entry-rating(group, () => _term-rating(
-    group.at("level", default: none),
+  _entry-rating(group, _field-term(
+    group,
+    "level",
     _skill-levels,
     prefs.max-rating,
   ))

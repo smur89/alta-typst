@@ -1,13 +1,15 @@
 // A language's `scale` rates it, standalone and in the template
 // (`adapter.fluency-rating` is the one reading): CEFR, JLPT, HSK and
 // ILR levels onto `max-rating`, to the half, ignoring case and
-// surrounding spaces. A `custom.altacv.rating` wins over it; an
+// surrounding spaces. The deprecated `custom.altacv.rating` (#239)
+// still wins over it until it's removed; an
 // unknown framework or level falls through to `fluency`.
 
 #import "/lib.typ": adapter, alta, altacv
 
-#let r(fw, lv, max: 6) = adapter.fluency-rating(
-  (language: "X", scale: (framework: fw, level: lv)),
+// A language rated from its scale, plus any other fields given.
+#let r(fw, lv, max: 6, ..fields) = adapter.fluency-rating(
+  (language: "X", scale: (framework: fw, level: lv)) + fields.named(),
   max: max,
 )
 #assert.eq(r("CEFR", "C2"), 6)
@@ -21,24 +23,8 @@
 #assert.eq(r("ILR", "5", max: 5), 5)
 #assert.eq(r("ILR", "2+", max: 5), 2.5)
 #assert.eq(r("ACTFL", "Superior"), none)
-#assert.eq(
-  adapter.fluency-rating(
-    (language: "X", scale: (framework: "ACTFL", level: "x"), fluency: "Native"),
-    max: 5,
-  ),
-  5,
-)
-#assert.eq(
-  adapter.fluency-rating(
-    (
-      language: "X",
-      scale: (framework: "CEFR", level: "A1"),
-      custom: (altacv: (rating: 4)),
-    ),
-    max: 5,
-  ),
-  4,
-)
+#assert.eq(r("ACTFL", "x", max: 5, fluency: "Native"), 5)
+#assert.eq(r("CEFR", "A1", max: 5, custom: (altacv: (rating: 4))), 4)
 #assert.eq(adapter.fluency-rating((language: "X", scale: "C1"), max: 5), none)
 
 // Both render paths draw a scale-rated language.

@@ -27,12 +27,11 @@ In Typst, a full date can also be a `datetime` (`datetime(year: 2024, month: 6, 
 
 ### Extensions
 
-altacv reads four optional fields the JSON Resume schema has no place for, from its own namespace in the schema's `custom` object. Other keys under `custom` are ignored.
+altacv reads three optional fields the JSON Resume schema has no place for, from its own namespace in the schema's `custom` object. Other keys under `custom` are ignored.
 
 ```typst
 (
   custom: (altacv: (focusAreas: ([Distributed systems], [Developer tooling]))),
-  languages: ((language: "German", fluency: "Fluent", custom: (altacv: (rating: 3.5))),),
   skills: ((name: "Frontend", keywords: ("React",), custom: (altacv: (rating: 2.5))),),
   awards: ((title: "Best Paper", custom: (altacv: (url: "https://example.com/paper"))),),
 )
@@ -41,8 +40,7 @@ altacv reads four optional fields the JSON Resume schema has no place for, from 
 | Field | Effect |
 |---|---|
 | `custom.altacv.focusAreas` (root) | An "Areas of Focus" section of prose bullets. Its section key and label are `focus-areas`. |
-| `languages[].custom.altacv.rating` | An exact rating, 0 to `max-rating` in 0.5 steps; wins over `scale` and `fluency`. Prefer JSON Resume's `scale` where a published framework fits. |
-| `skills[].custom.altacv.rating` | The same for a skill group; wins over `level`. |
+| `skills[].custom.altacv.rating` | An exact rating for a skill group, 0 to `max-rating` in 0.5 steps; wins over `level`. |
 | `awards[].custom.altacv.url` | Links the award title. |
 
 ### `basics`
@@ -95,7 +93,7 @@ A **work** entry's `type` is how the role was held. JSON Resume's recommended va
 
 **Skills** are `{name, level, keywords}` groups: the name as a category tag, then the keywords as tags. A `level` of `Beginner`, `Novice`, `Intermediate`, `Advanced`, `Expert` or `Master` (any case) shows as dots, scaled to `max-rating`; any other level shows as text. `skill-level-display` forces `"rating"` (a level that doesn't map then panics) or `"text"`. Groups with no keywords are skipped.
 
-**Languages** are `{language, fluency, scale}`. A `scale`, the level on a published scale (`{framework: "CEFR", level: "C1"}`), shows as dots for the frameworks that map onto `max-rating`: CEFR (A1 to C2, six even steps), JLPT (N5 to N1), HSK (1 to 6) and ILR (0 to 5, its plus levels half a step), any case, to the half. Without one, or with a framework or level it doesn't know, the `fluency` decides: LinkedIn's fluency terms (`Native`, `Bilingual`, `Full Professional`, `Professional Working`, `Limited Working`, `Elementary`, any case) show as dots, and other strings as text. An exact [rating extension](#extensions) wins over both. An entry with none of them shows the language alone.
+**Languages** are `{language, fluency, scale}`. A `scale`, the level on a published scale (`{framework: "CEFR", level: "C1"}`), shows as dots for the frameworks that map onto `max-rating`: CEFR (A1 to C2, six even steps), JLPT (N5 to N1), HSK (1 to 6) and ILR (0 to 5, its plus levels half a step), any case, to the half. Without one, or with a framework or level it doesn't know, the `fluency` decides: LinkedIn's fluency terms (`Native`, `Bilingual`, `Full Professional`, `Professional Working`, `Limited Working`, `Elementary`, any case) show as dots, and other strings as text. An entry with neither shows the language alone.
 
 **Interests** are `{name, keywords}` lines: `Music: Trad, Jazz`. For prose bullets, use `custom.altacv.focusAreas`.
 
@@ -350,7 +348,7 @@ The `adapter` module holds the readers `alta()` maps a CV with, for [your own ma
 | `adapter.format-date(value, format:, months:)` | A JSON Resume date formatted per `date-format`: `"2024-06"` reads `"Jun 2024"`. |
 | `adapter.location-parts(location)` | A location's city, region and country code that are set, in that order, for you to join. |
 | `adapter.basics-contacts(basics, linked:, maps-provider:, full-urls:, icons:)` | The contact bar's records from `basics`, for `cv-header(contacts: ..)`. |
-| `adapter.fluency-rating(entry, max:)` | A language's rating from its `custom.altacv.rating`, its `scale` or its `fluency` term, else `none`. |
+| `adapter.fluency-rating(entry, max:)` | A language's rating from its `scale` or its `fluency` term, else `none`. |
 | `adapter.entry-type(entry)` | A project's or publication's `type`, trimmed, or `none` when it's untyped. |
 | `adapter.work-type(entry, types)` | A work entry's `type` as `alta()` prints it, from `types` (`adapter.labels().work-types`), or `none` when it's untyped or a career break. |
 | `adapter.markdown(cv)` | The CV with its prose fields' inline Markdown read as `alta()` reads it, for a mapping given the raw CV (`resume()` applies it). |
@@ -377,7 +375,8 @@ Still accepted; removed in the next major release ([#239](https://github.com/smu
 | `labels.lang` (standalone only; it panics in the template) | `set text(lang: ..)`, which also picks the built-in labels. |
 | `labels.articles` | `labels.publication-types.article`. |
 | `labels.publication-icons` | The `publication-icons` preference. |
-| The top-level `focusAreas`, `languages[].rating` and `awards[].url` | `custom.altacv.focusAreas`, `.rating` and `.url` ([extensions](#extensions)), which win when both are set. |
+| The top-level `focusAreas` and `awards[].url` | `custom.altacv.focusAreas` and `.url` ([extensions](#extensions)), which win when both are set. |
+| `languages[].custom.altacv.rating`, and the older top-level `languages[].rating` | `languages[].scale` (`{framework: "CEFR", level: "C1"}`). Until it's removed, an exact rating still wins over `scale` and `fluency`. A language whose level fits none of the [supported frameworks](#sections) shows its `fluency`. |
 | `description` in `work`, `volunteer` and `projects` | `summary`, which wins. |
 | Plural free-text publication types (`"Talks"`) | The type code (`"talk"`). |
 | A string `basics.image` (it resolves inside the package, not from your file) | `path("photo.jpg")`, or bytes. In a `resume.json`, drop `image` and set the photo in Typst. |

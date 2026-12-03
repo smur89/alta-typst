@@ -75,7 +75,7 @@
   languages: (
     (language: "Gaeilge", fluency: "Native"),
     (language: "Béarla", fluency: "Native"),
-    (language: "Français", custom: (altacv: (rating: 3))),
+    (language: "Français", scale: (framework: "CEFR", level: "B1")),
   ),
 
   education: (

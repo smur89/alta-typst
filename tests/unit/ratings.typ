@@ -1,13 +1,15 @@
-// Unit checks for `_entry-rating` and `_term-rating` (data/cv.typ),
+// Unit checks for `_skill-rating` and `_term-rating` (data/cv.typ),
 // with skill level terms. A language's fluency is
 // `adapter.fluency-rating`'s, in adapter.typ.
 
-#import "/internal/data/cv.typ": _entry-rating, _skill-levels, _term-rating
+#import "/internal/data/cv.typ": (
+  _skill-levels, _skill-rating as skill, _term-rating,
+)
 
-#let _skill-rating(group, max) = _entry-rating(group, () => _term-rating(
-  group.at("level", default: none),
-  _skill-levels,
-  max,
+// The skill section's reading, rated as the default `auto` display.
+#let _skill-rating(group, max) = skill(group, (
+  skill-level-display: auto,
+  max-rating: max,
 ))
 
 // _skill-rating: `custom.altacv.rating` wins, known levels scale to

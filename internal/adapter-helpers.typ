@@ -143,9 +143,8 @@
   rows.map(row => row.map(as-contact)).join((linebreak(),), default: ())
 }
 
-/// A language's fluency as `alta()` rates it: its
-/// `custom.altacv.rating`, else its `scale` (`(framework: "CEFR",
-/// level: "C1")`), else its `fluency` term
+/// A language's fluency as `alta()` rates it: its `scale`
+/// (`(framework: "CEFR", level: "C1")`), else its `fluency` term
 /// (`"Native"`, `"Professional Working"`, …), on a scale of `max`, to
 /// the half; `none` when none gives one, which `alta()` shows as text.
 ///
@@ -158,7 +157,7 @@
 ) = _language-rating(entry, max)
 
 /// One of altacv's own fields, from its `custom.altacv` namespace on
-/// the CV or an entry: `focusAreas`, a skill's or language's `rating`,
+/// the CV or an entry: `focusAreas`, a skill's `rating`,
 /// an award's `url`.
 ///
 /// - obj (dictionary): The CV, or one of its entries.
