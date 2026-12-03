@@ -27,7 +27,7 @@
   _dict-or-empty(obj.at("custom", default: none)).at("altacv", default: none),
 )
 
-// One of altacv's non-spec fields (`focusAreas`, `languages[].rating`,
+// One of altacv's non-spec fields (`focusAreas`, `skills[].rating`,
 // `awards[].url`) from its own `custom` namespace (#242), on the CV
 // root or an entry. `_canonical-cv` has already lifted the deprecated
 // top-level forms there.
@@ -141,13 +141,10 @@
 
 // `levels`, lowest first, as evenly spaced fractions of the full
 // scale, the highest 1.
-#let _steps(..levels) = (
-  levels
-    .pos()
-    .enumerate()
-    .map(((i, level)) => (level, (i + 1) / levels.pos().len()))
-    .to-dict()
-)
+#let _steps(..levels) = {
+  let levels = levels.pos()
+  levels.enumerate().map(((i, l)) => (l, (i + 1) / levels.len())).to-dict()
+}
 
 // Published language scales (`languages[].scale`, JSON Resume 1.9.0):
 // each level as a fraction of the full scale, as `_term-rating` takes.

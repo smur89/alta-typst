@@ -104,10 +104,9 @@
   rating
 }
 
-// A `custom.altacv.rating` wins over `fluency`, so a `fluency` it
-// leaves to show must be a string. JSON Resume requires neither: a
-// language with neither shows its name alone. A `scale` rates it,
-// so its parts must be strings.
+// A `scale`'s parts are strings, and a `fluency` no (deprecated)
+// `custom.altacv.rating` overrides is a string. JSON Resume requires
+// neither: a language with neither shows its name alone.
 #let _check-language(key, entry, prefs) = {
   let scale = entry.at("scale", default: none)
   if scale != none {

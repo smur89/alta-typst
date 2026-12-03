@@ -1,9 +1,9 @@
 // A language's `scale` rates it, standalone and in the template
 // (`adapter.fluency-rating` is the one reading): CEFR, JLPT, HSK and
 // ILR levels onto `max-rating`, to the half, ignoring case and
-// surrounding spaces. The deprecated `custom.altacv.rating` (#239)
-// still wins over it until it's removed; an
-// unknown framework or level falls through to `fluency`.
+// surrounding spaces. An unknown framework or level falls through to
+// `fluency`. (The deprecated `custom.altacv.rating` winning over both
+// is `tests/unit/adapter.typ`'s.)
 
 #import "/lib.typ": adapter, alta, altacv
 
@@ -24,7 +24,6 @@
 #assert.eq(r("ILR", "2+", max: 5), 2.5)
 #assert.eq(r("ACTFL", "Superior"), none)
 #assert.eq(r("ACTFL", "x", max: 5, fluency: "Native"), 5)
-#assert.eq(r("CEFR", "A1", max: 5, custom: (altacv: (rating: 4))), 4)
 #assert.eq(adapter.fluency-rating((language: "X", scale: "C1"), max: 5), none)
 
 // Both render paths draw a scale-rated language.

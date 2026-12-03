@@ -9,8 +9,9 @@
 //      ILR plus level rounds to a half dot above the default cap.
 //   3–5. LinkedIn `fluency` strings scale to `max-rating`, rounded to
 //      the nearest half, so they fit any dot count instead of
-//      overflowing a smaller scale, as an ILR `scale` does. Fluency matches case-insensitively (Portuguese:
-//      lowercase, padded). The default 5-dot scale, then 4 and 6 dots.
+//      overflowing a smaller scale, as a `scale` does. Fluency matches
+//      case-insensitively (Portuguese: lowercase, padded). The default
+//      5-dot scale, then 4 and 6 dots.
 //   6. `skills[].level`: a known level turns into dots on the
 //      `max-rating` scale (`Master` fills them, `Intermediate` 3 of 5),
 //      `custom.altacv.rating` overrides it, an unknown level shows as

@@ -69,8 +69,8 @@
 #assert.eq(adapter.location-parts(""), ())
 
 // fluency-rating: the deprecated `custom.altacv.rating` (#239) as
-// given, over the fluency, until it's removed;
-// else LinkedIn's fluency terms, ignoring case and surrounding spaces,
+// given, over the fluency, until it's removed; else LinkedIn's fluency
+// terms, ignoring case and surrounding spaces,
 // on the scale of `max`, to the half (Full Professional is 0.8: 3.2
 // of 4 rounds to 3, 4.8 of 6 to 5); any other term `none`.
 #let fluency(term, max: 5) = adapter.fluency-rating(

@@ -376,7 +376,7 @@ Still accepted; removed in the next major release ([#239](https://github.com/smu
 | `labels.articles` | `labels.publication-types.article`. |
 | `labels.publication-icons` | The `publication-icons` preference. |
 | The top-level `focusAreas` and `awards[].url` | `custom.altacv.focusAreas` and `.url` ([extensions](#extensions)), which win when both are set. |
-| `languages[].custom.altacv.rating`, and the older top-level `languages[].rating` | `languages[].scale` (`{framework: "CEFR", level: "C1"}`). Until it's removed, an exact rating still wins over `scale` and `fluency`. A language whose level fits none of the [supported frameworks](#sections) shows its `fluency`. |
+| `languages[].custom.altacv.rating`, and the older top-level `languages[].rating` | `languages[].scale` (`{framework: "CEFR", level: "C1"}`). Until it's removed, an exact rating still wins over `scale` and `fluency`. |
 | `description` in `work`, `volunteer` and `projects` | `summary`, which wins. |
 | Plural free-text publication types (`"Talks"`) | The type code (`"talk"`). |
 | A string `basics.image` (it resolves inside the package, not from your file) | `path("photo.jpg")`, or bytes. In a `resume.json`, drop `image` and set the photo in Typst. |

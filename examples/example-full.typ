@@ -176,9 +176,6 @@
     ),
   ),
 
-  // Languages exercise every supported input: a named `fluency` string
-  // and numeric `custom.altacv.rating` (with fractional half-dot
-  // precision).
   languages: (
     (language: "English", fluency: "Native"),
     (language: "French", scale: (framework: "CEFR", level: "C1")),
