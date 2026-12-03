@@ -283,7 +283,11 @@
   if tag == none { return none }
   let (lang, ..rest) = lower(tag.trim()).split("-")
   if lang.match(_lang-re) == none { return none }
-  let region = rest.find(part => part.match(regex("^[a-z]{2}$")) != none)
+  // The region comes before any extension or private-use sequence,
+  // each led by a one-letter subtag (`de-u-co-phonebk`, `de-x-ch`).
+  let end = rest.position(p => p.len() == 1)
+  let subtags = if end == none { rest } else { rest.slice(0, end) }
+  let region = subtags.find(part => part.match(regex("^[a-z]{2}$")) != none)
   (lang: lang, region: region)
 }
 

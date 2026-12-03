@@ -17,6 +17,13 @@
     (lang: "zh", region: "tw"),
     message: "script skipped",
   )
+  assert.eq(lang("de-CH"), (lang: "de", region: "ch"))
+  assert.eq(lang("de-x-CH"), (lang: "de", region: none), message: "private use")
+  assert.eq(
+    lang("de-u-co-phonebk"),
+    (lang: "de", region: none),
+    message: "an extension",
+  )
   assert.eq(lang("english"), (:), message: "not a language code")
   assert.eq(adapter.language((:)), (:))
 }
