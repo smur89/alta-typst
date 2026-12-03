@@ -2,7 +2,8 @@
 // it: `**strong**` or `__strong__`, `*emphasis*` or `_emphasis_` (an
 // underscore only at a word's edge, so `snake_case` stays), `` `code` ``
 // and `[links](https://…)`, keeping only `http`, `https` and `mailto`
-// targets. A backslash makes a mark literal. Block syntax stays text.
+// targets, labelled `<alta-internal-markdown-link>` for the template to
+// style. A backslash makes a mark literal. Block syntax stays text.
 
 // Read first, left to right, so no emphasis is read inside them: an
 // escaped character, a code span, a link (its label gets its own pass).
@@ -72,7 +73,7 @@
       if escaped != none { escaped } else if code != none {
         raw(code)
       } else if url.match(_safe-url) != none {
-        link(url, _marked(label))
+        [#link(url, _marked(label))<alta-internal-markdown-link>]
       } else { _marked(label) }
     },
     _marked,

@@ -67,8 +67,15 @@
 // A location's parts, which `entry` joins in the theme's style.
 #let _location(obj) = adapter.location-parts(obj.at("location", default: none))
 
-// Highlights as a list, the entry's body.
-#let _bullets(obj) = obj.at("highlights", default: ()).map(h => [- #h]).join()
+// A prose field (every `summary`, projects' `description`) with its
+// inline Markdown read.
+#let _prose(obj, key) = adapter.markdown(_field(obj, key))
+
+// Highlights as a list, the entry's body, each through `read`:
+// `adapter.markdown` where JSON Resume reads inline Markdown in them.
+#let _bullets(obj, read: h => h) = (
+  obj.at("highlights", default: ()).map(h => [- #read(h)]).join()
+)
 
 // A `==` group heading led by its icon, in the heading's colour: the
 // icon's box and the gap after it in the heading's own `em`.
@@ -94,18 +101,18 @@
 // publication authors (`_resume`).
 
 // work[] and volunteer[]: the same entry, the organisation under a
-// different key; only work titles a career break and shows its type
-// and keywords.
-#let _role(e, title, org, ctx, details: (), keywords: ()) = entry(
+// different key; only work titles a career break, shows its type and
+// keywords, and reads Markdown in its highlights (`body`).
+#let _role(e, title, org, ctx, body, details: (), keywords: ()) = entry(
   title: title,
   org: _field(e, org),
   org-url: _field(e, "url"),
   details: details,
   date: _period(e, ctx),
   location: _location(e),
-  summary: _field(e, "summary"),
+  summary: _prose(e, "summary"),
   keywords: keywords,
-  _bullets(e),
+  body,
 )
 
 #let work(cv, ctx) = _section(
@@ -116,6 +123,7 @@
     adapter.work-title(e, ctx.labels.career-break),
     "name",
     ctx,
+    _bullets(e, read: adapter.markdown),
     details: (adapter.work-type(e, ctx.labels.work-types),),
     keywords: e.at("keywords", default: ()),
   ),
@@ -124,22 +132,22 @@
 #let volunteer(cv, ctx) = _section(
   ctx.labels.volunteer,
   adapter.entries(cv, "volunteer"),
-  e => _role(e, _field(e, "position"), "organization", ctx),
+  e => _role(e, _field(e, "position"), "organization", ctx, _bullets(e)),
 )
 
 // The summary, else the `description`, which JSON Resume keeps as that
 // field's deprecated alias.
 #let _project(p, ctx) = {
-  let summary = _field(p, "summary")
+  let summary = _prose(p, "summary")
   entry(
     title: p.name,
     url: _field(p, "url"),
     org: _field(p, "entity"),
     roles: p.at("roles", default: ()),
     date: _period(p, ctx),
-    summary: if summary != none { summary } else { _field(p, "description") },
+    summary: if summary != none { summary } else { _prose(p, "description") },
     keywords: p.at("keywords", default: ()),
-    _bullets(p),
+    _bullets(p, read: adapter.markdown),
   )
 }
 
@@ -177,7 +185,7 @@
   ),
   date: _date(_field(p, "releaseDate"), ctx),
   identifiers: p.at("identifiers", default: (:)),
-  _field(p, "summary"),
+  _prose(p, "summary"),
 )
 
 // Under a heading per `type` code, matched ignoring case, the untyped
@@ -263,7 +271,7 @@
       org-url: _field(e, "url"),
       date: _period(e, ctx),
       location: _location(e),
-      summary: _field(e, "summary"),
+      summary: _prose(e, "summary"),
       keywords-lead: (
         (if study-type != none { area },),
         (_field(e, "score"),),
@@ -287,7 +295,7 @@
       org: _field(c, "issuer"),
       details: (_field(c, "credentialId"),),
       date: if expiry != none { (issued, _date(expiry, ctx)) } else { issued },
-      summary: _field(c, "summary"),
+      summary: _prose(c, "summary"),
     )
   })
 }
@@ -300,7 +308,7 @@
     url: adapter.custom(a, "url"),
     org: _field(a, "awarder"),
     date: _date(_field(a, "date"), ctx),
-    summary: _field(a, "summary"),
+    summary: _prose(a, "summary"),
   ),
 )
 
@@ -407,7 +415,7 @@
 // width, so a justified summary stretches to the column rather than to
 // its own widest line.
 #let intro(cv, ctx) = {
-  let summary = _field(cv.at("basics", default: (:)), "summary")
+  let summary = _prose(cv.at("basics", default: (:)), "summary")
   if summary != none [#block(
     width: 100%,
     par[#[#summary#[]]<alta-summary>],

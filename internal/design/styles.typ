@@ -45,9 +45,14 @@
 
 // For `show: _base-styles.with(theme)`, with the built theme
 // (`_theme-for`): the paragraph and list rules every page renders
-// under, the template's and standalone `alta()`'s.
+// under, the template's and standalone `alta()`'s, and the look of a
+// link written in a CV's inline Markdown, a `styled-link`'s.
 #let _base-styles(theme, body) = {
   let (par: p, list: l, ..) = theme
+  show <alta-internal-markdown-link>: it => {
+    set text(fill: theme.colours.accent)
+    (theme.treatment.link)(it)
+  }
   set par(leading: p.leading, spacing: p.spacing)
   set list(
     marker: [•],

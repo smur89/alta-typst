@@ -10,8 +10,8 @@
 //     homepage.
 //   • `meta` populates the PDF metadata date / keywords / description.
 //   • Work: open-ended + closed roles, a recommended `type` and a
-//     combined one, a career break, `summary` preamble, highlights,
-//     keywords.
+//     combined one, a career break, `summary` preamble, highlights
+//     (one a string with inline Markdown: a link and bold), keywords.
 //   • Volunteer: distinct organisation/position shape.
 //   • Areas of focus: `custom.altacv.focusAreas`, a short list.
 //   • Skills: two tag groups.
@@ -148,8 +148,8 @@
       highlights: (
         [Built and shipped the first version of a SaaS product from
           scratch alongside a two-person team.],
-        [Introduced the CI/CD pipeline and developer-onboarding flow
-          that scaled the engineering org from 3 to 15.],
+        // A string, so its inline Markdown is read: a link and bold.
+        "Introduced the [CI/CD pipeline](https://github.com/features/actions) and developer-onboarding flow that scaled the engineering org from **3 to 15**.",
       ),
       keywords: ("Python", "Go", "AWS", "GitHub Actions"),
     ),
@@ -250,7 +250,7 @@
       name: "Hyperion",
       type: "Application",
       entity: "Acme Corp",
-      summary: "Distributed task scheduler in Rust",
+      summary: "Distributed task scheduler in `Rust`",
       startDate: ago(months: 29),
       endDate: ago(months: 22),
       url: "https://github.com/seanomurchu/hyperion",

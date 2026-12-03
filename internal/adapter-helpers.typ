@@ -7,6 +7,7 @@
 
 #import "util/checks.typ": _check, _enum-rule
 #import "util/dates.typ": _format-date
+#import "util/markdown.typ": _inline-markdown
 #import "data/contacts.typ": _contact-rows, _linked-contacts
 #import "data/cv.typ": (
   _altacv, _entry-rating, _entry-type, _fluency-terms, _location-parts,
@@ -185,6 +186,16 @@
 ///   `adapter.labels().work-types`.
 /// -> str, none
 #let work-type(entry, types) = _work-type(entry, types)
+
+/// A prose field's inline Markdown (JSON Resume 1.8.0) as `alta()`
+/// reads it: `**strong**`, `*emphasis*`, `` `code` `` and
+/// `[links](https://…)` as content; a string with no marks, or content,
+/// as it is. `alta()` reads it in every `summary`, work's and projects'
+/// `highlights`, and projects' `description`.
+///
+/// - value (str, content, none): The field's value.
+/// -> str, content, none
+#let markdown(value) = _inline-markdown(value)
 
 /// A `work[]` entry's title as `alta()` prints it: its `position`, or
 /// `label` for a career break (`type: "career-break"`).

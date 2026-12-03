@@ -49,6 +49,7 @@
     "group-by-type",
     "labels",
     "location-parts",
+    "markdown",
     "preferences",
     "work-title",
     "work-type",
