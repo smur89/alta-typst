@@ -5,5 +5,5 @@
 
 #import "adapter-helpers.typ": (
   basics-contacts, custom, entries, entry-type, fluency-rating, format-date,
-  group-by-type, labels, location-parts, preferences, work-type,
+  group-by-type, labels, location-parts, preferences, work-title, work-type,
 )

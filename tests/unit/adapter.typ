@@ -159,6 +159,15 @@
 )
 #assert.eq(adapter.work-type((type: "Career-Break"), types), none)
 #assert.eq(adapter.work-type((type: " "), types), none)
+
+// work-title: the position, or the label for a career break, its
+// `type` in any case and trimmed.
+#assert.eq(adapter.work-title((position: "Engineer"), "Break"), "Engineer")
+#assert.eq(
+  adapter.work-title((position: "X", type: " Career-Break "), "Break"),
+  "Break",
+)
+#assert.eq(adapter.work-title((type: "contract"), "Break"), none)
 #context assert.eq(
   adapter.work-type((type: "internship"), adapter.labels().work-types),
   "Internship",

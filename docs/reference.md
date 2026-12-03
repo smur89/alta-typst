@@ -69,7 +69,7 @@ Every entry section has the same layout: the title with its date at the right ed
 
 | Section | Title | Facts line | Also reads |
 |---|---|---|---|
-| `work` | `position` | `name` (linked by `url`) · `type` | `location`, dates, `summary`, `highlights`, `keywords` |
+| `work` | `position`, or `labels.career-break` for a career break | `name` (linked by `url`) · `type` | `location`, dates, `summary`, `highlights`, `keywords` |
 | `volunteer` | `position` | `organization` (linked by `url`) | `location`, dates, `summary`, `highlights` |
 | `education` | `studyType`, else `area` | `institution` (linked by `url`) | `location`, dates, `summary`, `courses`; a line above the courses with `area` (when `studyType` is the title) and `score` |
 | `projects` | `name` (linked by `url`) | `entity · roles` | dates, `summary`, `highlights`, `keywords`, `type` |
@@ -78,7 +78,7 @@ Every entry section has the same layout: the title with its date at the right ed
 
 An entry without its title field (`name` for projects and certificates, `title` for awards) is skipped.
 
-A **work** entry's `type` is how the role was held. JSON Resume's recommended values (`full-time`, `part-time`, `contract`, `freelance`, `internship`, `temporary`) print as their `labels.work-types`, and so does a combination of them, in its order with the first letter capitalised: `"part-time contract"` prints "Part-time contract". Any other type prints as written. A `career-break` adds nothing.
+A **work** entry's `type` is how the role was held. JSON Resume's recommended values (`full-time`, `part-time`, `contract`, `freelance`, `internship`, `temporary`) print as their `labels.work-types`, and so does a combination of them, in its order with the first letter capitalised: `"part-time contract"` prints "Part-time contract". Any other type prints as written. A **career break** (`type: "career-break"`, with its dates and an optional `summary`) is titled `labels.career-break` ("Career break") in place of a position, with no type on its facts line.
 
 **Projects** with a `type` are grouped under a heading per type, each with its icon (`project-icons`); untyped projects pool under `labels.other-projects` ("Other"). If no project has a type, the list is flat.
 
@@ -238,6 +238,7 @@ Every string the template prints. The defaults are [`internal/data/labels-en.tom
 | `references` | `"References"` |
 | `references-available-on-request` | `"References available upon request."` |
 | `other-projects` | `"Other"`, the group for untyped projects |
+| `career-break` | `"Career break"`, a career break's title |
 | `present` | `"Present"` |
 | `date`, `location` | `"Date"`, `"Location"`: read aloud by screen readers before an entry's date and location, not printed |
 | `last-modified` | `"Last updated"` |
@@ -349,7 +350,8 @@ The `adapter` module holds the readers `alta()` maps a CV with, for [your own ma
 | `adapter.basics-contacts(basics, linked:, maps-provider:, full-urls:, icons:)` | The contact bar's records from `basics`, for `cv-header(contacts: ..)`. |
 | `adapter.fluency-rating(entry, max:)` | A language's rating from its `custom.altacv.rating` or its `fluency` term, else `none`. |
 | `adapter.entry-type(entry)` | A project's or publication's `type`, trimmed, or `none` when it's untyped. |
-| `adapter.work-type(entry, types)` | A work entry's `type` as `alta()` prints it, from `types` (`adapter.labels().work-types`), or `none` when it's untyped or a `career-break`. |
+| `adapter.work-type(entry, types)` | A work entry's `type` as `alta()` prints it, from `types` (`adapter.labels().work-types`), or `none` when it's untyped or a career break. |
+| `adapter.work-title(entry, label)` | A work entry's title as `alta()` prints it: its `position`, or `label` (`adapter.labels().career-break`) for a career break. |
 | `adapter.group-by-type(items, key:, untyped:)` | `(group, items)` pairs by `type`, in the order each group first appears: a typed entry's group is `key(type)` (`lower` to ignore case), the untyped's `untyped`, which a type of that name shares. `alta()` groups projects with `untyped: labels.other-projects`, and publications with `key: lower, untyped: "article"`. |
 | `adapter.labels(overrides:)` | The labels in the document's language, the template's over them and `overrides` over both. Call it in `context`. |
 | `adapter.preferences(overrides:)` | Every preference, `overrides` merged over the defaults and checked. |

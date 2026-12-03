@@ -14,8 +14,9 @@
 //      (org line leads, no role heading) rather than panic. An entry
 //      without an org skips the org line, leaving no blank gap.
 //   3. `type` follows the org on its line: a recommended value as its
-//      label, a combination word by word, free text as written; a
-//      career break adds nothing, and a type still shows without an org.
+//      label, a combination word by word, free text as written, and
+//      still shows without an org. A career break is titled "Career
+//      break", with no type on its facts line.
 
 #import "../lib.typ": alta
 
