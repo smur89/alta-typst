@@ -144,8 +144,8 @@
   ),
 
   // ── Frame 3 ─ rust + no image + single column ───────────────────
-  // Single-column layout (`column-ratio: 1`) led by areas of focus,
-  // skills and languages, then work, projects and education, with
+  // Single-column layout (`column-ratio: 1`) led by skills and
+  // languages, then work, projects and education, with
   // closure-formatted quarterly date labels ("Q3 2024").
   (
     cv: no-image(cv),
@@ -158,7 +158,7 @@
           let quarter = int((parts.month - 1) / 3) + 1
           "Q" + str(quarter) + " " + str(parts.year)
         },
-        left-column-sections: ("focus-areas", "skills", "languages", "work"),
+        left-column-sections: ("skills", "languages", "work"),
         right-column-sections: ("projects", "education"),
       ),
   ),
@@ -269,6 +269,7 @@
           "languages",
           "education",
           "certificates",
+          "awards",
           "interests",
         ),
         right-column-sections: (
@@ -276,7 +277,6 @@
           "publications",
           "work",
           "volunteer",
-          "awards",
         ),
       ),
   ),
@@ -296,7 +296,7 @@
         photo-shape: "rounded",
         column-ratio: 1,
         left-column-sections: ("education", "work", "projects"),
-        right-column-sections: ("skills", "languages", "awards"),
+        right-column-sections: ("skills", "languages"),
       ),
     wrap: body => in-ga({
       set par(justify: true)
@@ -380,13 +380,13 @@
           "languages",
           "education",
           "certificates",
+          "awards",
         ),
         right-column-sections: (
           "publications",
           "projects",
           "work",
           "volunteer",
-          "awards",
         ),
       ),
   ),

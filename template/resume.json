@@ -34,6 +34,7 @@
       "name": "Acme Corp",
       "url": "https://acme.example.com",
       "position": "Senior Software Engineer",
+      "type": "full-time",
       "location": "Dublin, Ireland",
       "startDate": "2022-01",
       "summary": "Platform team lead. Owns the event-sourcing stack.",
@@ -53,6 +54,12 @@
         "Shipped the first version of a SaaS product alongside a two-person team.",
         "Built the CI/CD pipeline that scaled the engineering org from 3 to 15."
       ]
+    },
+    {
+      "type": "career-break",
+      "startDate": "2018-09",
+      "endDate": "2019-06",
+      "summary": "Travelled through South-East Asia."
     }
   ],
   "skills": [
