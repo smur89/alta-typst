@@ -143,11 +143,20 @@
   if raw != none and raw.trim() != "" { raw.trim() }
 }
 
+// A `work[]` entry's title: its `position`, or `label` for a career
+// break (`type: "career-break"`, in any case), which has none.
+#let _work-title(entry, label) = {
+  let type = _entry-type(entry)
+  if type != none and lower(type) == "career-break" { label } else {
+    _field(entry, "position")
+  }
+}
+
 // A `work[]` entry's `type` as it prints. When every word is one of
 // `types`' keys (JSON Resume's recommended `full-time`, `contract`, …,
 // combinable as `part-time contract`), their labels in its order, the
 // first letter capitalised; else as written. `none` when untyped, or
-// for a `career-break`, which isn't how a role was held.
+// for a career break, which isn't how a role was held.
 #let _work-type(entry, types) = {
   let type = _entry-type(entry)
   let words = if type != none { lower(type).split() }

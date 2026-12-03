@@ -35,6 +35,9 @@ articles = "Articles"
 # all-untyped list renders flat).
 other-projects = "Other"
 
+# The title of a work entry with `type: "career-break"`.
+career-break = "Career break"
+
 # Rendered in date ranges when `endDate` is empty.
 present = "Present"
 

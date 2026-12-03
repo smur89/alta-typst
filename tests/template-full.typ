@@ -61,6 +61,7 @@
       startDate: "2018-01",
       endDate: "2022-02",
     ),
+    (type: "career-break", startDate: "2017-06", endDate: "2017-12"),
   ),
   volunteer: (
     (

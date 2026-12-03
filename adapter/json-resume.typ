@@ -94,9 +94,10 @@
 // publication authors (`_resume`).
 
 // work[] and volunteer[]: the same entry, the organisation under a
-// different key; only work shows its type and keywords.
-#let _role(e, org, ctx, details: (), keywords: ()) = entry(
-  title: _field(e, "position"),
+// different key; only work titles a career break and shows its type
+// and keywords.
+#let _role(e, title, org, ctx, details: (), keywords: ()) = entry(
+  title: title,
   org: _field(e, org),
   org-url: _field(e, "url"),
   details: details,
@@ -112,6 +113,7 @@
   adapter.entries(cv, "work"),
   e => _role(
     e,
+    adapter.work-title(e, ctx.labels.career-break),
     "name",
     ctx,
     details: (adapter.work-type(e, ctx.labels.work-types),),
@@ -122,7 +124,7 @@
 #let volunteer(cv, ctx) = _section(
   ctx.labels.volunteer,
   adapter.entries(cv, "volunteer"),
-  e => _role(e, "organization", ctx),
+  e => _role(e, _field(e, "position"), "organization", ctx),
 )
 
 // The summary, else the `description`, which JSON Resume keeps as that

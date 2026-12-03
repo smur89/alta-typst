@@ -10,7 +10,8 @@
 //     homepage.
 //   • `meta` populates the PDF metadata date / keywords / description.
 //   • Work: open-ended + closed roles, a recommended `type` and a
-//     combined one, `summary` preamble, highlights, keywords.
+//     combined one, a career break, `summary` preamble, highlights,
+//     keywords.
 //   • Volunteer: distinct organisation/position shape.
 //   • Areas of focus: `custom.altacv.focusAreas`, a short list.
 //   • Skills: two tag groups.
@@ -130,6 +131,12 @@
         [Mentored three engineers from mid to senior level.],
       ),
       keywords: ("Scala", "Go", "Kafka", "Kubernetes"),
+    ),
+    (
+      type: "career-break",
+      startDate: ago(years: 5),
+      endDate: ago(years: 4),
+      summary: [Parental leave.],
     ),
     (
       name: "Liffey Labs",

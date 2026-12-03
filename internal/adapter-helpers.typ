@@ -10,7 +10,7 @@
 #import "data/contacts.typ": _contact-rows, _linked-contacts
 #import "data/cv.typ": (
   _altacv, _entry-rating, _entry-type, _fluency-terms, _location-parts,
-  _type-groups, _work-type,
+  _type-groups, _work-title, _work-type,
 )
 #import "data/cv-checks.typ": (
   _check-basics-location, _check-location, _location-text-rule,
@@ -185,6 +185,15 @@
 ///   `adapter.labels().work-types`.
 /// -> str, none
 #let work-type(entry, types) = _work-type(entry, types)
+
+/// A `work[]` entry's title as `alta()` prints it: its `position`, or
+/// `label` for a career break (`type: "career-break"`).
+///
+/// - entry (dictionary): A `work[]` entry.
+/// - label (str, content): A career break's title:
+///   `adapter.labels().career-break`.
+/// -> str, content, none
+#let work-title(entry, label) = _work-title(entry, label)
 
 /// Entries grouped by `type` (`entry-type`) as `alta()` groups them:
 /// `(group, items)` pairs in the order each group first appears.

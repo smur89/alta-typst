@@ -74,6 +74,7 @@
         [An píblíne CI/CD a thógáil a lig don fhoireann innealtóireachta fás ó 3 go 15.],
       ),
     ),
+    (summary: [Taisteal trí Oirdheisceart na hÁise.]),
   ),
   skills: ((name: "Teangacha"), (name: "Bonneagar")),
   languages: ((language: "Béarla"), (language: "Gaeilge")),
