@@ -1,7 +1,5 @@
 // A CV in Irish. Its `meta.language: "ga"` picks the package's Irish
-// labels (`internal/data/labels-ga.toml`), as `set text(lang: "ga")`
-// does, which this example sets too, for the PDF's language tag: the
-// section headings, the
+// labels (`internal/data/labels-ga.toml`): the section headings, the
 // "I láthair" suffix for open-ended date ranges and abbreviated Irish
 // month names. The content is in Irish too, so the document reads
 // end-to-end.

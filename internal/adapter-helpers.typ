@@ -211,12 +211,9 @@
 ///
 /// - cv (dictionary): The CV.
 /// -> dictionary
-#let language(cv) = {
-  let cv-language = if text.lang == "en" and text.region == none {
-    _cv-language(cv)
-  }
-  if cv-language == none { (:) } else { cv-language }
-}
+#let language(cv) = if text.lang == "en" and text.region == none {
+  _cv-language(cv)
+} else { (:) }
 
 /// A `work[]` entry's title as `alta()` prints it: its `position`, or
 /// `label` for a career break (`type: "career-break"`).

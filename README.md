@@ -162,7 +162,7 @@ The contact bar shows `basics.email`, `phone`, `location`, `url` and `profiles`,
 
 ### Labels and language
 
-Every string the template prints is a label, and the labels follow the document's language, set with Typst's own rule after the show line: `#set text(lang: "ga")`. A CV whose `meta.language` names its language (`"ga"`) is drawn in it when you haven't set one; the PDF's language tag still comes from the document, so set it there too for a tagged PDF. The language also drives hyphenation, smart quotes and the PDF's language tag. English and Irish are built in ([a CV in Irish](https://github.com/smur89/alta-typst/blob/v1.10.0/examples/example-ga.typ) <!-- x-release-please-version -->); any other language keeps the English labels. Override any of them for the whole document with the template's `labels`:
+Every string the template prints is a label, and the labels follow the document's language, set with Typst's own rule after the show line: `#set text(lang: "ga")`. The language also drives hyphenation, smart quotes and the PDF's language tag. A CV whose `meta.language` names its language (`"ga"`) is drawn in it when you haven't set one, though only the document's own rule tags the PDF. English and Irish are built in ([a CV in Irish](https://github.com/smur89/alta-typst/blob/v1.10.0/examples/example-ga.typ) <!-- x-release-please-version -->); any other language keeps the English labels. Override any of them for the whole document with the template's `labels`:
 
 ```typst
 #show: altacv.with(labels: (

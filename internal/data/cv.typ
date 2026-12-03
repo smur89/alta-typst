@@ -8,7 +8,7 @@
 #import "../util/fields.typ": (
   _array-or-empty, _dict-or-empty, _field, _string-at,
 )
-#import "../util/values.typ": _lang-re, _present, _round-half
+#import "../util/values.typ": _lang-re, _present, _region-re, _round-half
 
 // A `references[]` entry's flag: only a real boolean counts, so a
 // stray `"yes"` doesn't hide a quote. Rendering reads it kebab-case
@@ -273,21 +273,21 @@
 }
 
 // A CV's `meta.language` (BCP 47, JSON Resume 1.8.0) as `set text(..)`
-// takes it (`adapter.language`), a script subtag skipped; `none` for a
+// takes it (`adapter.language`), a script subtag skipped; `(:)` for a
 // missing tag or one whose language isn't two or three letters.
 #let _cv-language(cv) = {
   let tag = _string-at(
     _dict-or-empty(_dict-or-empty(cv).at("meta", default: none)),
     "language",
   )
-  if tag == none { return none }
+  if tag == none { return (:) }
   let (lang, ..rest) = lower(tag.trim()).split("-")
-  if lang.match(_lang-re) == none { return none }
+  if lang.match(_lang-re) == none { return (:) }
   // The region comes before any extension or private-use sequence,
   // each led by a one-letter subtag (`de-u-co-phonebk`, `de-x-ch`).
   let end = rest.position(p => p.len() == 1)
   let subtags = if end == none { rest } else { rest.slice(0, end) }
-  let region = subtags.find(part => part.match(regex("^[a-z]{2}$")) != none)
+  let region = subtags.find(part => part.match(_region-re) != none)
   (lang: lang, region: region)
 }
 
