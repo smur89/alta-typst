@@ -268,7 +268,7 @@
     } else if type(item) == dictionary {
       item.at("name", default: none)
     } else { item })
-    .filter(name => name != none)
+    .filter(_present)
     .dedup()
 }
 

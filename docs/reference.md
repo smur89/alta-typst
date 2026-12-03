@@ -92,7 +92,7 @@ A **work** entry's `type` is how the role was held. JSON Resume's recommended va
 | `identifiers` | Persistent IDs keyed by scheme: `DOI 10.1000/182 · arXiv 2101.00001`. `doi`, `arxiv` and `pmid` are linked; others print as given. |
 | `type` | Groups publications under a heading per type, each with its icon (`publication-icons`). `article`, `book`, `patent`, `thesis` and `talk` have built-in headings (`labels.publication-types`); any other type is headed as written unless you add it there (deprecated: give it a heading in `labels.publication-types`). Untyped entries are articles. |
 
-**Skills** are `{name, level, keywords, id}` groups (`id`, a short handle such as `"ts"`, isn't drawn: entries' `skills` name a group by it): the name as a category tag, then the keywords as tags. A `level` of `Beginner`, `Novice`, `Intermediate`, `Advanced`, `Expert` or `Master` (any case) shows as dots, scaled to `max-rating`; any other level shows as text. `skill-level-display` forces `"rating"` (a level that doesn't map then panics) or `"text"`. Groups with no keywords are skipped.
+**Skills** are `{name, level, keywords, id}` groups: the name as a category tag, then the keywords as tags. A `level` of `Beginner`, `Novice`, `Intermediate`, `Advanced`, `Expert` or `Master` (any case) shows as dots, scaled to `max-rating`; any other level shows as text. `skill-level-display` forces `"rating"` (a level that doesn't map then panics) or `"text"`. Groups with no keywords are skipped. `id` isn't drawn; entries' `skills` can name the group by it.
 
 **Languages** are `{language, fluency, scale}`. A `scale`, the level on a published scale (`{framework: "CEFR", level: "C1"}`), shows as dots for the frameworks that map onto `max-rating`: CEFR (A1 to C2, six even steps), JLPT (N5 to N1), HSK (1 to 6) and ILR (0 to 5, its plus levels half a step), any case, to the half. Without one, or with a framework or level it doesn't know, the `fluency` decides: LinkedIn's fluency terms (`Native`, `Bilingual`, `Full Professional`, `Professional Working`, `Limited Working`, `Elementary`, any case) show as dots, and other strings as text. An entry with neither shows the language alone.
 
@@ -350,7 +350,7 @@ The `adapter` module holds the readers `alta()` maps a CV with, for [your own ma
 | `adapter.location-parts(location)` | A location's city, region and country code that are set, in that order, for you to join. |
 | `adapter.basics-contacts(basics, linked:, maps-provider:, full-urls:, icons:)` | The contact bar's records from `basics`, for `cv-header(contacts: ..)`. |
 | `adapter.fluency-rating(entry, max:)` | A language's rating from its `scale` or its `fluency` term, else `none`. |
-| `adapter.entry-skills(entry, groups)` | An entry's `skills` as `alta()` shows them, a name each: resolved against `groups` (the CV's top-level `skills`) by `id`, then `name`; repeats dropped. |
+| `adapter.entry-skills(entry, groups)` | An entry's `skills` as `alta()` shows them, a name each ([entry fields](#sections)), `groups` the CV's top-level `skills`. |
 | `adapter.entry-type(entry)` | A project's or publication's `type`, trimmed, or `none` when it's untyped. |
 | `adapter.work-type(entry, types)` | A work entry's `type` as `alta()` prints it, from `types` (`adapter.labels().work-types`), or `none` when it's untyped or a career break. |
 | `adapter.markdown(cv)` | The CV with its prose fields' inline Markdown read as `alta()` reads it, for a mapping given the raw CV (`resume()` applies it). |

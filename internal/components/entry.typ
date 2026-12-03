@@ -135,9 +135,8 @@
 // the title and the facts line. Without a title, the facts line
 // leads. The `skills` the entry used are a row of tags, and the
 // `keywords` (a project's stack, education's courses) end the entry as
-// one line; `keywords-lead` is a line of its own above
-// them (education's area and score), so it doesn't read as one of
-// them. A `body` (an entry written in markup's own prose, `blocks.typ`)
+// one line; `keywords-lead` is a line of its own above them
+// (education's area and score), so it doesn't read as one of them. A `body` (an entry written in markup's own prose, `blocks.typ`)
 // follows the highlights as it is, so the keywords still end the entry.
 //
 // Every fact is data, which the entry joins with the theme's
