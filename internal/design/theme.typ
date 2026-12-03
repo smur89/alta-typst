@@ -161,10 +161,11 @@
       row-gap: sp.small,
       facts-below: sp.medium,
       // Between the left side and the date or location at the right
-      // edge; each takes a line of its own, left aligned, past
-      // `side-max` of the column.
+      // edge; past `side-max` of the column, each takes a line of its
+      // own, `side-indent` in from the left.
       side-gap: sp.medium * 1em,
       side-max: 50%,
+      side-indent: sp.small * 1em,
     ),
     term: (below: sp.medium, inset: sp.x-small),
     // Fills and the outline lighten the accent, the text darkens it:
