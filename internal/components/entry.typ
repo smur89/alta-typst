@@ -24,15 +24,15 @@
 // location on the right, each led by its icon and flush with the
 // column's right edge. A long title wraps beside the date, unless the
 // date or location would take more than `entry.side-max` of the
-// column; then each takes a line of its own under its row, left
-// aligned like the lines it now sits among. A row
+// column; then each takes a line of its own under its row, indented
+// by `entry.side-indent` from the left. A row
 // with nothing on the right spans the grid. The grid sits in the
 // entry heading's block, so it keeps that spacing and stays with its
 // entry; after a facts line, `entry.facts-below`. The title's heading
 // is at `level`, or, when `auto`, by depth.
 #let _entry-head(title, facts, date, location, alts, level) = context {
   let theme = _theme()
-  let (side-gap, side-max, facts-below, row-gap) = theme.entry
+  let (side-gap, side-max, side-indent, facts-below, row-gap) = theme.entry
   let (lead, lead-size, under) = if title != none {
     (
       // `auto`, by depth: level 3, or 4 under a group (`components/frame.typ`).
@@ -89,14 +89,19 @@
     theme.subheading.entry + (below: below),
     text.size,
     layout(size => {
-      // Stacked, each side takes its own line, undropped and left
-      // aligned: flush right under a left-aligned row, it reads as
-      // misplaced.
+      // Stacked, each side takes its own line, undropped and slightly
+      // indented: flush right it reads as misplaced, flush left as one
+      // dense block with the row above.
       let own-line = rows.any(row => row.width > side-max * size.width)
       let cells = rows.map(row => if row.side == none {
         (grid.cell(colspan: if own-line { 1 } else { 2 }, row.left),)
       } else {
-        (row.left, if own-line { row.side } else { align(right, row.dropped) })
+        (
+          row.left,
+          if own-line { pad(left: side-indent, row.side) } else {
+            align(right, row.dropped)
+          },
+        )
       })
       grid(
         columns: if own-line { 1fr } else { (1fr, auto) },
