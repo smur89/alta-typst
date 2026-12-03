@@ -91,7 +91,7 @@
   projects: (
     (
       name: "foinse oscailte: kafka-idempotent",
-      summary: "Leabharlann bheag Scala do thomhaltóirí idempotent.",
+      summary: "Leabharlann bheag Scala do thomhaltóirí idempotent `Kafka`.",
       highlights: (
         [Is air atá an páipéar EuroSys thuas, a bhuaigh duais, bunaithe.],
       ),

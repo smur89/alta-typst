@@ -7,6 +7,7 @@
 
 #import "util/checks.typ": _check, _enum-rule
 #import "util/dates.typ": _format-date
+#import "data/canonical.typ": _markdown-cv
 #import "data/contacts.typ": _contact-rows, _linked-contacts
 #import "data/cv.typ": (
   _altacv, _entry-rating, _entry-type, _fluency-terms, _location-parts,
@@ -185,6 +186,16 @@
 ///   `adapter.labels().work-types`.
 /// -> str, none
 #let work-type(entry, types) = _work-type(entry, types)
+
+/// The CV with its prose fields' inline Markdown (JSON Resume 1.8.0)
+/// read as `alta()` reads it: `**strong**`, `*emphasis*`, `` `code` ``
+/// and `[links](https://…)` become content, in the fields
+/// docs/reference.md lists. For a mapping given the raw CV, as
+/// `resume()` is.
+///
+/// - cv (dictionary): The CV.
+/// -> dictionary
+#let markdown(cv) = _markdown-cv(cv)
 
 /// A `work[]` entry's title as `alta()` prints it: its `position`, or
 /// `label` for a career break (`type: "career-break"`).

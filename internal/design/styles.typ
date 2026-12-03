@@ -43,11 +43,19 @@
   body,
 )
 
+// A link's look, in the accent and the theme's link treatment: a
+// `styled-link`'s, and a link in a CV's inline Markdown.
+#let _link-look(theme, body) = (theme.treatment.link)(
+  text(fill: theme.colours.accent, body),
+)
+
 // For `show: _base-styles.with(theme)`, with the built theme
 // (`_theme-for`): the paragraph and list rules every page renders
-// under, the template's and standalone `alta()`'s.
+// under, the template's and standalone `alta()`'s, and the look of a
+// link written in a CV's inline Markdown (`_link-look`).
 #let _base-styles(theme, body) = {
   let (par: p, list: l, ..) = theme
+  show <alta-internal-markdown-link>: _link-look.with(theme)
   set par(leading: p.leading, spacing: p.spacing)
   set list(
     marker: [•],

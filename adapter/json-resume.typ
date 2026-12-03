@@ -467,7 +467,7 @@
 ///   its defaults and checked (`adapter.preferences()`).
 /// -> content
 #let resume(cv, preferences: (:)) = context _resume(
-  cv,
+  adapter.markdown(cv),
   adapter.labels(),
   adapter.preferences(overrides: preferences),
 )

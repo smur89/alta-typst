@@ -66,7 +66,7 @@
       startDate: "2022-01",
       summary: [Platform team lead. Owns the event-sourcing stack.],
       highlights: (
-        [Migrated a customer-facing monolith to event-driven services, halving p99 latency.],
+        [Migrated a customer-facing monolith to event-driven services, *halving p99 latency*.],
         [Rolled out an event-sourcing platform now used by four product teams.],
       ),
     ),
@@ -141,7 +141,7 @@
     (
       name: "open-source: kafka-idempotent",
       url: "https://example.com/projects/kafka-idempotent",
-      summary: "Small Scala library for idempotent consumers.",
+      summary: "Small Scala library for idempotent `Kafka` consumers.",
       startDate: "2023-04",
       keywords: ("Scala", "Kafka", "OSS"),
       highlights: (

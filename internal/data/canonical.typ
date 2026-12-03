@@ -8,6 +8,7 @@
   _array-or-empty, _dict-or-empty, _field, _string, _texts,
 )
 #import "../util/checks.typ": _check-type
+#import "../util/markdown.typ": _inline-markdown
 #import "../util/values.typ": _group-by, _map-at
 #import "../design/theme.typ": _accent-roles
 #import "cv.typ": _altacv-ns, _entry-type, _reference-usable
@@ -16,6 +17,26 @@
 // lifted into `custom.altacv` (which wins when both are set).
 #let _legacy-root-fields = ("focusAreas",)
 #let _legacy-entry-fields = (languages: ("rating",), awards: ("url",))
+
+// JSON Resume's prose fields, where its inline Markdown is read (1.8.0),
+// by section: every `summary`, work's and projects' `highlights`, and
+// projects' `description`. Elsewhere marks stay as written.
+#let _markdown-list(v) = if type(v) == array { v.map(_inline-markdown) } else {
+  v
+}
+#let _markdown-fields = (
+  work: (summary: _inline-markdown, highlights: _markdown-list),
+  volunteer: (summary: _inline-markdown),
+  education: (summary: _inline-markdown),
+  certificates: (summary: _inline-markdown),
+  awards: (summary: _inline-markdown),
+  publications: (summary: _inline-markdown),
+  projects: (
+    summary: _inline-markdown,
+    description: _inline-markdown,
+    highlights: _markdown-list,
+  ),
+)
 
 // #239: sections whose `description` is a deprecated alias of `summary`.
 #let _summary-alias-sections = ("work", "volunteer", "projects")
@@ -131,6 +152,23 @@
     .to-dict()
 )
 
+// `cv` with its prose fields' inline Markdown read, as content; values
+// of other types are left for the checks. Also the public
+// `adapter.markdown`, for a mapping given the raw CV.
+#let _markdown-cv(cv) = (
+  _markdown-fields
+    .pairs()
+    .fold(
+      _map-at(cv, "basics", b => _lenient-entry(b, (
+        summary: _inline-markdown,
+      ))),
+      (acc, (key, fields)) => _map-entries(acc, key, e => _lenient-entry(
+        e,
+        fields,
+      )),
+    )
+)
+
 // #239: `preferences.references-available-on-request` means the same as
 // one `availableOnRequest: true` entry when no reference is usable.
 #let _references-on-request(cv, prefs) = {
@@ -190,6 +228,7 @@
   cv => _map-entries(cv, "publications", _canonical-type),
   cv => _map-entries(cv, "projects", _trim-type),
   cv => _references-on-request(cv, prefs),
+  _markdown-cv,
   // Absent `basics` and `meta` read as empty, so their readers needn't
   // default them.
   cv => (basics: (:), meta: (:)) + cv,
