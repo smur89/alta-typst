@@ -161,8 +161,8 @@
       row-gap: sp.small,
       facts-below: sp.medium,
       // Between the left side and the date or location at the right
-      // edge; each takes a line of its own past `side-max` of the
-      // column.
+      // edge; each takes a line of its own, left aligned, past
+      // `side-max` of the column.
       side-gap: sp.medium * 1em,
       side-max: 50%,
     ),
