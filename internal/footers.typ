@@ -25,8 +25,8 @@
 // the `<alta-cv>` marker's value that the template's helpers read.
 // `meta.version` is verbatim: the schema's own example already carries
 // the "v".
-#let _cv-details(cv, labels) = (
-  owner: cv.basics.name,
+#let _cv-details(cv, (owner, labels, ..)) = (
+  owner: owner,
   last-modified: _field(cv.meta, "last-modified"),
   version: _string-at(cv.meta, "version"),
   page-number: labels.page-number,

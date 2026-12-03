@@ -361,14 +361,15 @@
 
 // The header: `basics.image` framed when it's set; the QR code
 // `basics.url` when `auto`; its text aligned per `header-text-align`.
-#let header(cv, ctx) = {
+// The name is `basics.name`, else the document's title, else none.
+#let header(cv, ctx) = context {
   let prefs = ctx.prefs
   // JSON Resume requires no field, `basics` included.
   let basics = cv.at("basics", default: (:))
   let name = _field(basics, "name")
   let image-src = _field(basics, "image")
   let header = cv-header(
-    name: if name != none { name } else { auto },
+    name: if name != none { name } else { document.title },
     tagline: _field(basics, "label"),
     objective: _field(cv, "objective"),
     contacts: adapter.basics-contacts(

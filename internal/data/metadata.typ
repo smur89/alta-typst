@@ -19,8 +19,9 @@
 // It has no URL or version field, so `meta.canonical` / `meta.version`
 // ride the Keywords, the only machine-readable home; `_string-at`, as
 // Keywords must be strings. `uppercase-name` is purely visual, so the
-// title and author keep the name as given.
-#let _pdf-metadata(cv, sections, labels) = {
+// title and author keep the name as given. A CV without a name sets
+// neither: a title of its own goes in `set document(title: ..)`.
+#let _pdf-metadata(cv, sections, (owner: name, labels, ..)) = {
   let meta = cv.meta
   let keywords = (
     _collect-keywords(sections.skills)
@@ -31,10 +32,15 @@
   let description = _field(cv.basics, "summary")
   let date = _iso-datetime(meta.at("last-modified", default: none))
   (
-    title: _fill-template(labels.document-title, (name: cv.basics.name)),
-    author: cv.basics.name,
-    ..(if keywords.len() > 0 { (keywords: keywords) }),
-    ..(if description != none { (description: description) }),
-    ..(if date != none { (date: date) }),
+    title: if name != none {
+      _fill-template(labels.document-title, (name: name))
+    },
+    author: name,
+    keywords: if keywords.len() > 0 { keywords },
+    description: description,
+    date: date,
   )
+    .pairs()
+    .filter(((_, v)) => v != none)
+    .to-dict()
 }

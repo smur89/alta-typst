@@ -15,7 +15,8 @@
   // across the Dockerfile base image and the Makefile's DOCKER_IMAGE tag; the
   // dockerfile manager would bump just one of them and break the
   // pinned-image PDF drift gate. The typstyle, package-check and tytanic
-  // pins are tracked by `custom.regex` below.
+  // pins and the JSON Resume schema version are tracked by `custom.regex`
+  // below.
   enabledManagers: ['github-actions', 'typst', 'custom.regex'],
 
   customManagers: [
@@ -51,6 +52,17 @@
       depNameTemplate: 'gairm-import',
       packageNameTemplate: 'preview/gairm-import',
       datasourceTemplate: 'typst',
+    },
+    {
+      description: 'The JSON Resume schema version the docs and json-resume.typ name.',
+      customType: 'regex',
+      managerFilePatterns: ['/^README\\.md$/', '/^docs/reference\\.md$/', '/^internal/data/json-resume\\.typ$/'],
+      matchStrings: [
+        'JSON Resume (?<currentValue>\\d+\\.\\d+\\.\\d+)',
+        '@jsonresume/schema@(?<currentValue>\\d+\\.\\d+\\.\\d+)/',
+      ],
+      depNameTemplate: '@jsonresume/schema',
+      datasourceTemplate: 'npm',
     },
   ],
 
@@ -105,6 +117,20 @@
       matchDepNames: ['typst-community/tytanic'],
       semanticCommitType: 'ci',
       semanticCommitScope: null,
+    },
+    {
+      // A new schema version is a feature to adopt, not a dependency to
+      // merge: a draft, so the bumped links can't land without the files
+      // they name.
+      description: 'JSON Resume schema bumps: a draft PR with the adoption checklist.',
+      matchDepNames: ['@jsonresume/schema'],
+      draftPR: true,
+      automerge: false,
+      semanticCommitType: 'feat',
+      semanticCommitScope: null,
+      prBodyNotes: [
+        "Before marking this ready:\n\n- [ ] Replace `template/resume.schema.json` with this version's `schema.json` (`https://unpkg.com/@jsonresume/schema@{{{newVersion}}}/schema.json`).\n- [ ] Replace `tests/fixtures/json-resume-conformance/` with this version's `conformance/manifest.json` and `conformance/resume/`.\n- [ ] Compare `SPEC.md` with {{{currentVersion}}}'s and open an issue for each new field.\n- [ ] `make check`, then `make docker-pdfs`.",
+      ],
     },
     {
       // template/cv.typ imports this package itself; its version is owned by

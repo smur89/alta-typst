@@ -15,6 +15,7 @@
   _list-rule, _positive-int-rule, _quote, _type-rule,
 )
 #import "context.typ": _labels, _max-rating-state
+#import "util/values.typ": _plain
 #import "primitives.typ": _divider, _photo
 #import "components/bibliography.typ": _bib-entry
 #import "components/columns.typ": _columns
@@ -176,29 +177,6 @@
   }
 }
 
-// Content's text, for alt text, which takes a string: `document.title`
-// is content, `[Jane Doe]` set from a string. One case per kind of
-// element, the first that matches returning.
-#let _plain(it) = {
-  if type(it) == str { return it }
-  if it.has("text") { return _plain(it.text) }
-  if it.has("children") { return it.children.map(_plain).join(default: "") }
-  if it.has("body") { return _plain(it.body) }
-  if it.func() == smartquote { return if it.double { "\"" } else { "'" } }
-  if it.func() in ([ ].func(), linebreak) { return " " }
-  // A gap (`h(0.3em)`, `h(1fr)`) reads as a space; a negative kern,
-  // pulling its neighbours together, as nothing.
-  if it.func() == h {
-    let a = it.amount
-    let gap = if type(a) == fraction { a > 0fr } else {
-      let r = 0% + 0pt + a
-      r.ratio > 0% or r.length.abs > 0pt or r.length.em > 0
-    }
-    return if gap { " " } else { "" }
-  }
-  ""
-}
-
 // An `auto` contact alt, as `alta()`'s contacts read: a profile its
 // network, a location the localised word, and email, phone and a
 // homepage (`link`) nothing, their text saying what they are.
@@ -232,8 +210,9 @@
 /// photo and QR code. Its text follows the surrounding alignment:
 /// `#align(center, cv-header(..))` centres it.
 ///
-/// - name (auto, content, str): Your name. `auto` is the document's
-///   title (`#set document(title: ..)`).
+/// - name (auto, content, str, none): Your name. `auto` is the
+///   document's title (`#set document(title: ..)`); `none`, no name
+///   line.
 /// - tagline (content, str, none): Under the name.
 /// - objective (content, str, none): A short goal, under the tagline.
 /// - contacts (array): `contact(..)` entries, wrapping as one row of
@@ -264,8 +243,8 @@
   _check-type(
     "cv-header() name",
     name,
-    (content, str, type(auto)),
-    "content, a string or auto",
+    (content, str, type(auto), type(none)),
+    "content, a string, auto or none",
   )
   _check("cv-header() photo-position", photo-position, _enum-rule((
     left,
@@ -294,12 +273,13 @@
   let photo-size = photo-option("size", photo-size)
   let photo-shape = photo-option("shape", photo-shape)
   context {
-    let name = if name != auto { name } else { document.title }
-    if name == none {
+    // `none` is no name line; `auto` with no title to read, a mistake.
+    if name == auto and document.title == none {
       panic(
-        "cv-header() shows the document's title as your name: `#set document(title: \"Jane Doe\")` first, or pass `name:`",
+        "cv-header() shows the document's title as your name: `#set document(title: \"Jane Doe\")` first, or pass `name:` (`none` for no name line)",
       )
     }
+    let name = if name == auto { document.title } else { name }
     let labels = _labels()
     _page-header(
       name: name,
@@ -323,9 +303,9 @@
       text-align: align.alignment.x,
       uppercase: uppercase,
       // Framed as `alta()` frames `basics.image`; `alt` is the
-      // person's name.
+      // person's name, when there is one.
       photo: if photo != none {
-        _photo(photo, photo-size, _plain(name), shape: photo-shape)
+        _photo(photo, photo-size, name, shape: photo-shape)
       },
       photo-position: photo-position,
       qr-url: qr,

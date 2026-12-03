@@ -5,8 +5,8 @@
 //   https://github.com/smur89/alta-typst/blob/v1.10.0/docs/reference.md
 // x-release-please-end
 //
-// Every field below is optional except `basics.name`. Sections with
-// empty input are skipped, so deleting an entry is enough to hide it.
+// Every field below is optional. Sections with empty input are
+// skipped, so deleting an entry is enough to hide it.
 
 // x-release-please-start-version
 #import "@preview/altacv:1.10.0": alta, altacv, avatar-placeholder

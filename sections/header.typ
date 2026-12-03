@@ -20,11 +20,15 @@
   basics.url
 } else { qr-code }
 
-#let _header(cv, (labels, prefs, ..)) = {
+// The name is `basics.name`, else the document's title, else none, as
+// the template's mapping reads it (`adapter/json-resume.typ`). In
+// `context`, as `alta()` calls it.
+#let _header(cv, (labels, prefs, owner, ..)) = {
   let basics = cv.basics
+  let name = if owner != none { owner } else { document.title }
   let image = _header-image(basics.at("image", default: none))
   _page-header(
-    name: basics.name,
+    name: name,
     tagline: _field(basics, "label"),
     objective: _field(cv, "objective"),
     contacts: _contact-rows(
@@ -39,7 +43,7 @@
     uppercase: prefs.uppercase-name,
     // `alt` is the person's name: language-neutral, so no label key.
     photo: if image != none {
-      _photo(image, prefs.photo-size, basics.name, shape: prefs.photo-shape)
+      _photo(image, prefs.photo-size, name, shape: prefs.photo-shape)
     },
     photo-position: prefs.photo-position,
     qr-url: _resolve-qr-url(prefs.qr-code, basics),

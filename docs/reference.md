@@ -9,7 +9,7 @@ Everything the package reads and exports. The [README](../README.md) shows how t
 
 ## Data schema
 
-The CV follows [JSON Resume](https://jsonresume.org/schema/), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw (`basics.pronouns`, which JSON Resume [is removing](https://github.com/jsonresume/jsonresume.org/pull/629); a location's `address` and `postalCode`) are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged.
+The CV follows JSON Resume 1.11.0 ([schema](https://jsonresume.org/schema/)), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Every field is optional, and every document in JSON Resume's conformance suite renders. The one difference: a top-level key JSON Resume doesn't define panics, so a misspelt section (`publication:`) doesn't silently disappear; put extension data in `custom`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged: `basics.pronouns` (which JSON Resume [removed](https://github.com/jsonresume/jsonresume.org/pull/629)), a location's `address` and `postalCode`, and, for now, `work[].type`, entries' `skills` and `skills[].id`, `languages[].scale`, `meta.language` and `meta.translations`. Inline Markdown in prose fields prints as written for now.
 
 ### Top-level keys
 
@@ -47,7 +47,7 @@ altacv reads four optional fields the JSON Resume schema has no place for, from 
 
 | Field | Effect |
 |---|---|
-| `name` | Required. The name, in capitals unless `uppercase-name: false`. |
+| `name` | The name, in capitals unless `uppercase-name: false`. Without one, the header shows the document's title (`#set document(title: ..)`, which PDF/UA requires), else no name line, and the PDF gets no title or author from the CV. |
 | `label` | The tagline under the name. |
 | `summary` | The introduction under the header. |
 | `image` | The photo: a `path(..)`, which resolves from your file, or bytes; a string resolves inside the package (deprecated: it will be an error). Non-square images are cropped from the centre. |
@@ -111,8 +111,8 @@ Values are FontAwesome glyph names from [fontawesome.com/search](https://fontawe
 
 | PDF field | Source |
 |---|---|
-| Title | `labels.document-title` (default `"{name} — CV"`) |
-| Author | `basics.name` |
+| Title | `labels.document-title` (default `"{name} — CV"`), when there is a `basics.name` |
+| Author | `basics.name`, when set |
 | Subject | `basics.summary` |
 | Keywords | Every `skills[].keywords`, de-duplicated, then `meta.canonical` and `meta.version` |
 | Date | `meta.lastModified` (ISO 8601), else the compile time |
@@ -320,7 +320,7 @@ For a CV written in markup, or a mapping of your own. Each reads the theme and l
 
 | Block | Purpose |
 |---|---|
-| `cv-header(name: auto, tagline:, objective:, contacts:, photo:, photo-position: right, photo-size: auto, photo-shape: auto, qr:, uppercase: true)` | The header: the name (the document's title by default), a tagline, an objective, the contact bar, a photo and a QR code. Its text follows the alignment around it (`#align(center, cv-header(..))`). `photo` is content, an `image(..)` loaded in your file. |
+| `cv-header(name: auto, tagline:, objective:, contacts:, photo:, photo-position: right, photo-size: auto, photo-shape: auto, qr:, uppercase: true)` | The header: the name (the document's title by default; `none` for no name line), a tagline, an objective, the contact bar, a photo and a QR code. Its text follows the alignment around it (`#align(center, cv-header(..))`). `photo` is content, an `image(..)` loaded in your file. |
 | `contact(icon, value, url: none, alt: auto)` | One contact-bar entry for `cv-header`: an icon, its text, and an optional link. |
 | `entry(title:, url:, org:, org-url:, subtitle:, roles:, date:, location:, details:, summary:, keywords-lead:, keywords:, body)` | An entry under a section or group heading, after a divider when another entry precedes it there. `date` takes content, a string, or a `(start, end)` pair, a `none` end reading "Present"; `location` an array of parts, joined by the theme's item separator. The body (highlights or other prose) is optional. |
 | `publication(title:, url:, authors:, owners: auto, source:, citation: (:), date:, identifiers:, body)` | A bibliography item with a required `title`: the title (linked by `url`, else the first DOI, arXiv or PMID identifier), the authors with the `owners` (the document's author by default) set apart, the source and its `citation` (`volume`, `issue`, `pages`), the date and the identifiers. The body, its summary, is optional. |

@@ -6,7 +6,7 @@
 #import "design/styles.typ": _part
 #import "context.typ": _theme
 #import "design/theme.typ": _as-is
-#import "util/values.typ": _join-present, _present
+#import "util/values.typ": _join-present, _plain, _present
 #import "util/checks.typ": _check-type
 #import "icons.typ": _icon-glyph, icon
 
@@ -262,18 +262,18 @@
 // as a `path` from `internal/` (`_read-cv`); `path` and `bytes` sources
 // let callers anchor resolution at their own .typ, as does an
 // `image(..)` passed as content (`cv-header`'s `photo`), framed by
-// `set` rules its own arguments override. `alt` becomes the image's
-// `/Alt` in tagged PDF output.
+// `set` rules its own arguments override. `alt` (a string, content or
+// `none`) becomes the image's `/Alt` in tagged PDF output, as text.
 #let _photo(source, size, alt, shape: "circle") = context box(
   width: size,
   height: size,
   clip: true,
   radius: _theme().header.photo-radius.at(shape),
   if type(source) == content {
-    set image(fit: "cover", width: 100%, height: 100%, alt: alt)
+    set image(fit: "cover", width: 100%, height: 100%, alt: _plain(alt))
     source
   } else {
-    image(source, fit: "cover", width: 100%, height: 100%, alt: alt)
+    image(source, fit: "cover", width: 100%, height: 100%, alt: _plain(alt))
   },
 )
 

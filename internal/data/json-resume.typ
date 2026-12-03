@@ -1,5 +1,5 @@
-// JSON Resume import: gairm-import's `parse` with the vendored JSON
-// Resume 1.7.0 schema. `alta()` checks altacv's extensions.
+// JSON Resume import: gairm-import's `parse` with the vendored
+// JSON Resume 1.11.0 schema. `alta()` checks altacv's extensions.
 
 /// Validates a `resume.json` against the JSON Resume schema and returns
 /// the CV dictionary `alta` takes. Deprecated (#239): gairm-import's
