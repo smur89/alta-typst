@@ -390,6 +390,7 @@
       maps-provider: prefs.maps-provider,
       full-urls: prefs.print-full-urls,
       icons: prefs.profile-icons,
+      translations: adapter.translations(cv),
     ),
     photo: if image-src != none { image(image-src) },
     photo-position: prefs.photo-position,

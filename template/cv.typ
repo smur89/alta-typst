@@ -170,6 +170,11 @@
     (name: "Music", keywords: ("Trad", "Jazz")),
     (name: "Sport", keywords: ("Hurling", "Climbing")),
   ),
+
+  // The same CV in other languages, linked from the contact bar.
+  meta: (
+    translations: ((language: "ga", url: "https://example.com/cv-ga.pdf"),),
+  ),
 )
 
 // Visual preferences for this starter. The photo stacks above a

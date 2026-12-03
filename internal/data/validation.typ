@@ -16,7 +16,14 @@
 
 // `link-contact-info` channels: checked here, resolved per channel in
 // `data/contacts.typ`.
-#let _contact-channels = ("email", "phone", "location", "url", "profiles")
+#let _contact-channels = (
+  "email",
+  "phone",
+  "location",
+  "url",
+  "profiles",
+  "translations",
+)
 
 // Unknown keys panic rather than being silently absorbed. The keys
 // named in `tables` (`labels.publication-types`) hold dictionaries that

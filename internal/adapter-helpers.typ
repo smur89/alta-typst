@@ -11,7 +11,7 @@
 #import "data/contacts.typ": _contact-rows, _linked-contacts
 #import "data/cv.typ": (
   _altacv, _cv-language, _entry-skills, _entry-type, _language-rating,
-  _location-parts, _type-groups, _work-title, _work-type,
+  _location-parts, _translations, _type-groups, _work-title, _work-type,
 )
 #import "data/cv-checks.typ": (
   _check-basics-location, _check-location, _location-text-rule,
@@ -80,13 +80,16 @@
 /// - basics (dictionary): The CV's `basics`.
 /// - linked (bool, dictionary): As `preferences.link-contact-info`:
 ///   whether to link every channel, or a bool per channel (`email`,
-///   `phone`, `location`, `url`, `profiles`).
+///   `phone`, `location`, `url`, `profiles`, `translations`).
 /// - maps-provider (str, none): The map a location links to: a
 ///   `maps-providers` entry, or a URL template with `{q}`.
 /// - full-urls (bool): As `preferences.print-full-urls`: an unlinked
 ///   homepage or profile shows its URL.
 /// - icons (dictionary, auto): Profile networks' FontAwesome glyphs,
 ///   by lowercase network name, over the built-in ones.
+/// - translations (array): The CV's translations
+///   (`adapter.translations(cv)`), one entry at the end of the details
+///   row, each language linked to its CV.
 /// -> array
 #let basics-contacts(
   basics,
@@ -94,6 +97,7 @@
   maps-provider: _default-preferences.maps-provider,
   full-urls: false,
   icons: auto,
+  translations: (),
 ) = {
   _check-preference(
     "link-contact-info",
@@ -138,7 +142,9 @@
       profile-icons: profile-icons,
     ),
     location-alt: auto,
-    join-location: _fact-line,
+    join-facts: _fact-line,
+    translations: translations,
+    translations-alt: auto,
   ))
   rows.map(row => row.map(as-contact)).join((linebreak(),), default: ())
 }
@@ -214,6 +220,14 @@
 #let language(cv) = if text.lang == "en" and text.region == none {
   _cv-language(cv)
 } else { (:) }
+
+/// A CV's `meta.translations` as the contact bar shows them, for
+/// `basics-contacts(translations: ..)`: each with a `language` (its
+/// tag in capitals) and a `url`; entries missing either are skipped.
+///
+/// - cv (dictionary): The CV.
+/// -> array
+#let translations(cv) = _translations(cv)
 
 /// A `work[]` entry's title as `alta()` prints it: its `position`, or
 /// `label` for a career break (`type: "career-break"`).

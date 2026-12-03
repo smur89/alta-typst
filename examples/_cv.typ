@@ -40,8 +40,12 @@
 // so do the language fluencies, which the template maps to rating
 // dots.
 #let _ga = (
-  // Picks the package's Irish labels, months and hyphenation.
-  meta: (language: "ga"),
+  // Picks the package's Irish labels, months and hyphenation; the
+  // translation it links back to is the English CV.
+  meta: (
+    language: "ga",
+    translations: ((language: "en", url: "https://example.com/cv.pdf"),),
+  ),
   basics: (
     label: "Innealtóir Bogearraí Sinsearach",
     summary: [

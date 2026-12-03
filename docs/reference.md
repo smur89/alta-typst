@@ -9,7 +9,7 @@ Everything the package reads and exports. The [README](../README.md) shows how t
 
 ## Data schema
 
-The CV follows JSON Resume 1.11.0 ([schema](https://jsonresume.org/schema/)), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Every field is optional, and every document in JSON Resume's conformance suite renders. The one difference: a top-level key JSON Resume doesn't define panics, so a misspelt section (`publication:`) doesn't silently disappear; put extension data in `custom`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged: `basics.pronouns` (which JSON Resume [removed](https://github.com/jsonresume/jsonresume.org/pull/629)), a location's `address` and `postalCode`, and, for now, `meta.translations`.
+The CV follows JSON Resume 1.11.0 ([schema](https://jsonresume.org/schema/)), as a Typst dict or a `resume.json` loaded with gairm-import's `parse`. Every field is optional, and every document in JSON Resume's conformance suite renders. The one difference: a top-level key JSON Resume doesn't define panics, so a misspelt section (`publication:`) doesn't silently disappear; put extension data in `custom`. Missing or empty sections are skipped, with no orphan headings. Spec fields altacv doesn't draw are accepted and ignored, so a `resume.json` from elsewhere compiles unchanged: `basics.pronouns` (which JSON Resume [removed](https://github.com/jsonresume/jsonresume.org/pull/629)), and a location's `address` and `postalCode`.
 
 **Inline Markdown** in a string is read in JSON Resume's prose fields: every `summary`, work's and projects' `highlights`, and projects' `description`. `**strong**`, `*emphasis*` (or `_emphasis_`), `` `code` `` and `[links](https://example.com)` render as bold, italic, code and a link in the accent colour; only `http`, `https` and `mailto` links link, any other shows its label. An underscore marks emphasis only at a word's edge, so `snake_case` stays, and a backslash keeps a mark literal (`\*`). Block syntax (headings, lists) stays text, as do marks in any other field. Content values are drawn as they are. The PDF's description keeps the words without the marks.
 
@@ -54,6 +54,8 @@ altacv reads three optional fields the JSON Resume schema has no place for, from
 | `email`, `phone`, `url` | Contact bar entries. `url` shows without its scheme (`jane.dev`) and is what `qr-code: auto` encodes. |
 | `location` | A string, or a dict `{address, postalCode, city, region, countryCode}`, shown as `city, region, countryCode`. |
 | `profiles` | `{network, username, url}` entries in the contact bar, with the network's icon (see [Profile networks](#profile-networks)). |
+
+`meta.translations`, `{language, url}` entries for the same CV in other languages, end the contact bar's first row as one entry: a language icon, then each language's tag in capitals linked to its `url` (`GA · FR`). An entry without both is skipped.
 
 ### Sections
 
@@ -117,7 +119,7 @@ Values are FontAwesome glyph names from [fontawesome.com/search](https://fontawe
 | Title | `labels.document-title` (default `"{name} — CV"`), when there is a `basics.name` |
 | Author | `basics.name`, when set |
 | Subject | `basics.summary` |
-| Keywords | Every `skills[].keywords`, de-duplicated, then `meta.canonical` and `meta.version` |
+| Keywords | Every `skills[].keywords`, de-duplicated, then `meta.canonical`, `meta.version` and each `meta.translations[].url` |
 | Date | `meta.lastModified` (ISO 8601), else the compile time |
 
 ```typst
@@ -166,7 +168,7 @@ A `set document(..)` of your own after the show line wins. A CV written in marku
 | Key | Default | Effect |
 |---|---|---|
 | `date-format` | `"long"` | `"long"` (`Jun 2024`), `"short"` (`06/2024`), `"iso"` (unchanged), a [`datetime.display()`](https://typst.app/docs/reference/foundations/datetime/#definitions-display) pattern such as `"[day]/[month]/[year]"`, or a function `(year, month, day) => str`. |
-| `link-contact-info` | `true` | `false` to unlink the contact bar, or a dict keyed by `email`, `phone`, `location`, `url`, `profiles` (an unset channel stays linked). |
+| `link-contact-info` | `true` | `false` to unlink the contact bar, or a dict keyed by `email`, `phone`, `location`, `url`, `profiles`, `translations` (an unset channel stays linked). |
 | `print-full-urls` | `false` | Unlinked profiles show their URL (`github.com/jane`) in place of the username. |
 | `maps-provider` | `maps-providers.google` | The location link: `maps-providers.{google,apple,bing,duckduckgo,osm}`, a template with `{q}`, or `none`. |
 | `max-rating` | `5` | Dots per rating scale. |
@@ -242,6 +244,7 @@ Every string the template prints. The document's language picks them: `set text(
 | `career-break` | `"Career break"`, a career break's title |
 | `present` | `"Present"` |
 | `date`, `location` | `"Date"`, `"Location"`: read aloud by screen readers before an entry's date and location, not printed |
+| `translations` | `"Translations"`: read aloud before the contact bar's links to the CV in other languages, not printed |
 | `last-modified` | `"Last updated"` |
 | `page-number` | `"Page {current} / {total}"` (`{total}` optional) |
 | `document-title` | `"{name} — CV"`, the PDF title |
@@ -316,7 +319,7 @@ Every export has a doc comment, shown on hover in Tinymist and other Typst edito
 | `themes` | The built-in themes, by name, for `altacv.with(theme: ..)`. |
 | `maps-providers` | Map link templates for `maps-provider`. |
 | `avatar-placeholder` | A generic silhouette (SVG bytes) for `basics.image`. |
-| `icon(name, size:, shift:, fill:, alt:)` | A glyph from the icon set: `book`, `calendar`, `cubes`, `email`, `file`, `flask`, `folder`, `laptop-code`, `location`, `microphone`, `newspaper`, `phone`, `terminal` and the profile networks. |
+| `icon(name, size:, shift:, fill:, alt:)` | A glyph from the icon set: `book`, `calendar`, `cubes`, `email`, `file`, `flask`, `folder`, `language`, `laptop-code`, `location`, `microphone`, `newspaper`, `phone`, `terminal` and the profile networks. |
 | `adapter` | The readers for a mapping of your own ([below](#adapter)). |
 
 ### Blocks
@@ -348,7 +351,8 @@ The `adapter` module holds the readers `alta()` maps a CV with, for [your own ma
 | `adapter.entries(cv, key)` | A section's entries as `alta()` draws them, without those it skips (a project without a name, a skill group without keywords, …); `focus-areas` reads `custom.altacv.focusAreas`. |
 | `adapter.format-date(value, format:, months:)` | A JSON Resume date formatted per `date-format`: `"2024-06"` reads `"Jun 2024"`. |
 | `adapter.location-parts(location)` | A location's city, region and country code that are set, in that order, for you to join. |
-| `adapter.basics-contacts(basics, linked:, maps-provider:, full-urls:, icons:)` | The contact bar's records from `basics`, for `cv-header(contacts: ..)`. |
+| `adapter.basics-contacts(basics, linked:, maps-provider:, full-urls:, icons:, translations:)` | The contact bar's records from `basics`, and from `translations` (`adapter.translations(cv)`), for `cv-header(contacts: ..)`. |
+| `adapter.translations(cv)` | A CV's `meta.translations` as the contact bar shows them: `(language, url)` pairs, the language in capitals; entries missing either skipped. |
 | `adapter.fluency-rating(entry, max:)` | A language's rating from its `scale` or its `fluency` term, else `none`. |
 | `adapter.entry-skills(entry, groups)` | An entry's `skills` as `alta()` shows them, a name each ([entry fields](#sections)), `groups` the CV's top-level `skills`. |
 | `adapter.entry-type(entry)` | A project's or publication's `type`, trimmed, or `none` when it's untyped. |

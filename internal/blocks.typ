@@ -186,7 +186,9 @@
 // homepage (`link`) nothing, their text saying what they are.
 #let _contact-alt(icon, labels) = if icon == "location" {
   labels.location
-} else if icon in _network-icons and icon != "link" { icon }
+} else if icon == "language" { labels.translations } else if (
+  icon in _network-icons and icon != "link"
+) { icon }
 
 /// One contact-bar entry for `cv-header`: an icon, its text, and an
 /// optional link.

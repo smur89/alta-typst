@@ -272,14 +272,14 @@
     .dedup()
 }
 
+// A CV's `meta`, read leniently: the raw CV's, before any check.
+#let _cv-meta(cv) = _dict-or-empty(_dict-or-empty(cv).at("meta", default: none))
+
 // A CV's `meta.language` (BCP 47, JSON Resume 1.8.0) as `set text(..)`
 // takes it (`adapter.language`), a script subtag skipped; `(:)` for a
 // missing tag or one whose language isn't two or three letters.
 #let _cv-language(cv) = {
-  let tag = _string-at(
-    _dict-or-empty(_dict-or-empty(cv).at("meta", default: none)),
-    "language",
-  )
+  let tag = _string-at(_cv-meta(cv), "language")
   if tag == none { return (:) }
   let (lang, ..rest) = lower(tag.trim()).split("-")
   if lang.match(_lang-re) == none { return (:) }
@@ -290,6 +290,17 @@
   let region = subtags.find(part => part.match(_region-re) != none)
   (lang: lang, region: region)
 }
+
+// A CV's `meta.translations` (JSON Resume 1.8.0), the same CV in other
+// languages, as the contact bar links them: each with a language and
+// a URL, its language tag in capitals; the rest skipped.
+#let _translations(cv) = (
+  _array-or-empty(_cv-meta(cv).at("translations", default: none))
+    .filter(t => type(t) == dictionary)
+    .map(t => (language: _string-at(t, "language"), url: _string-at(t, "url")))
+    .filter(t => t.language != none and t.url != none)
+    .map(t => (language: upper(t.language.trim()), url: t.url))
+)
 
 // Names as the publication owners are matched: trimmed, lowercased;
 // an absent one (`none`) dropped.

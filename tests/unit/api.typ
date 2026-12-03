@@ -53,6 +53,7 @@
     "location-parts",
     "markdown",
     "preferences",
+    "translations",
     "work-title",
     "work-type",
   ),
