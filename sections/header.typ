@@ -49,6 +49,8 @@
       _photo(image, prefs.photo-size, name, shape: prefs.photo-shape)
     },
     photo-position: prefs.photo-position,
+    images: prefs.header-images,
+    image-height: prefs.photo-size,
     qr-url: _resolve-qr-url(prefs.qr-code, basics),
   )
 }

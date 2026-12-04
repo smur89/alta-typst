@@ -277,6 +277,14 @@
   },
 )
 
+// A header image other than the photo, e.g. a logo: as given, never
+// cropped, `height` tall, its width following. An `image(..)` keeps
+// its own arguments (`alt`) over the `set` rule.
+#let _logo(source, height) = box(height: height, {
+  set image(height: 100%)
+  source
+})
+
 // `body` linked to `dest` when it's present, so an empty `url` never
 // becomes a dead link.
 #let _link-if(dest, body) = if _present(dest) { link(dest, body) } else {

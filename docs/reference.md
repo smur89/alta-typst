@@ -153,6 +153,7 @@ A `set document(..)` of your own after the show line wins. A CV written in marku
 | `photo-size` | `6em` | The photo's width and height. |
 | `photo-shape` | `"circle"` | `"circle"`, `"rounded"` or `"square"`. |
 | `photo-position` | `right` | The side of the header text the photo takes: `left`, `right`, or centred at the `top` or `bottom`. |
+| `header-images` | `none` | Images on each side of the header's text, in page order: `(left: (auto,), right: (image("logo.svg", alt: "Acme"),))`. `auto` is the photo, once, and a photo that no side lists panics; any other image is drawn uncropped at `photo-size` tall. It places the photo, so setting `photo-position` with it panics. The QR code takes the side without the photo (the left, with it on neither), at the page's edge. |
 | `qr-code` | `none` | `auto` (encode `basics.url`; panics without one) or a URL string. |
 
 ### Layout
@@ -327,7 +328,7 @@ For a CV written in markup, or a mapping of your own. Each reads the theme and l
 
 | Block | Purpose |
 |---|---|
-| `cv-header(name: auto, tagline:, objective:, contacts:, photo:, photo-position: right, photo-size: auto, photo-shape: auto, qr:, uppercase: true)` | The header: the name (the document's title by default; `none` for no name line), a tagline, an objective, the contact bar, a photo and a QR code. Its text follows the alignment around it (`#align(center, cv-header(..))`). `photo` is content, an `image(..)` loaded in your file. |
+| `cv-header(name: auto, tagline:, objective:, contacts:, photo:, photo-position: right, images: none, photo-size: auto, photo-shape: auto, qr:, uppercase: true)` | The header: the name (the document's title by default; `none` for no name line), a tagline, an objective, the contact bar, a photo and a QR code. Its text follows the alignment around it (`#align(center, cv-header(..))`). `photo` is content, an `image(..)` loaded in your file. `images` places it and other images as the `header-images` preference does, over `photo-position`. |
 | `contact(icon, value, url: none, alt: auto)` | One contact-bar entry for `cv-header`: an icon, its text, and an optional link. |
 | `entry(title:, url:, org:, org-url:, subtitle:, roles:, date:, location:, details:, summary:, keywords-lead:, keywords:, body)` | An entry under a section or group heading, after a divider when another entry precedes it there. `date` takes content, a string, or a `(start, end)` pair, a `none` end reading "Present"; `location` an array of parts, joined by the theme's item separator. The body (highlights or other prose) is optional. |
 | `publication(title:, url:, authors:, owners: auto, source:, citation: (:), date:, identifiers:, body)` | A bibliography item with a required `title`: the title (linked by `url`, else the first DOI, arXiv or PMID identifier), the authors with the `owners` (the document's author by default) set apart, the source and its `citation` (`volume`, `issue`, `pages`), the date and the identifiers. The body, its summary, is optional. |

@@ -83,6 +83,21 @@
   _check-unknown-keys(v, _section-specs.keys(), name)
 }
 
+// `header-images`: `none`, or each side's images, `auto` (the photo,
+// once) or content.
+#let _header-images(name, v) = if v != none {
+  _check-keys(name, v, ("left", "right"))
+  for (side, items) in v {
+    _check(name + "." + side, items, _list-rule(
+      (content, type(auto)),
+      "an array of `auto` (the photo) and images (e.g. (auto, image(\"logo.png\", alt: \"Acme\")))",
+    ))
+  }
+  if v.values().flatten().filter(i => i == auto).len() > 1 {
+    panic(name + " lists the photo (`auto`) more than once.")
+  }
+}
+
 // `layout`'s rows, top to bottom: a section key, across the page, or
 // a split row, `(left: .., right: ..)`. Each section in one place.
 #let _layout-rows(name, v) = {
@@ -151,6 +166,7 @@
   photo-shape: _enum-rule(_default-theme.header.photo-radius.keys()),
   // The side of the header text the photo takes.
   photo-position: _enum-rule((left, right, top, bottom)),
+  header-images: _header-images,
   // Deprecated (#239): read into `photo-position` with `"center"`, but
   // checked even when unused, so a typo surfaces before it matters.
   image-stack-order: _enum-rule(("above", "below")),
