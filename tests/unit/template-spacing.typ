@@ -38,7 +38,7 @@
 #pagebreak()
 #alta(cv, preferences: (column-ratio: 1))
 #pagebreak()
-#alta(cv, preferences: (right-column-sections: ()))
+#alta(cv, preferences: (layout: ((left: ("work", "skills")),)))
 #context {
   let first(page) = {
     query(heading.where(level: 1))

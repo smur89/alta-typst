@@ -2,8 +2,8 @@
 // defaults and validated, as the pair `alta()` renders with.
 
 #import "canonical.typ": (
-  _canonical-labels, _canonical-preferences, _kebab-keys, _kebab-options,
-  _label-tables, _preference-tables,
+  _canonical-labels, _canonical-preferences, _column-lists, _kebab-keys,
+  _kebab-options, _label-tables, _preference-tables,
 )
 #import "../util/fields.typ": _dict-or-empty
 #import "../util/values.typ": _deep-merge
@@ -157,7 +157,11 @@
   // The template's layers were checked where set; with no labels of
   // its own, `lang` is `text.lang`, which Typst has checked.
   if labels != (:) { _validate-labels(merged-labels) }
-  let overrides = _canonical-preferences(preferences, labels)
+  let overrides = _canonical-preferences(
+    preferences,
+    labels,
+    _default-preferences.layout.first(),
+  )
   let merged-preferences = _strict-merge(
     _default-preferences,
     overrides,
@@ -166,8 +170,14 @@
   )
   // Only what the caller set, merged: the defaults pass their rules
   // (`tests/unit/validation.typ`).
+  // A `layout` folded from the deprecated column lists (#239) is
+  // checked as them: a section in both still draws twice, as in 1.9.
+  let folded = _column-lists.any(k => k in overrides)
   _validate-preferences(
-    merged-preferences.pairs().filter(((k, _)) => k in overrides).to-dict(),
+    merged-preferences
+      .pairs()
+      .filter(((k, _)) => k in overrides and not (folded and k == "layout"))
+      .to-dict(),
   )
   (labels: merged-labels, prefs: merged-preferences)
 }

@@ -86,13 +86,17 @@
   show: _justify.with(par.justify)
   _header(cv, ctx)
   _intro(cv, ctx)
-  // Renderers are width-agnostic, so any section fits either column.
+  // Renderers are width-agnostic, so any section fits either column,
+  // or the full width.
   let render(key) = (_renderers.at(key))(sections.at(key), ctx)
-  _columns(
-    ctx.prefs.left-column-sections.map(render),
-    ctx.prefs.right-column-sections.map(render),
-    ctx.prefs.column-ratio,
-  )
+  // A row with no right side draws full width.
+  for row in ctx.prefs.layout {
+    _columns(
+      row.left.map(render),
+      row.right.map(render),
+      ctx.prefs.column-ratio,
+    )
+  }
 }
 
 // `alta()` inside the template, rendered by `altacv`'s show rule: only

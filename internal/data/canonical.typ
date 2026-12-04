@@ -384,27 +384,76 @@
 // #239: the string `page-footer: "auto"` becomes `auto`. A
 // non-dictionary (overall or as a table) passes through for
 // `_strict-merge` to reject.
-// #390: the section key `"focusAreas"` in a column list reads as
-// `"focus-areas"`, as the section is named inside.
+// #390: the section key `"focusAreas"` in a column list or a `layout`
+// row reads as `"focus-areas"`, as the section is named inside.
+// `layout`'s rows take one shape, `(left: .., right: ..)`: a known
+// section key on its own is a split row with only a left side, which
+// draws full width, and a split row's missing side is `()`. Anything
+// else passes through for the checks to name.
+// #239: the column lists fold into one split row of `layout`, the one
+// unset its default; they're kept, so their checks name them. Set with
+// `layout`, they panic. `columns` is the default split row, between
+// its sides every section key.
 #let _section-aliases = (focusAreas: "focus-areas")
-#let _canonical-columns(overrides) = (
-  ("left-column-sections", "right-column-sections").fold(overrides, (
+#let _canonical-keys(keys) = keys.map(k => _named(_section-aliases, k))
+#let _canonical-row(row, keys) = if type(row) == dictionary {
+  let sides = ("left", "right").fold(row, (acc, side) => _map-at(
     acc,
-    key,
-  ) => {
-    let v = _dict-or-empty(acc).at(key, default: none)
-    if type(v) != array { acc } else {
-      acc + ((key): v.map(k => _named(_section-aliases, k)))
-    }
-  })
-)
-
-#let _canonical-preferences(overrides, labels) = {
-  let overrides = _canonical-columns(_canonical-alignments(
-    _fold-accent(
-      overrides,
-    ),
+    side,
+    _canonical-keys,
+    of: array,
   ))
+  (left: (), right: ()) + sides
+} else if type(row) == str {
+  let key = _named(_section-aliases, row)
+  if key in keys { (left: (key,), right: ()) } else { row }
+} else { row }
+#let _column-lists = ("left-column-sections", "right-column-sections")
+#let _canonical-layout(overrides, columns) = if (
+  type(
+    overrides,
+  )
+    != dictionary
+) {
+  overrides
+} else {
+  let overrides = _map-at(
+    _column-lists.fold(overrides, (acc, key) => _map-at(
+      acc,
+      key,
+      _canonical-keys,
+      of: array,
+    )),
+    "layout",
+    rows => rows.map(row => _canonical-row(
+      row,
+      columns.left + columns.right,
+    )),
+    of: array,
+  )
+  let set-lists = _column-lists.filter(k => k in overrides)
+  if set-lists.len() == 0 { return overrides }
+  if "layout" in overrides {
+    panic(
+      "preferences.layout and "
+        + set-lists.join(" and ")
+        + " both place the sections: use `layout` alone, its split row as (left: (..), right: (..)).",
+    )
+  }
+  let (left, right) = (
+    overrides.at("left-column-sections", default: columns.left),
+    overrides.at("right-column-sections", default: columns.right),
+  )
+  // A list of the wrong type is left to its own check.
+  if type(left) != array or type(right) != array { return overrides }
+  overrides + (layout: ((left: left, right: right),))
+}
+
+#let _canonical-preferences(overrides, labels, columns) = {
+  let overrides = _canonical-layout(
+    _canonical-alignments(_fold-accent(overrides)),
+    columns,
+  )
   let overrides = if (
     type(overrides) == dictionary
       and overrides.at("page-footer", default: none) == "auto"

@@ -150,6 +150,10 @@
   prefs((leftColumnSections: ("focusAreas",))).left-column-sections,
   ("focus-areas",),
 )
+#assert.eq(
+  prefs((layout: ("focusAreas", (right: ("work",))))).layout,
+  ((left: ("focus-areas",), right: ()), (left: (), right: ("work",))),
+)
 #context assert.eq(
   adapter.labels(overrides: (pageNumber: "P {current}")).page-number,
   "P {current}",
