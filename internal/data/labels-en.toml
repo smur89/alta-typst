@@ -41,9 +41,11 @@ career-break = "Career break"
 # Rendered in date ranges when `endDate` is empty.
 present = "Present"
 
-# Icon alt text for an entry's date and location; not printed.
-date     = "Date"
-location = "Location"
+# Icon alt text for an entry's date and location, and for the contact
+# bar's links to the CV in other languages; not printed.
+date         = "Date"
+location     = "Location"
+translations = "Translations"
 
 # Footer label when `preferences.last-modified-footer` is true.
 last-modified = "Last updated"

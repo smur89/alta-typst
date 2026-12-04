@@ -1,6 +1,7 @@
 // The contact bar's links. `preferences.link-contact-info` accepts a
 // boolean (apply uniformly) or a partial dict keyed by channel
-// ("email", "phone", "location", "url", "profiles"); `basics.url`, JSON
+// ("email", "phone", "location", "url", "profiles", and "translations",
+// which tests/unit/meta-translations.typ covers); `basics.url`, JSON
 // Resume's "personal homepage", renders with the `link` icon beside the
 // other entries; `preferences.maps-provider` is the URL template (with
 // a `{q}` placeholder for the URL-encoded location) the location links

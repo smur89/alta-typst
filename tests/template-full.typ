@@ -136,6 +136,9 @@
     (name: "Music", keywords: ("Trad", "Jazz")),
     (name: "Sport", keywords: ("Hurling",)),
   ),
+  meta: (
+    translations: ((language: "ga", url: "https://example.com/cv-ga.pdf"),),
+  ),
   certificates: (
     (
       name: "CKA",

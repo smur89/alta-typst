@@ -409,7 +409,6 @@
           "projects",
           "publications",
           "certificates",
-          "interests",
         ),
       ),
   ),

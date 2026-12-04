@@ -16,6 +16,7 @@
   file: "file",
   flask: "flask",
   folder: "folder",
+  language: "language",
   laptop-code: "laptop-code",
   location: "location-dot",
   microphone: "microphone",

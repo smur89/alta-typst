@@ -8,7 +8,8 @@
 //     contact bar with email, phone, a structured `basics.location`,
 //     `basics.url` and three profile networks, and a QR code to the
 //     homepage.
-//   • `meta` populates the PDF metadata date / keywords / description.
+//   • `meta` populates the PDF metadata date / keywords / description,
+//     and its `translations` end the contact bar.
 //   • Work: open-ended + closed roles, a recommended `type` and a
 //     combined one, a career break, `summary` preamble, highlights
 //     (one a string with inline Markdown: a link and bold), keywords.
@@ -100,6 +101,12 @@
     canonical: "https://example.com/cv.json",
     version: "v1.0.0",
     lastModified: today.display("[year]-[month]-[day]"),
+    // The same CV in other languages: a contact-bar entry, and their
+    // URLs in the Keywords too.
+    translations: (
+      (language: "ga", url: "https://example.com/cv-ga.pdf"),
+      (language: "fr", url: "https://example.com/cv-fr.pdf"),
+    ),
   ),
 
   custom: (

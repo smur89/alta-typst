@@ -222,10 +222,22 @@
   // `version` and `canonical` are read leniently (`_string-at`).
   _check-rules(
     cv.meta,
-    (lastModified: _text-rule, language: _string-rule),
+    (
+      lastModified: _text-rule,
+      language: _string-rule,
+      translations: _list-rule((dictionary,), "an array of dictionaries"),
+    ),
     prefix: "meta.",
     optional: true,
   )
+  for translation in cv.meta.at("translations", default: ()) {
+    _check-rules(
+      translation,
+      (language: _string-rule, url: _string-rule),
+      prefix: "meta.translations[].",
+      optional: true,
+    )
+  }
   _check-type(
     "objective",
     cv.at("objective", default: none),

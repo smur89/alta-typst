@@ -24,8 +24,9 @@ career-break = "Sos gairme"
 
 present = "I láthair"
 
-date     = "Dáta"
-location = "Suíomh"
+date         = "Dáta"
+location     = "Suíomh"
+translations = "Aistriúcháin"
 
 last-modified = "Nuashonraithe go deireanach"
 

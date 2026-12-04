@@ -6,6 +6,7 @@
 
 #import "../internal/util/fields.typ": _field
 #import "../internal/data/contacts.typ": _contact-rows, _linked-contacts
+#import "../internal/data/cv.typ": _translations
 #import "../internal/primitives.typ": _fact-line, _photo
 #import "../internal/components/header.typ": _page-header
 
@@ -36,7 +37,9 @@
         basics,
         prefs,
         location-alt: labels.location,
-        join-location: _fact-line,
+        join-facts: _fact-line,
+        translations: _translations(cv),
+        translations-alt: labels.translations,
       ),
     ),
     text-align: prefs.header-text-align,

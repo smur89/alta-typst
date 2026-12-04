@@ -108,7 +108,8 @@
   fields + profiles.map(p => _profile-entry(p, profile-icons: profile-icons))
 }
 
-// The contact bar's entries (plus `alt` for profiles and the location),
+// The contact bar's entries (plus `alt` for profiles, the location and
+// the translations), the CV's `translations` last,
 // each with a `url` only where `link-contact-info` links its channel.
 // `prefs` needs only `link-contact-info`, `maps-provider`,
 // `profile-icons` and `print-full-urls`. With `print-full-urls`, an
@@ -119,15 +120,35 @@
   basics,
   prefs,
   location-alt: none,
-  join-location: parts => parts,
+  join-facts: none,
+  translations: (),
+  translations-alt: none,
 ) = {
   let link-config = _resolve-link-config(prefs.link-contact-info)
-  _contact-entries(
+  // The CV's translations (`_translations`): one entry, each language
+  // linked to its CV and a fact of its own, so `join-facts` puts the
+  // theme's facts separator between them.
+  let lang(t) = if link-config.translations { link(t.url, t.language) } else {
+    t.language
+  }
+  let translation-entry = (
+    if translations != () {
+      (
+        channel: "translations",
+        icon: "language",
+        glyph: _icon-glyphs.language,
+        alt: translations-alt,
+        value: join-facts(..translations.map(t => (lang(t),))),
+        url: none,
+      )
+    },
+  ).filter(e => e != none)
+  let entries = _contact-entries(
     basics,
     prefs.maps-provider,
     location-alt: location-alt,
     profile-icons: prefs.profile-icons,
-    join-location: join-location,
+    join-location: join-facts,
   ).map(e => {
     let linked = link-config.at(e.channel)
     let print = (
@@ -139,6 +160,7 @@
     let value = if print { _display-url(e.url) } else { e.value }
     e + (url: if linked { e.url }, value: value)
   })
+  entries + translation-entry
 }
 
 // The contact bar's rows: contact details on one line, profiles on
