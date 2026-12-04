@@ -368,12 +368,40 @@
 // deprecated and camelCase forms read as alta() reads them.
 #let prefs = adapter.preferences()
 #assert.eq(prefs.column-ratio, 0.65)
-#assert.eq(prefs.left-column-sections, (
-  "work",
-  "volunteer",
-  "projects",
-  "publications",
+#assert.eq(prefs.layout, (
+  (
+    left: ("work", "volunteer", "projects", "publications"),
+    right: (
+      "focus-areas",
+      "skills",
+      "languages",
+      "education",
+      "certificates",
+      "awards",
+      "interests",
+      "references",
+    ),
+  ),
 ))
+// `layout` resolved: every row a split row with both sides, a section
+// key alone one with only a left side; the deprecated column lists
+// (#239) are one split row, the unset one its default.
+#assert.eq(
+  adapter.preferences(overrides: (right-column-sections: ("skills",))).layout,
+  ((left: prefs.layout.first().left, right: ("skills",)),),
+)
+#assert.eq(
+  adapter
+    .preferences(overrides: (
+      layout: ("work", (right: ("skills",)), (left: ("education",))),
+    ))
+    .layout,
+  (
+    (left: ("work",), right: ()),
+    (left: (), right: ("skills",)),
+    (left: ("education",), right: ()),
+  ),
+)
 #assert.eq(prefs.publication-icons.talk, "microphone")
 #assert.eq(prefs.maps-provider, maps-providers.google)
 // As alta() reads it: the default alignment unless set.

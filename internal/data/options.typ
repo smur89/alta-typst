@@ -2,8 +2,8 @@
 // defaults and validated, as the pair `alta()` renders with.
 
 #import "canonical.typ": (
-  _canonical-labels, _canonical-preferences, _kebab-keys, _kebab-options,
-  _label-tables, _preference-tables,
+  _canonical-labels, _canonical-preferences, _column-lists, _kebab-keys,
+  _kebab-options, _label-tables, _preference-tables,
 )
 #import "../util/fields.typ": _dict-or-empty
 #import "../util/values.typ": _deep-merge
@@ -25,6 +25,22 @@
       )
     }
   }
+}
+
+// `prefs` with `layout` as split rows, each renderer's one shape: a
+// section key alone is a row with only a left side, which draws full
+// width. The deprecated column lists (#239), once set, are one split
+// row, the unset one at its default; derived after the checks, a
+// section in both still draws twice, as in 1.9.
+#let _resolved-layout(prefs, overrides) = {
+  let rows = if _column-lists.any(k => k in overrides) {
+    ((left: prefs.left-column-sections, right: prefs.right-column-sections),)
+  } else {
+    prefs.layout.map(row => if type(row) == str {
+      (left: (row,), right: ())
+    } else { row })
+  }
+  prefs + (layout: rows)
 }
 
 // The one label resolver: the English defaults, the bundled
@@ -169,7 +185,10 @@
   _validate-preferences(
     merged-preferences.pairs().filter(((k, _)) => k in overrides).to-dict(),
   )
-  (labels: merged-labels, prefs: merged-preferences)
+  (
+    labels: merged-labels,
+    prefs: _resolved-layout(merged-preferences, overrides),
+  )
 }
 
 // `altacv`'s `labels`, kebab-cased for `_labels-state`, checked as

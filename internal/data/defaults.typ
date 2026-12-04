@@ -7,6 +7,11 @@
 #import "sections.typ": _keys-for-column
 
 #let _default-labels = toml("labels-en.toml")
+// The default split row: every section in its spec's column.
+#let _default-columns = (
+  left: _keys-for-column("left"),
+  right: _keys-for-column("right"),
+)
 // The bundled translations, by ISO 639 code: each sets only the labels
 // it changes, over `_default-labels` (`_resolve-labels`).
 #let _translations = (ga: toml("labels-ga.toml"))
@@ -51,8 +56,13 @@
   paper: "a4",
   margin: (x: 0.9cm, y: 1.5cm),
   column-ratio: 0.65,
-  left-column-sections: _keys-for-column("left"),
-  right-column-sections: _keys-for-column("right"),
+  // Deprecated (#239): one split row of `layout` (`_resolved-layout`).
+  // Resolved prefs keep them, but only `layout` places the sections.
+  left-column-sections: _default-columns.left,
+  right-column-sections: _default-columns.right,
+  // The page's rows, top to bottom: a split row, `(left: .., right:
+  // ..)`; a section key alone is one across the page.
+  layout: (_default-columns,),
   // Footer.
   page-footer: none,
   last-modified-footer: false,

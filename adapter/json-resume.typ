@@ -354,8 +354,8 @@
   }
 }
 
-// Every section by its key, as `left-column-sections` and
-// `right-column-sections` name them: `alta()`'s sections, one for one.
+// Every section by its key, as `layout` names them: `alta()`'s
+// sections, one for one.
 #let sections = (
   work: work,
   volunteer: volunteer,
@@ -440,27 +440,30 @@
   )
   header(cv, ctx)
   intro(cv, ctx)
-  // The columns: the left sections beside the right, the left taking
-  // `column-ratio`; one column when no section is on the right.
+  // The layout's rows, top to bottom, each its left sections beside
+  // its right, the left taking `column-ratio`; full width when no
+  // section is on the right.
   let column(keys) = keys.map(key => sections.at(key)(cv, ctx)).join()
-  let right = prefs.right-column-sections
-  cv-columns(
-    column(prefs.left-column-sections),
-    // Content, even when the sections are empty, as `alta()` keeps the
-    // right column then.
-    if right.len() > 0 [#column(right)],
-    ratio: prefs.column-ratio,
-  )
+  for row in prefs.layout {
+    cv-columns(
+      column(row.left),
+      // Content, even when the sections are empty, as `alta()` keeps
+      // the right column then.
+      if row.right.len() > 0 [#column(row.right)],
+      ratio: prefs.column-ratio,
+    )
+  }
 }
 
 /// The CV as `alta(cv)` renders it in the template: the header, the
-/// intro, then the column sections side by side. The labels are the
-/// resolved ones (`adapter.labels()`), as the blocks read them: the
-/// document language's, under the template's (`altacv.with(labels:
-/// ..)`) and, through `alta(cv, labels: ..)`, that call's. The name is
-/// `basics.name`, else the document's title; the owners set apart
-/// among publication authors are it and `owner-names`, else the
-/// document's author.
+/// intro, then the layout's rows: sections across the page, or in two
+/// columns side by side. The labels are the resolved ones
+/// (`adapter.labels()`), as the blocks read them: the document
+/// language's, under the template's (`altacv.with(labels: ..)`) and,
+/// through `alta(cv, labels: ..)`, that call's. The name is
+/// `basics.name`, else the document's title; the owners set apart among
+/// publication authors are it and `owner-names`, else the document's
+/// author.
 ///
 /// - cv (dictionary): The CV, validated JSON Resume (camelCase fields)
 ///   plus altacv's `custom.altacv` extensions: gairm-import's

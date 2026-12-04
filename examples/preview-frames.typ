@@ -42,20 +42,24 @@
   date-format: "[day padding:none] [month repr:short] [year]",
   maps-provider: maps-providers.osm,
   max-rating: 6,
-  left-column-sections: (
-    "work",
-    "volunteer",
-    "projects",
-    "publications",
-    "interests",
-  ),
-  right-column-sections: (
-    "focus-areas",
-    "skills",
-    "languages",
-    "education",
-    "certificates",
-    "awards",
+  layout: (
+    (
+      left: (
+        "work",
+        "volunteer",
+        "projects",
+        "publications",
+        "interests",
+      ),
+      right: (
+        "focus-areas",
+        "skills",
+        "languages",
+        "education",
+        "certificates",
+        "awards",
+      ),
+    ),
   ),
 )
 
@@ -89,20 +93,24 @@
     theme: themes.altacv,
     prefs: base
       + (
-        left-column-sections: (
-          "work",
-          "volunteer",
-          "projects",
-          "publications",
-          "awards",
-        ),
-        right-column-sections: (
-          "focus-areas",
-          "skills",
-          "languages",
-          "education",
-          "certificates",
-          "interests",
+        layout: (
+          (
+            left: (
+              "work",
+              "volunteer",
+              "projects",
+              "publications",
+              "awards",
+            ),
+            right: (
+              "focus-areas",
+              "skills",
+              "languages",
+              "education",
+              "certificates",
+              "interests",
+            ),
+          ),
         ),
       ),
   ),
@@ -120,25 +128,29 @@
         column-ratio: 0.35,
         photo-position: top,
         header-text-align: center,
-        left-column-sections: (
-          "skills",
-          "languages",
-          "focus-areas",
-          "education",
-          "certificates",
-          "interests",
-        ),
-        right-column-sections: (
-          "work",
-          "volunteer",
-          "projects",
-          "publications",
+        layout: (
+          (
+            left: (
+              "skills",
+              "languages",
+              "focus-areas",
+              "education",
+              "certificates",
+              "interests",
+            ),
+            right: (
+              "work",
+              "volunteer",
+              "projects",
+              "publications",
+            ),
+          ),
         ),
       ),
   ),
 
   // ── Frame 3 ─ rust + no image + single column ───────────────────
-  // Single-column layout (`column-ratio: 1`) led by skills and
+  // Single-column layout (every `layout` row full width) led by skills and
   // languages, then work, projects and education, with
   // closure-formatted quarterly date labels ("Q3 2024").
   (
@@ -146,14 +158,12 @@
     theme: themes.rust,
     prefs: base
       + (
-        column-ratio: 1,
         date-format: parts => {
           if parts.month == none { return str(parts.year) }
           let quarter = int((parts.month - 1) / 3) + 1
           "Q" + str(quarter) + " " + str(parts.year)
         },
-        left-column-sections: ("skills", "languages", "work"),
-        right-column-sections: ("projects", "education"),
+        layout: ("skills", "languages", "work", "projects", "education"),
       ),
   ),
 
@@ -170,23 +180,28 @@
       + (
         photo-position: left,
         qr-code: auto,
-        left-column-sections: (
-          "focus-areas",
-          "skills",
-          "languages",
-          "education",
-          "certificates",
-          "awards",
-          "interests",
+        layout: (
+          (
+            left: (
+              "focus-areas",
+              "skills",
+              "languages",
+              "education",
+              "certificates",
+              "awards",
+              "interests",
+            ),
+            right: ("work", "volunteer"),
+          ),
         ),
-        right-column-sections: ("work", "volunteer"),
       ),
   ),
 
-  // ── Frame 5 ─ bauhaus + no image + centred + equal columns ──────
+  // ── Frame 5 ─ bauhaus + no image + centred + equal columns
+  //    + full-width middle
   // A centred header over two columns of equal width
-  // (`column-ratio: 0.5`) that split the long-form sections: projects
-  // and publications lead the left, work the right.
+  // (`column-ratio: 0.5`), broken by a `layout` row: projects across
+  // the full width between the two split stretches.
   (
     cv: no-image(cv),
     theme: themes.bauhaus,
@@ -194,19 +209,19 @@
       + (
         header-text-align: center,
         column-ratio: 0.5,
-        left-column-sections: (
+        layout: (
+          (
+            left: ("work", "volunteer"),
+            right: (
+              "focus-areas",
+              "skills",
+              "languages",
+              "certificates",
+              "interests",
+            ),
+          ),
           "projects",
-          "publications",
-          "education",
-          "certificates",
-          "languages",
-          "interests",
-        ),
-        right-column-sections: (
-          "work",
-          "volunteer",
-          "focus-areas",
-          "skills",
+          (left: ("education",), right: ("publications",)),
         ),
       ),
   ),
@@ -226,20 +241,24 @@
         column-ratio: 0.6,
         qr-code: auto,
         date-format: "[day]/[month]/[year]",
-        left-column-sections: (
-          "education",
-          "certificates",
-          "work",
-          "volunteer",
-          "awards",
-        ),
-        right-column-sections: (
-          "focus-areas",
-          "skills",
-          "languages",
-          "projects",
-          "publications",
-          "interests",
+        layout: (
+          (
+            left: (
+              "education",
+              "certificates",
+              "work",
+              "volunteer",
+              "awards",
+            ),
+            right: (
+              "focus-areas",
+              "skills",
+              "languages",
+              "projects",
+              "publications",
+              "interests",
+            ),
+          ),
         ),
       ),
   ),
@@ -255,26 +274,30 @@
       + (
         column-ratio: 0.42,
         uppercase-name: false,
-        left-column-sections: (
-          "focus-areas",
-          "skills",
-          "languages",
-          "education",
-          "certificates",
-          "awards",
-          "interests",
-        ),
-        right-column-sections: (
-          "projects",
-          "publications",
-          "work",
-          "volunteer",
+        layout: (
+          (
+            left: (
+              "focus-areas",
+              "skills",
+              "languages",
+              "education",
+              "certificates",
+              "awards",
+              "interests",
+            ),
+            right: (
+              "projects",
+              "publications",
+              "work",
+              "volunteer",
+            ),
+          ),
         ),
       ),
   ),
 
   // ── Frame 8 ─ teal + rounded photo left + single column + justified + Irish
-  // A second single column (`column-ratio: 1`), this one under a
+  // A second single column, this one by `column-ratio: 1`, under a
   // rounded photo on the left, led by education, with body text
   // justified to both edges.
   // In Irish (`in-irish`).
@@ -286,8 +309,12 @@
         photo-position: left,
         photo-shape: "rounded",
         column-ratio: 1,
-        left-column-sections: ("education", "work", "projects"),
-        right-column-sections: ("skills", "languages"),
+        layout: (
+          (
+            left: ("education", "work", "projects"),
+            right: ("skills", "languages"),
+          ),
+        ),
       ),
     wrap: body => {
       set par(justify: true)
@@ -305,29 +332,34 @@
       + (
         column-ratio: 0.3,
         header-text-align: right,
-        left-column-sections: (
-          "focus-areas",
-          "skills",
-          "languages",
-          "certificates",
-          "interests",
-        ),
-        right-column-sections: (
-          "work",
-          "volunteer",
-          "projects",
-          "education",
-          "awards",
+        layout: (
+          (
+            left: (
+              "focus-areas",
+              "skills",
+              "languages",
+              "certificates",
+              "interests",
+            ),
+            right: (
+              "work",
+              "volunteer",
+              "projects",
+              "education",
+              "awards",
+            ),
+          ),
         ),
       ),
   ),
 
-  // ── Frame 10 ─ forest + square photo right + wide main column + restyled
-  // A square-cropped photo, a wider main column
-  // (`column-ratio: 0.7`) for work, volunteer, projects, publications
-  // and awards, and show rules (`restyled`) drawing stars for the
-  // rating dots and entries' keywords as tags, with the keyword
-  // separator dropped.
+  // ── Frame 10 ─ forest + square photo right + wide main column
+  //    + full-width end + restyled
+  // A square-cropped photo, a wider main column (`column-ratio: 0.7`)
+  // for work, volunteer, projects and awards, publications across the
+  // full width at the end, and show rules (`restyled`) drawing stars
+  // for the rating dots and entries' keywords as tags, with the
+  // keyword separator dropped.
   (
     cv: cv,
     theme: themes.forest + (separator: (keywords: "")),
@@ -335,20 +367,24 @@
       + (
         photo-shape: "square",
         column-ratio: 0.7,
-        left-column-sections: (
-          "work",
-          "volunteer",
-          "projects",
+        layout: (
+          (
+            left: (
+              "work",
+              "volunteer",
+              "projects",
+              "awards",
+            ),
+            right: (
+              "focus-areas",
+              "skills",
+              "languages",
+              "education",
+              "certificates",
+              "interests",
+            ),
+          ),
           "publications",
-          "awards",
-        ),
-        right-column-sections: (
-          "focus-areas",
-          "skills",
-          "languages",
-          "education",
-          "certificates",
-          "interests",
         ),
       ),
     wrap: restyled,
@@ -365,19 +401,23 @@
       + (
         column-ratio: 0.45,
         date-format: "[year]-[month]",
-        left-column-sections: (
-          "focus-areas",
-          "skills",
-          "languages",
-          "education",
-          "certificates",
-          "awards",
-        ),
-        right-column-sections: (
-          "publications",
-          "projects",
-          "work",
-          "volunteer",
+        layout: (
+          (
+            left: (
+              "focus-areas",
+              "skills",
+              "languages",
+              "education",
+              "certificates",
+              "awards",
+            ),
+            right: (
+              "publications",
+              "projects",
+              "work",
+              "volunteer",
+            ),
+          ),
         ),
       ),
   ),
@@ -396,19 +436,23 @@
         photo-size: 8em,
         link-contact-info: false,
         print-full-urls: true,
-        left-column-sections: (
-          "volunteer",
-          "work",
-          "education",
-          "awards",
-        ),
-        right-column-sections: (
-          "focus-areas",
-          "skills",
-          "languages",
-          "projects",
-          "publications",
-          "certificates",
+        layout: (
+          (
+            left: (
+              "volunteer",
+              "work",
+              "education",
+              "awards",
+            ),
+            right: (
+              "focus-areas",
+              "skills",
+              "languages",
+              "projects",
+              "publications",
+              "certificates",
+            ),
+          ),
         ),
       ),
   ),

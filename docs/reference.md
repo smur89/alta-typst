@@ -159,9 +159,8 @@ A `set document(..)` of your own after the show line wins. A CV written in marku
 
 | Key | Default | Effect |
 |---|---|---|
-| `column-ratio` | `0.65` | The left column's share of the width, in `(0, 1]`; `1` for a single column, the left sections first. |
-| `left-column-sections` | `("work", "volunteer", "projects", "publications")` | Sections in the left column, in order. |
-| `right-column-sections` | `("focus-areas", "skills", "languages", "education", "certificates", "awards", "interests", "references")` | Sections in the right column, in order. A section in neither column isn't drawn. |
+| `column-ratio` | `0.65` | The left column's share of the width in each split row of `layout`, in `(0, 1]`; `1` turns the layout as it is into a single column, each row's left sections first. |
+| `layout` | One split row: work, volunteer, projects and publications left, the rest right | The page's rows, top to bottom: a section key (`"publications"`) spans the full width, and `(left: (..), right: (..))` is a stretch in two columns, either side optional, the left taking `column-ratio`. A section draws in one place; one in no row isn't drawn. |
 
 ### Formatting and links
 
@@ -371,7 +370,8 @@ Still accepted; removed in the next major release ([#239](https://github.com/smu
 | Deprecated | Use instead |
 |---|---|
 | camelCase option names (`columnRatio`, `labels.pageNumber`) | The kebab-case name (`column-ratio`, `labels.page-number`). The data stays JSON Resume's camelCase (`startDate`). |
-| The section key `"focusAreas"` in a column list | `"focus-areas"`. The data stays at `custom.altacv.focusAreas`. |
+| `left-column-sections`, `right-column-sections` | One split row of `layout`: `layout: ((left: (..), right: (..)),)`. Setting either with `layout` panics. |
+| The section key `"focusAreas"` in a section list | `"focus-areas"`. The data stays at `custom.altacv.focusAreas`. |
 | `accent` | The template's theme, or a colour role over one: `themes.teal + (colours: (..themes.teal.colours, accent: ..))`. Standalone, it colours the accent, the headings and their rules, the group titles and the name. |
 | `references-available-on-request` | `references[].availableOnRequest`. |
 | `imagePosition`, `imageSize` | `photo-position`, `photo-size`. |

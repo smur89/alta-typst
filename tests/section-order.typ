@@ -1,10 +1,12 @@
-// `preferences.left-column-sections` and `preferences.right-column-sections`
-// control which sections render in which column, and in what order.
-// Sections are placeable in either column; section renderers are
-// width-agnostic so they adapt to wherever they land.
+// `preferences.layout` controls which sections render in which column,
+// or across the page, and in what order.
+// Sections are placeable in either column or across the page; section
+// renderers are width-agnostic so they adapt to wherever they land.
 //
-// Five documents exercise the API surface:
-//   1. Reversed right-column order (default left column).
+// Six documents exercise the API surface:
+//   1. Reversed right-column order, through the deprecated
+//      `right-column-sections` (#239): the left column stays at its
+//      default.
 //   2. Subset (only `skills` + `education` on the right).
 //   3. The inverted layout: the side-panel sections (focus areas,
 //      skills, languages, education, certificates) move to a narrow
@@ -16,7 +18,9 @@
 //      is a meaningful reference for the layout.
 //   4. The same inverted columns on the small CV above, with no photo
 //      and the default `photo-position`.
-//   5. Both columns empty — only the header renders.
+//   5. No rows — only the header renders.
+//   6. `layout` rows: a split stretch, publications across the page,
+//      then another split stretch (`focusAreas` read as `focus-areas`).
 
 #import "../lib.typ": alta
 
@@ -42,7 +46,8 @@
   ),
 )
 
-// 1. Reversed right-column order; left stays at its default (work).
+// 1. Reversed right-column order, deprecated form; left stays at its
+//    default.
 #alta(cv, preferences: (
   right-column-sections: (
     "publications",
@@ -58,7 +63,12 @@
 
 // 2. Subset on the right.
 #alta(cv, preferences: (
-  right-column-sections: ("skills", "education"),
+  layout: (
+    (
+      left: ("work", "volunteer", "projects", "publications"),
+      right: ("skills", "education"),
+    ),
+  ),
 ))
 
 #pagebreak()
@@ -173,16 +183,20 @@
     // default left-aligned header text keeps every line starting at
     // a consistent edge regardless of the photo position.
     photo-position: left,
-    // Side-panel sections take the narrow left column.
-    left-column-sections: (
-      "focus-areas",
-      "skills",
-      "languages",
-      "education",
-      "certificates",
+    // Side-panel sections take the narrow left column; experience and
+    // publications the wide right one.
+    layout: (
+      (
+        left: (
+          "focus-areas",
+          "skills",
+          "languages",
+          "education",
+          "certificates",
+        ),
+        right: ("work", "publications"),
+      ),
     ),
-    // Experience + publications take the wide right column.
-    right-column-sections: ("work", "publications"),
   ),
 )
 
@@ -192,20 +206,32 @@
 //    left at its default.
 #alta(cv, preferences: (
   column-ratio: 0.35,
-  left-column-sections: (
-    "focus-areas",
-    "skills",
-    "languages",
-    "education",
-    "certificates",
+  layout: (
+    (
+      left: (
+        "focus-areas",
+        "skills",
+        "languages",
+        "education",
+        "certificates",
+      ),
+      right: ("work", "publications"),
+    ),
   ),
-  right-column-sections: ("work", "publications"),
 ))
 
 #pagebreak()
 
-// 5. Both columns empty — header only.
+// 5. No rows — header only.
+#alta(cv, preferences: (layout: ()))
+
+#pagebreak()
+
+// 6. Rows: split, full width, split.
 #alta(cv, preferences: (
-  left-column-sections: (),
-  right-column-sections: (),
+  layout: (
+    (left: ("work",), right: ("skills", "languages")),
+    "publications",
+    (left: ("education", "certificates"), right: ("focusAreas",)),
+  ),
 ))

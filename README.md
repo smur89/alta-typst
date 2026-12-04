@@ -20,7 +20,7 @@
 
 - **Data, not layout.** Your CV is a [JSON Resume](https://jsonresume.org/schema/) dict, inline in Typst or loaded from a `resume.json`. Empty sections disappear, and a misspelt key or a wrong type stops the build with a message naming it.
 - **A Typst template.** Themes for the look, Typst's own `set` and `show` rules for the rest: the page, the font, the language, any part of the CV.
-- **Any layout.** Two columns at any ratio, any section in either column, or a single column for applicant-tracking systems (ATS).
+- **Any layout.** Two columns at any ratio, any section in either column, sections across the full width between them, or a single column for applicant-tracking systems (ATS).
 - **A rich header.** A photo, a contact bar with icons for common networks, and an optional QR code to your homepage for printed copies.
 - **Every string translatable**, month names included. The labels follow `set text(lang: ..)`, or a `resume.json`'s `meta.language`, with English and [Irish](internal/data/labels-ga.toml) built in.
 - **Print- and archive-ready.** PDF metadata comes from your data, and the output compiles as PDF/A and PDF/UA-1.
@@ -139,18 +139,20 @@ Groups are level-2 headings and entry titles one level below their section or gr
 
 ### Layout
 
-`column-ratio` is the left column's share of the width. `left-column-sections` and `right-column-sections` pick which sections go where, in order; a section in neither isn't drawn. By default the long-form sections (experience, volunteering, projects, publications) take the wide left column. To put the side panel on the narrow left:
+`layout` lists the page's rows, top to bottom. `(left: .., right: ..)` is a stretch in two columns, the left taking `column-ratio` of the width, and a section key on its own spans the full width. A section in no row isn't drawn. By default one two-column row holds every section, the long-form ones (experience, volunteering, projects, publications) in the wide left column. To put the side panel on the narrow left, with publications across the page below:
 
 ```typst
 #alta(cv, preferences: (
   column-ratio: 0.35,
-  // a section in neither list isn't drawn
-  left-column-sections: ("focus-areas", "skills", "languages", "education"),
-  right-column-sections: ("work", "projects"),
+  layout: (
+    // a section in no row isn't drawn
+    (left: ("focus-areas", "skills", "languages", "education"), right: ("work", "projects")),
+    "publications",
+  ),
 ))
 ```
 
-`column-ratio: 1` stacks every section in one column, the left list first, for applicant-tracking systems that misread columns. `#set par(justify: true)` justifies the prose (the summaries, highlights and publications); rows of facts, keywords and tags stay ragged.
+For applicant-tracking systems that misread columns, `column-ratio: 1` turns your layout, whatever it is, into a single column without rewriting it: each row's left sections, then its right. To order a single column yourself, make every row full width: `layout: ("skills", "work", "education")`. `#set par(justify: true)` justifies the prose (the summaries, highlights and publications); rows of facts, keywords and tags stay ragged.
 
 ### Photo, contact bar and QR code
 
@@ -298,6 +300,7 @@ In the template the name is Typst's `title` and sections are level-1 headings, w
 | `tag(.., label: true)` | `tag(.., category: true)` |
 | camelCase option names (`columnRatio`, `labels.pageNumber`) | kebab-case (`column-ratio`, `labels.page-number`); the data keeps JSON Resume's camelCase (`startDate`) |
 | `palettes` | `themes` |
+| `left-column-sections`, `right-column-sections` | `layout: ((left: (..), right: (..)),)` |
 
 The reference lists [every deprecated option and data form](docs/reference.md#deprecated).
 

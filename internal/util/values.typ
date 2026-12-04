@@ -54,12 +54,12 @@
   acc + ((key): acc.at(key, default: ()) + (item,))
 })
 
-// `table` with `f` applied to its value at `key` when that's a
-// dictionary (`default` when `key` is absent); anything else, `table`
+// `table` with `f` applied to its value at `key` when that's of type
+// `of` (`default` when `key` is absent); anything else, `table`
 // included, passes through for validation to name.
-#let _map-at(table, key, f, default: none) = {
+#let _map-at(table, key, f, default: none, of: dictionary) = {
   let v = if type(table) == dictionary { table.at(key, default: default) }
-  if type(v) != dictionary { table } else { table + ((key): f(v)) }
+  if type(v) != of { table } else { table + ((key): f(v)) }
 }
 
 #let _round-half(x) = calc.round(x * 2) / 2

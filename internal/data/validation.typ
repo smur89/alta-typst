@@ -7,12 +7,13 @@
 #import "../design/theme-checks.typ": _check-tokens, _font-rule, _is-font
 #import "../util/checks.typ": (
   _bool-rule, _check, _check-keys, _check-rules, _check-type,
-  _check-unknown-keys, _enum-rule, _list-rule, _positive-int-rule, _type-rule,
+  _check-unknown-keys, _enum-rule, _list-rule, _positive-int-rule, _prose-list,
+  _quote, _type-rule,
 )
 #import "canonical.typ": _preference-tables
 #import "sections.typ": _section-specs
 #import "../util/dates.typ": _check-date-template, _date-format-aliases
-#import "../util/values.typ": _lang-re, _placeholder-re, _present-str
+#import "../util/values.typ": _group-by, _lang-re, _placeholder-re, _present-str
 
 // `link-contact-info` channels: checked here, resolved per channel in
 // `data/contacts.typ`.
@@ -72,14 +73,53 @@
 }
 #let _icon-names = _icon-table(_enum-rule(_icon-glyphs.keys()))
 
-// A column's section keys; a bare string (`"work"`) is the common
-// slip for `("work",)`.
+// A section list's keys: a column, or one side of a `layout` row; a
+// bare string (`"work"`) is the common slip for `("work",)`.
 #let _column-sections(name, v) = {
   _check(name, v, _list-rule(
     (str,),
     "an array of section keys (e.g. (\"work\",))",
   ))
   _check-unknown-keys(v, _section-specs.keys(), name)
+}
+
+// `layout`'s rows, top to bottom: a section key, across the page, or
+// a split row, `(left: .., right: ..)`. Each section in one place.
+#let _layout-rows(name, v) = {
+  _check-type(
+    name,
+    v,
+    (array,),
+    "an array of rows (e.g. (\"work\", (left: (\"projects\",), right: (\"skills\",))))",
+  )
+  let row-name = name + "[]"
+  for row in v {
+    _check-type(
+      row-name,
+      row,
+      (str, dictionary),
+      "a section key (e.g. \"publications\") or a split row (e.g. (left: (\"work\",), right: (\"skills\",)))",
+    )
+    if type(row) == str { _column-sections(row-name, (row,)) } else {
+      _check-keys(row-name, row, ("left", "right"))
+      for (side, keys) in row { _column-sections(row-name + "." + side, keys) }
+    }
+  }
+  let keys = v.map(row => if type(row) == str { (row,) } else {
+    row.values()
+  })
+  let twice = _group-by(keys.flatten(), k => k)
+    .pairs()
+    .filter(((_, ks)) => ks.len() > 1)
+    .map(((k, _)) => _quote(k))
+  if twice.len() > 0 {
+    panic(
+      name
+        + " lists "
+        + _prose-list(twice)
+        + " more than once; a section draws in one place.",
+    )
+  }
 }
 
 // Every preference's check, in `_default-preferences`' order
@@ -128,8 +168,10 @@
     v => type(v) in (int, float) and v > 0 and v <= 1,
     "a number in (0, 1]",
   ),
+  // Deprecated (#239): one split row of `layout`.
   left-column-sections: _column-sections,
   right-column-sections: _column-sections,
+  layout: _layout-rows,
   page-footer: (
     v => v == none or v == auto or type(v) == content,
     "`none`, `auto`, or a content value",

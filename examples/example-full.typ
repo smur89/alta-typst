@@ -37,7 +37,7 @@
 //     numbers.
 //   • Preferences: short dates, custom maps provider, QR code,
 //     `owner-names`, a non-default `max-rating`, custom publication and
-//     project icons, and the column layout.
+//     project icons, and a `layout` with references across the page.
 
 #import "../lib.typ": (
   alta, altacv, avatar-placeholder, cv-footer, maps-providers, themes,
@@ -347,8 +347,7 @@
 #set page(footer: cv-footer())
 
 //
-// `interests` is moved into the left column to fill space below the
-// long-form blocks; the rest of the layout takes the shipped defaults.
+// The shipped columns, then the references across the full width.
 #alta(
   cv,
   labels: (publication-types: (paper: "Conference Papers")),
@@ -360,20 +359,19 @@
     qr-code: auto,
     owner-names: ("S. Ó Murchú",),
     max-rating: 6,
-    left-column-sections: (
-      "work",
-      "volunteer",
-      "projects",
-      "publications",
-      "interests",
-    ),
-    right-column-sections: (
-      "focus-areas",
-      "skills",
-      "languages",
-      "education",
-      "certificates",
-      "awards",
+    layout: (
+      (
+        left: ("work", "volunteer", "projects", "publications"),
+        right: (
+          "focus-areas",
+          "skills",
+          "languages",
+          "education",
+          "certificates",
+          "awards",
+          "interests",
+        ),
+      ),
       "references",
     ),
   ),
