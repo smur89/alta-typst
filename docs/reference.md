@@ -159,8 +159,8 @@ A `set document(..)` of your own after the show line wins. A CV written in marku
 
 | Key | Default | Effect |
 |---|---|---|
-| `column-ratio` | `0.65` | The left column's share of the width in each split row of `layout`, in `(0, 1]`; `1` for a single column, each row's left sections first. |
-| `layout` | `((left: ("work", "volunteer", "projects", "publications"), right: ("focus-areas", "skills", "languages", "education", "certificates", "awards", "interests", "references")),)` | The page's rows, top to bottom: a section key (`"publications"`) spans the full width, and `(left: (..), right: (..))` is a stretch in two columns, either side optional, the left taking `column-ratio`. A section draws in one place; one in no row isn't drawn. |
+| `column-ratio` | `0.65` | The left column's share of the width in each split row of `layout`, in `(0, 1]`; `1` turns the layout as it is into a single column, each row's left sections first. |
+| `layout` | One split row: work, volunteer, projects and publications left, the rest right | The page's rows, top to bottom: a section key (`"publications"`) spans the full width, and `(left: (..), right: (..))` is a stretch in two columns, either side optional, the left taking `column-ratio`. A section draws in one place; one in no row isn't drawn. |
 
 ### Formatting and links
 

@@ -1,4 +1,4 @@
-// The page body: the column sections side by side.
+// One row of the page body: its sections side by side, or full width.
 
 #import "../context.typ": _theme
 

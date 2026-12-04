@@ -150,7 +150,7 @@
   ),
 
   // ── Frame 3 ─ rust + no image + single column ───────────────────
-  // Single-column layout (`column-ratio: 1`) led by skills and
+  // Single-column layout (every `layout` row full width) led by skills and
   // languages, then work, projects and education, with
   // closure-formatted quarterly date labels ("Q3 2024").
   (
@@ -158,18 +158,12 @@
     theme: themes.rust,
     prefs: base
       + (
-        column-ratio: 1,
         date-format: parts => {
           if parts.month == none { return str(parts.year) }
           let quarter = int((parts.month - 1) / 3) + 1
           "Q" + str(quarter) + " " + str(parts.year)
         },
-        layout: (
-          (
-            left: ("skills", "languages", "work"),
-            right: ("projects", "education"),
-          ),
-        ),
+        layout: ("skills", "languages", "work", "projects", "education"),
       ),
   ),
 
@@ -203,7 +197,8 @@
       ),
   ),
 
-  // ── Frame 5 ─ bauhaus + no image + centred + equal columns + full-width middle
+  // ── Frame 5 ─ bauhaus + no image + centred + equal columns
+  //    + full-width middle
   // A centred header over two columns of equal width
   // (`column-ratio: 0.5`), broken by a `layout` row: projects across
   // the full width between the two split stretches.
@@ -302,7 +297,7 @@
   ),
 
   // ── Frame 8 ─ teal + rounded photo left + single column + justified + Irish
-  // A second single column (`column-ratio: 1`), this one under a
+  // A second single column, this one by `column-ratio: 1`, under a
   // rounded photo on the left, led by education, with body text
   // justified to both edges.
   // In Irish (`in-irish`).
@@ -358,12 +353,13 @@
       ),
   ),
 
-  // ── Frame 10 ─ forest + square photo right + wide main column + full-width end + restyled
-  // A square-cropped photo, a wider main column
-  // (`column-ratio: 0.7`) for work, volunteer, projects and awards,
-  // publications across the full width at the end, and show rules (`restyled`) drawing stars for the
-  // rating dots and entries' keywords as tags, with the keyword
-  // separator dropped.
+  // ── Frame 10 ─ forest + square photo right + wide main column
+  //    + full-width end + restyled
+  // A square-cropped photo, a wider main column (`column-ratio: 0.7`)
+  // for work, volunteer, projects and awards, publications across the
+  // full width at the end, and show rules (`restyled`) drawing stars
+  // for the rating dots and entries' keywords as tags, with the
+  // keyword separator dropped.
   (
     cv: cv,
     theme: themes.forest + (separator: (keywords: "")),

@@ -27,6 +27,22 @@
   }
 }
 
+// `prefs` with `layout` as split rows, each renderer's one shape: a
+// section key alone is a row with only a left side, which draws full
+// width. The deprecated column lists (#239), once set, are one split
+// row, the unset one at its default; derived after the checks, a
+// section in both still draws twice, as in 1.9.
+#let _resolved-layout(prefs, overrides) = {
+  let rows = if _column-lists.any(k => k in overrides) {
+    ((left: prefs.left-column-sections, right: prefs.right-column-sections),)
+  } else {
+    prefs.layout.map(row => if type(row) == str {
+      (left: (row,), right: ())
+    } else { row })
+  }
+  prefs + (layout: rows)
+}
+
 // The one label resolver: the English defaults, the bundled
 // translation for `lang` (if any), then each layer of overrides in
 // turn, kebab-cased, canonicalised and merged. The layers are the
@@ -157,11 +173,7 @@
   // The template's layers were checked where set; with no labels of
   // its own, `lang` is `text.lang`, which Typst has checked.
   if labels != (:) { _validate-labels(merged-labels) }
-  let overrides = _canonical-preferences(
-    preferences,
-    labels,
-    _default-preferences.layout.first(),
-  )
+  let overrides = _canonical-preferences(preferences, labels)
   let merged-preferences = _strict-merge(
     _default-preferences,
     overrides,
@@ -170,16 +182,13 @@
   )
   // Only what the caller set, merged: the defaults pass their rules
   // (`tests/unit/validation.typ`).
-  // A `layout` folded from the deprecated column lists (#239) is
-  // checked as them: a section in both still draws twice, as in 1.9.
-  let folded = _column-lists.any(k => k in overrides)
   _validate-preferences(
-    merged-preferences
-      .pairs()
-      .filter(((k, _)) => k in overrides and not (folded and k == "layout"))
-      .to-dict(),
+    merged-preferences.pairs().filter(((k, _)) => k in overrides).to-dict(),
   )
-  (labels: merged-labels, prefs: merged-preferences)
+  (
+    labels: merged-labels,
+    prefs: _resolved-layout(merged-preferences, overrides),
+  )
 }
 
 // `altacv`'s `labels`, kebab-cased for `_labels-state`, checked as

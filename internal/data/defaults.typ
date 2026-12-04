@@ -56,8 +56,8 @@
   paper: "a4",
   margin: (x: 0.9cm, y: 1.5cm),
   column-ratio: 0.65,
-  // Deprecated (#239): one split row of `layout`
-  // (`_canonical-layout`). Before `layout`, so their checks run first.
+  // Deprecated (#239): one split row of `layout` (`_resolved-layout`).
+  // Resolved prefs keep them, but only `layout` places the sections.
   left-column-sections: _columns.left,
   right-column-sections: _columns.right,
   // The page's rows, top to bottom: a split row, `(left: .., right:

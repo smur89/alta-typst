@@ -83,14 +83,15 @@
   _check-unknown-keys(v, _section-specs.keys(), name)
 }
 
-// `layout`'s rows, top to bottom, as `_canonical-layout` leaves them:
-// split rows, `(left: .., right: ..)`, or a string that names no
-// section. Each section in one place.
+// `layout`'s rows, top to bottom: a section key, across the page, or
+// a split row, `(left: .., right: ..)`. Each section in one place.
 #let _layout-rows(name, v) = {
-  _check(name, v, _type-rule(
+  _check-type(
+    name,
+    v,
     (array,),
     "an array of rows (e.g. (\"work\", (left: (\"projects\",), right: (\"skills\",))))",
-  ))
+  )
   let row-name = name + "[]"
   for row in v {
     _check-type(
@@ -104,7 +105,8 @@
       for (side, keys) in row { _column-sections(row-name + "." + side, keys) }
     }
   }
-  let twice = _group-by(v.map(row => row.values()).flatten(), k => k)
+  let keys = v.map(row => if type(row) == str { row } else { row.values() })
+  let twice = _group-by(keys.flatten(), k => k)
     .pairs()
     .filter(((_, ks)) => ks.len() > 1)
     .map(((k, _)) => _quote(k))

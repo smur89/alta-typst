@@ -152,7 +152,7 @@ Groups are level-2 headings and entry titles one level below their section or gr
 ))
 ```
 
-`column-ratio: 1` stacks every section in one column, each row's left sections first, for applicant-tracking systems that misread columns. `#set par(justify: true)` justifies the prose (the summaries, highlights and publications); rows of facts, keywords and tags stay ragged.
+For applicant-tracking systems that misread columns, `column-ratio: 1` turns your layout, whatever it is, into a single column without rewriting it: each row's left sections, then its right. To order a single column yourself, make every row full width: `layout: ("skills", "work", "education")`. `#set par(justify: true)` justifies the prose (the summaries, highlights and publications); rows of facts, keywords and tags stay ragged.
 
 ### Photo, contact bar and QR code
 

@@ -1,7 +1,6 @@
-// Single-column layout achieved via existing knobs. Setting
-// `column-ratio: 1` alone is enough — each `layout` row's left and
-// right sections stream full width (left-then-right order), so callers
-// don't need to redistribute the defaults. See the README's "Layout"
+// Single-column layouts, two ways: `column-ratio: 1`, which streams
+// each row's left and right sections full width (left-then-right
+// order), and a `layout` of full-width rows. See the README's "Layout"
 // section.
 
 #import "../lib.typ": alta
@@ -35,18 +34,15 @@
   ),
 )
 
-// First page: `column-ratio: 1` is sufficient — every section from the
-// default left + right arrays streams in left-then-right order.
+// First page: `column-ratio: 1` — every section from the default row
+// streams in left-then-right order.
 #alta(cv, preferences: (column-ratio: 1))
 
 #pagebreak()
 
-// Second page: explicit override re-orders the stream. The sides are
-// still concatenated in left-then-right order, so callers can use
-// either side to express their preferred ordering.
+// Second page: full-width rows, in their own order.
 #alta(cv, preferences: (
-  column-ratio: 1,
-  layout: ((left: ("work", "education"), right: ("skills", "languages")),),
+  layout: ("work", "education", "skills", "languages"),
 ))
 
 #pagebreak()
