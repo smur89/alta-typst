@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.11.0](https://github.com/smur89/alta-typst/compare/v1.10.0...v1.11.0) (2026-12-04)
+
+
+### Features
+
+* lay out sections in rows, full width or split (preferences.layout) ([#444](https://github.com/smur89/alta-typst/issues/444)) ([7d97273](https://github.com/smur89/alta-typst/commit/7d972732baee11aafe80d4ce926b17064e470a78))
+* link a resume's translations (meta.translations) ([#443](https://github.com/smur89/alta-typst/issues/443)) ([9f99eca](https://github.com/smur89/alta-typst/commit/9f99eca068b3d8dcbd004825a95c4ae45d48bc54)), closes [#432](https://github.com/smur89/alta-typst/issues/432)
+* rate languages from languages[].scale ([#440](https://github.com/smur89/alta-typst/issues/440)) ([a955fc6](https://github.com/smur89/alta-typst/commit/a955fc60c55ae0f5b07f5d87ee648a4efc9dc479))
+* render inline Markdown in prose fields ([#439](https://github.com/smur89/alta-typst/issues/439)) ([020b7e0](https://github.com/smur89/alta-typst/commit/020b7e0fe94f3f4d3306d6296e2d599999248d68))
+* render JSON Resume career breaks ([#436](https://github.com/smur89/alta-typst/issues/436)) ([60cfd72](https://github.com/smur89/alta-typst/commit/60cfd723834d03512297639b28c964d58e9534ac))
+* show how a role was held (work[].type) ([#435](https://github.com/smur89/alta-typst/issues/435)) ([ce3f08f](https://github.com/smur89/alta-typst/commit/ce3f08fa45ffd2fa86b9d38d7c9c8413ac3bb943))
+* show the skills an entry used (entries' skills[]) ([#441](https://github.com/smur89/alta-typst/issues/441)) ([ed853ee](https://github.com/smur89/alta-typst/commit/ed853eeb3002095c5db6c21868924442a250256d))
+* support JSON Resume 1.11.0 and its conformance suite ([#433](https://github.com/smur89/alta-typst/issues/433)) ([8685232](https://github.com/smur89/alta-typst/commit/86852327d7beb5c1ca07b048da858a7a0b57dc5b))
+* take the document language from meta.language ([#442](https://github.com/smur89/alta-typst/issues/442)) ([5b4563a](https://github.com/smur89/alta-typst/commit/5b4563a32074a7962ee26156fa7edabb603314b5))
+
+
+### Bug Fixes
+
+* indent an entry's stacked date and location ([#438](https://github.com/smur89/alta-typst/issues/438)) ([86c42d9](https://github.com/smur89/alta-typst/commit/86c42d91107d1f250e9c437a78816dee2b7533e8))
+* left-align an entry's date and location when they stack ([#437](https://github.com/smur89/alta-typst/issues/437)) ([3a875de](https://github.com/smur89/alta-typst/commit/3a875de9eababd0054ab49ab87cf3ddb4270d37f))
+
 ## [1.10.0](https://github.com/smur89/alta-typst/compare/v1.9.0...v1.10.0) (2026-11-23)
 
 
