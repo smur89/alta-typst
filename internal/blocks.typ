@@ -227,6 +227,12 @@
 /// - photo (content, none): The photo: content, typically an
 ///   `image(..)`, loaded in your file, so its path is yours.
 /// - photo-position (alignment): `left`, `right`, `top` or `bottom`.
+/// - images (dictionary, none): Images beside the text, in page order
+///   on each side: `(left: (auto,), right: (image("logo.png", alt:
+///   "Acme"),))`. `auto` is the framed `photo`; any other image is drawn
+///   uncropped at the photo's height. When set, it places the photo,
+///   `photo-position` aside, and the QR code takes the side without the
+///   photo (the left, with it on neither), at the page's edge.
 /// - photo-size (auto, length, ratio, relative): The photo's side.
 ///   `auto` is the `photo-size` preference's default, `6em`.
 /// - photo-shape (auto, str): The photo's frame: `"circle"`,
@@ -241,6 +247,7 @@
   contacts: (),
   photo: none,
   photo-position: right,
+  images: none,
   photo-size: auto,
   photo-shape: auto,
   qr: none,
@@ -264,6 +271,7 @@
     (content, type(none)),
     "content or none",
   )
+  _check-preference("header-images", images, name: "cv-header() images")
   // The photo's `key` (`size`, `shape`): `auto` reads `alta()`'s
   // default `image-{key}`, anything else is checked as that preference.
   let photo-option(key, value) = if value == auto {
@@ -314,6 +322,8 @@
         _photo(photo, photo-size, name, shape: photo-shape)
       },
       photo-position: photo-position,
+      images: images,
+      image-height: photo-size,
       qr-url: qr,
       title: true,
     )

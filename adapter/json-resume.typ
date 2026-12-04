@@ -371,7 +371,8 @@
   references: references,
 )
 
-// The header: `basics.image` framed when it's set; the QR code
+// The header: `basics.image` framed when it's set, placed by
+// `header-images` (`auto`) or `photo-position`; the QR code
 // `basics.url` when `auto`; its text aligned per `header-text-align`.
 // The name is `basics.name`, else the document's title, else none.
 #let header(cv, ctx) = context {
@@ -394,6 +395,7 @@
     ),
     photo: if image-src != none { image(image-src) },
     photo-position: prefs.photo-position,
+    images: prefs.header-images,
     photo-size: prefs.photo-size,
     photo-shape: prefs.photo-shape,
     qr: if prefs.qr-code == auto { _field(basics, "url") } else {

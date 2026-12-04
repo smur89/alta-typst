@@ -6,8 +6,8 @@
 // What this renders:
 //   • Header: photo, name (uppercase), label, objective, summary, a
 //     contact bar with email, phone, a structured `basics.location`,
-//     `basics.url` and three profile networks, and a QR code to the
-//     homepage.
+//     `basics.url` and three profile networks, a QR code to the
+//     homepage, and an employer's logo beside it (`header-images`).
 //   • `meta` populates the PDF metadata date / keywords / description,
 //     and its `translations` end the contact bar.
 //   • Work: open-ended + closed roles, a recommended `type` and a
@@ -357,6 +357,11 @@
     date-format: "[day padding:none] [month repr:short] [year]",
     maps-provider: maps-providers.osm,
     qr-code: auto,
+    // The photo on the right, a logo left of the text, after the QR.
+    header-images: (
+      left: (image("logo.svg", alt: "Acme Corp"),),
+      right: (auto,),
+    ),
     owner-names: ("S. Ó Murchú",),
     max-rating: 6,
     layout: (

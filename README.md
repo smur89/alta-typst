@@ -162,6 +162,17 @@ The contact bar shows `basics.email`, `phone`, `location`, `url` and `profiles`,
 
 `qr-code: auto` adds a QR code to `basics.url`, opposite the photo, for printed copies; a URL string encodes that instead.
 
+For more images beside the text, such as an employer's or a university's logo, `header-images` lists each side's images in page order. `auto` is the photo, and any other image is drawn uncropped at the photo's height. It places the photo too, so it replaces `photo-position`. The QR code takes the side without the photo, at the page's edge:
+
+```typst
+#alta(cv, preferences: (
+  header-images: (
+    left: (auto,),
+    right: (image("logo.svg", alt: "Acme Corp"),),
+  ),
+))
+```
+
 ### Labels and language
 
 Every string the template prints is a label, and the labels follow the document's language, set with Typst's own rule after the show line: `#set text(lang: "ga")`. The language also drives hyphenation, smart quotes and the PDF's language tag. A CV whose `meta.language` names its language (`"ga"`) is drawn in it when you haven't set one, though only the document's own rule tags the PDF. English and Irish are built in ([a CV in Irish](https://github.com/smur89/alta-typst/blob/v1.10.0/examples/example-ga.typ) <!-- x-release-please-version -->); any other language keeps the English labels. Override any of them for the whole document with the template's `labels`:

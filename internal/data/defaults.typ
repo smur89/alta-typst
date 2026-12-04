@@ -49,6 +49,8 @@
   photo-size: 6em,
   photo-shape: "circle",
   photo-position: right,
+  // `none`, or each side's images (`_header-images`).
+  header-images: none,
   // Deprecated (#239): read into `photo-position` (`canonical.typ`).
   image-stack-order: "above",
   qr-code: none,

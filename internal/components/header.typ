@@ -1,22 +1,24 @@
 // The page header, laid out from the slots `sections/header.typ` maps
 // the CV and preferences onto: the name line, tagline, objective and
-// contact bar, with an optional photo and QR around them.
+// contact bar, with an optional photo, other images and QR around them.
 
 #import "../design/styles.typ": _part
 #import "../context.typ": _theme
 #import "../icons.typ": _glyph
-#import "../primitives.typ": _link-if
+#import "../primitives.typ": _link-if, _logo
 #import "qr.typ": _qr-render
 
-// `photo` and `qr` are `none` when absent.
-#let _header-layout(
+// The photo centred above or below the text (`position`, `top` or
+// `bottom`), the QR at the top row's left. `photo` and `qr` are `none`
+// when absent.
+#let _centred-layout(
   header-text,
   qr-size,
   theme,
   body-size,
-  photo: none,
-  qr: none,
-  photo-position: none,
+  photo,
+  qr,
+  position,
 ) = {
   let (ornament-gutter, photo-gap, ..) = theme.header
   // Full-width `block` centres the photo against the page (a bare
@@ -26,58 +28,56 @@
   // the header's top corner whichever way the stack runs. The row gap
   // is an explicit `v(...)` because block spacing inside a grid cell
   // is consumed by the cell.
-  if photo-position in (top, bottom) {
-    let centred-photo = if photo != none {
-      block(width: 100%, align(center, photo))
-    }
-    let with-qr(content) = if qr == none {
-      content
-    } else {
-      grid(
-        columns: (auto, 1fr, auto),
-        align: top,
-        column-gutter: ornament-gutter,
-        qr, content, box(width: qr-size),
-      )
-    }
-    let (first, second) = if centred-photo == none {
-      (header-text, none)
-    } else if photo-position == top {
-      (centred-photo, header-text)
-    } else {
-      (header-text, centred-photo)
-    }
-    with-qr(first)
-    if second != none {
-      v(photo-gap * body-size)
-      second
-    }
+  let centred-photo = if photo != none {
+    block(width: 100%, align(center, photo))
+  }
+  let with-qr(content) = if qr == none {
+    content
   } else {
-    // QR goes opposite the photo even with no photo, so adding
-    // one later doesn't move it. Absent ornaments are dropped rather
-    // than left as empty cells, which would add a stray gutter.
-    let (left-ornament, right-ornament) = if (
-      photo-position == left
-    ) {
-      (photo, qr)
-    } else {
-      (qr, photo)
-    }
-    let cells = (
-      (left-ornament, auto),
-      (header-text, 1fr),
-      (right-ornament, auto),
-    ).filter(((cell, _)) => cell != none)
-    if cells.len() == 1 {
-      header-text
-    } else {
-      grid(
-        columns: cells.map(((_, col)) => col),
-        align: top,
-        column-gutter: ornament-gutter,
-        ..cells.map(((cell, _)) => cell),
-      )
-    }
+    grid(
+      columns: (auto, 1fr, auto),
+      align: top,
+      column-gutter: ornament-gutter,
+      qr, content, box(width: qr-size),
+    )
+  }
+  let (first, second) = if centred-photo == none {
+    (header-text, none)
+  } else if position == top {
+    (centred-photo, header-text)
+  } else {
+    (header-text, centred-photo)
+  }
+  with-qr(first)
+  if second != none {
+    v(photo-gap * body-size)
+    second
+  }
+}
+
+// The text between each side's ornaments (`_header-sides`), each side
+// a row. Absent ornaments are dropped rather than left as empty cells,
+// which would add a stray gutter.
+#let _side-layout(header-text, theme, sides) = {
+  let gutter = theme.header.ornament-gutter
+  let side(items) = {
+    let items = items.filter(x => x != none)
+    if items != () { stack(dir: ltr, spacing: gutter, ..items) }
+  }
+  let cells = (
+    (side(sides.left), auto),
+    (header-text, 1fr),
+    (side(sides.right), auto),
+  ).filter(((cell, _)) => cell != none)
+  if cells.len() == 1 {
+    header-text
+  } else {
+    grid(
+      columns: cells.map(((_, col)) => col),
+      align: top,
+      column-gutter: gutter,
+      ..cells.map(((cell, _)) => cell),
+    )
   }
 }
 
@@ -163,10 +163,28 @@
   parbreak()
 }
 
+// The images beside the header's text, each side in page order:
+// `images`' `auto` is `photo`, anything else drawn as given at the
+// photo's `height` (`_logo`). The QR code takes the side without the
+// photo, at the page's edge (the left, with the photo on neither), even
+// with no photo, so adding one later doesn't move it.
+#let _header-sides(images, photo, qr, height) = {
+  let (left, right) = (left: (), right: ()) + images
+  let draw(items) = items.map(i => if i == auto { photo } else {
+    _logo(i, height)
+  })
+  let qr = if qr == none { () } else { (qr,) }
+  if auto in left { (left: draw(left), right: draw(right) + qr) } else {
+    (left: qr + draw(left), right: draw(right))
+  }
+}
+
 // `name`, `photo` (framed by `_photo`) and `qr-url` are `none` when
 // absent; `photo-position` is the side of the text the photo takes:
-// `left` or `right`, or centred at the `top` or `bottom`. `title` sets
-// the name as the `title` element (`_name-line`).
+// `left` or `right`, or centred at the `top` or `bottom`. `images`,
+// when set, places it and other images instead (`_header-sides`), at
+// `image-height`. `title` sets the name as the `title` element
+// (`_name-line`).
 #let _page-header(
   name: none,
   tagline: none,
@@ -176,6 +194,8 @@
   uppercase: false,
   photo: none,
   photo-position: none,
+  images: none,
+  image-height: none,
   qr-url: none,
   title: false,
 ) = context {
@@ -184,27 +204,42 @@
   // Small enough to stay clear of the contact bar, large enough to
   // scan in print. Filled with `accent` to match the other ornaments.
   let qr-size = theme.header.qr * body-size
-  _header-layout(
-    align(text-align, {
-      if name != none {
-        let name = _part("name", name)
-        _name-line(
-          if uppercase { upper(name) } else { name },
-          theme,
-          body-size,
-          title: title,
-        )
-      }
-      _tagline(tagline, objective, theme, body-size)
-      _contact-bar(contacts, theme, body-size)
-    }),
-    qr-size,
-    theme,
-    body-size,
-    photo: photo,
-    qr: if qr-url != none {
-      _qr-render(qr-url, qr-size, theme.colours.accent)
-    },
-    photo-position: photo-position,
-  )
+  let header-text = align(text-align, {
+    if name != none {
+      let name = _part("name", name)
+      _name-line(
+        if uppercase { upper(name) } else { name },
+        theme,
+        body-size,
+        title: title,
+      )
+    }
+    _tagline(tagline, objective, theme, body-size)
+    _contact-bar(contacts, theme, body-size)
+  })
+  let qr = if qr-url != none {
+    _qr-render(qr-url, qr-size, theme.colours.accent)
+  }
+  if images == none and photo-position in (top, bottom) {
+    _centred-layout(
+      header-text,
+      qr-size,
+      theme,
+      body-size,
+      photo,
+      qr,
+      photo-position,
+    )
+  } else {
+    // A side `photo-position` is the photo alone on that side.
+    let images = if images != none { images } else if photo-position == left {
+      (left: (auto,))
+    } else { (right: (auto,)) }
+    _side-layout(header-text, theme, _header-sides(
+      images,
+      photo,
+      qr,
+      image-height,
+    ))
+  }
 }

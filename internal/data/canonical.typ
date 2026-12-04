@@ -425,10 +425,23 @@
   )
 }
 
+// `header-images` places the photo, so `photo-position` (or a
+// deprecated form read into it) set with it panics.
+#let _check-header-images(overrides) = if (
+  type(overrides) == dictionary
+    and "header-images" in overrides
+    and "photo-position" in overrides
+) {
+  panic(
+    "preferences.header-images and photo-position both place the photo: use `header-images` alone, `auto` where the photo goes (e.g. (left: (auto,))).",
+  )
+}
+
 #let _canonical-preferences(overrides, labels) = {
   let overrides = _canonical-layout(
     _canonical-alignments(_fold-accent(overrides)),
   )
+  _check-header-images(overrides)
   let overrides = if (
     type(overrides) == dictionary
       and overrides.at("page-footer", default: none) == "auto"

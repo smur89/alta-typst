@@ -31,6 +31,9 @@
 
 // Frames 4, 8 and 12 render in Irish (`in-irish`).
 
+// An employer's logo for the frames with `header-images`.
+#let logo = image("logo.svg", alt: "Acme Corp")
+
 // Baseline preferences the per-frame overrides patch on top of. A
 // richer-than-defaults setup (ISO short-date, OSM maps, CEFR-style
 // 6-dot rating) gives the animation more visual surface to vary —
@@ -167,18 +170,17 @@
       ),
   ),
 
-  // ── Frame 4 ─ crimson + photo left + QR right + Irish ────────
-  // Image swung to the left of the header with a QR matrix mirrored
-  // on the right — the flipped twin of frame 6's QR layout, exercising
-  // the same feature under `photo-position: left`. Section columns
-  // swap emphasis (compact / support blocks lead, work and volunteer
-  // move right). In Irish (`in-irish`).
+  // ── Frame 4 ─ crimson + photo left + logo and QR right + Irish ──
+  // Image swung to the left of the header, an employer's logo and a QR
+  // matrix on the right (`header-images`). Section columns swap
+  // emphasis (compact / support blocks lead, work and volunteer move
+  // right). In Irish (`in-irish`).
   (
     cv: in-irish(cv),
     theme: themes.crimson,
     prefs: base
       + (
-        photo-position: left,
+        header-images: (left: (auto,), right: (logo,)),
         qr-code: auto,
         layout: (
           (
@@ -322,9 +324,10 @@
     },
   ),
 
-  // ── Frame 9 ─ catppuccin + no image + right-aligned + narrow panel left
-  // Header text aligned right, over a very narrow side panel on the
-  // left (`column-ratio: 0.3`) and a wide main column on the right.
+  // ── Frame 9 ─ catppuccin + logo + right-aligned + narrow panel left
+  // Header text aligned right, a logo in place of the photo on its left
+  // (`header-images`), over a very narrow side panel on the left
+  // (`column-ratio: 0.3`) and a wide main column on the right.
   (
     cv: no-image(cv),
     theme: themes.catppuccin,
@@ -332,6 +335,7 @@
       + (
         column-ratio: 0.3,
         header-text-align: right,
+        header-images: (left: (logo,)),
         layout: (
           (
             left: (
