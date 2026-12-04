@@ -212,18 +212,12 @@
         header-text-align: center,
         column-ratio: 0.5,
         layout: (
-          (
-            left: ("work", "volunteer"),
-            right: (
-              "focus-areas",
-              "skills",
-              "languages",
-              "certificates",
-              "interests",
-            ),
-          ),
+          (left: ("work",), right: ("focus-areas", "skills", "languages")),
           "projects",
-          (left: ("education",), right: ("publications",)),
+          (
+            left: ("volunteer", "education"),
+            right: ("certificates", "publications"),
+          ),
         ),
       ),
   ),

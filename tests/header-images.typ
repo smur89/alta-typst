@@ -6,7 +6,8 @@
 //   1. Photo left; a logo, then the QR, on the right.
 //   2. A logo left of the text, the photo right: the QR, the page's
 //      edge, before the logo.
-//   3. A logo on each side, no photo listed: the QR on the left.
+//   3. A logo on each side of a CV without a photo: the QR on the
+//      left.
 //   4. `auto` with no `basics.image`: only the logo and the QR draw.
 //   5. `cv-header(images: ..)` in markup.
 
@@ -21,13 +22,14 @@
     image: avatar-placeholder,
   ),
 )
+#let no-photo = (basics: cv.basics + (image: ""))
 #let documents = (
-  (left: (auto,), right: (logo,)),
-  (left: (logo,), right: (auto,)),
-  (left: (logo,), right: (logo,)),
+  (cv, (left: (auto,), right: (logo,))),
+  (cv, (left: (logo,), right: (auto,))),
+  (no-photo, (left: (logo,), right: (logo,))),
 )
 
-#for images in documents {
+#for (cv, images) in documents {
   alta(cv, preferences: (header-images: images, qr-code: auto))
   pagebreak()
 }
@@ -39,7 +41,7 @@
 #pagebreak()
 #show: altacv
 
-#for images in documents {
+#for (cv, images) in documents {
   alta(cv, preferences: (header-images: images, qr-code: auto))
   pagebreak()
 }

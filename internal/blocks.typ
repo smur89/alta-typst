@@ -230,7 +230,8 @@
 /// - images (dictionary, none): Images beside the text, in page order
 ///   on each side: `(left: (auto,), right: (image("logo.png", alt:
 ///   "Acme"),))`. `auto` is the framed `photo`; any other image is drawn
-///   uncropped at the photo's height. When set, it places the photo,
+///   uncropped at the photo's height. A `photo` it doesn't list
+///   panics. When set, it places the photo,
 ///   `photo-position` aside, and the QR code takes the side without the
 ///   photo (the left, with it on neither), at the page's edge.
 /// - photo-size (auto, length, ratio, relative): The photo's side.

@@ -170,6 +170,12 @@
 // with no photo, so adding one later doesn't move it.
 #let _header-sides(images, photo, qr, height) = {
   let (left, right) = (left: (), right: ()) + images
+  // Adding a logo shouldn't silently drop the photo.
+  if photo != none and auto not in left + right {
+    panic(
+      "The header's images (`header-images`, or cv-header()'s `images`) don't place the photo: add `auto` where it goes, e.g. (left: (auto,), right: (image(\"logo.svg\", alt: \"Acme\"),)), or remove the photo.",
+    )
+  }
   let draw(items) = items.map(i => if i == auto { photo } else {
     _logo(i, height)
   })

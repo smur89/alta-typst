@@ -153,7 +153,7 @@ A `set document(..)` of your own after the show line wins. A CV written in marku
 | `photo-size` | `6em` | The photo's width and height. |
 | `photo-shape` | `"circle"` | `"circle"`, `"rounded"` or `"square"`. |
 | `photo-position` | `right` | The side of the header text the photo takes: `left`, `right`, or centred at the `top` or `bottom`. |
-| `header-images` | `none` | Images on each side of the header's text, in page order: `(left: (auto,), right: (image("logo.svg", alt: "Acme"),))`. `auto` is the photo, at most once; any other image is drawn uncropped at `photo-size` tall. It places the photo, so setting `photo-position` with it panics. The QR code takes the side without the photo (the left, with it on neither), at the page's edge. |
+| `header-images` | `none` | Images on each side of the header's text, in page order: `(left: (auto,), right: (image("logo.svg", alt: "Acme"),))`. `auto` is the photo, once, and a photo that no side lists panics; any other image is drawn uncropped at `photo-size` tall. It places the photo, so setting `photo-position` with it panics. The QR code takes the side without the photo (the left, with it on neither), at the page's edge. |
 | `qr-code` | `none` | `auto` (encode `basics.url`; panics without one) or a URL string. |
 
 ### Layout

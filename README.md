@@ -162,7 +162,7 @@ The contact bar shows `basics.email`, `phone`, `location`, `url` and `profiles`,
 
 `qr-code: auto` adds a QR code to `basics.url`, opposite the photo, for printed copies; a URL string encodes that instead.
 
-For more images beside the text, such as an employer's or a university's logo, `header-images` lists each side's images in page order. `auto` is the photo, and any other image is drawn uncropped at the photo's height. It places the photo too, so it replaces `photo-position`. The QR code takes the side without the photo, at the page's edge:
+For more images beside the text, such as an employer's or a university's logo, `header-images` lists each side's images in page order. `auto` is the photo, and any other image is drawn uncropped at the photo's height. It places the photo too, so it replaces `photo-position`, and a photo that no side lists panics rather than vanishing. The QR code takes the side without the photo, at the page's edge:
 
 ```typst
 #alta(cv, preferences: (
