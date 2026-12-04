@@ -1,7 +1,8 @@
 // `preferences.header-images` places the photo (`auto`) and other
 // images, uncropped at the photo's height, on each side of the header's
 // text, in page order. The QR code takes the side without the photo,
-// at the page's edge. Standalone, then in the template:
+// at the page's edge. Standalone, 1 to 4, then in the template, 1 to
+// 3 and 5:
 //
 //   1. Photo left; a logo, then the QR, on the right.
 //   2. A logo left of the text, the photo right: the QR, the page's
@@ -29,10 +30,12 @@
   (no-photo, (left: (logo,), right: (logo,))),
 )
 
-#for (cv, images) in documents {
+#let pages = for (cv, images) in documents {
   alta(cv, preferences: (header-images: images, qr-code: auto))
   pagebreak()
 }
+
+#pages
 #alta(
   (basics: (name: "Jane Doe", url: "https://jane.dev")),
   preferences: (header-images: (left: (auto,), right: (logo,)), qr-code: auto),
@@ -41,10 +44,7 @@
 #pagebreak()
 #show: altacv
 
-#for (cv, images) in documents {
-  alta(cv, preferences: (header-images: images, qr-code: auto))
-  pagebreak()
-}
+#pages
 #cv-header(
   name: "Jane Doe",
   photo: image("../assets/avatar-placeholder.svg", alt: "Jane Doe"),

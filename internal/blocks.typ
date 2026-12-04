@@ -227,13 +227,10 @@
 /// - photo (content, none): The photo: content, typically an
 ///   `image(..)`, loaded in your file, so its path is yours.
 /// - photo-position (alignment): `left`, `right`, `top` or `bottom`.
-/// - images (dictionary, none): Images beside the text, in page order
-///   on each side: `(left: (auto,), right: (image("logo.png", alt:
-///   "Acme"),))`. `auto` is the framed `photo`; any other image is drawn
-///   uncropped at the photo's height. A `photo` it doesn't list
-///   panics. When set, it places the photo,
-///   `photo-position` aside, and the QR code takes the side without the
-///   photo (the left, with it on neither), at the page's edge.
+/// - images (dictionary, none): Images beside the text, as the
+///   `header-images` preference takes them: `(left: (auto,), right:
+///   (image("logo.png", alt: "Acme"),))`, `auto` the framed `photo`.
+///   Over `photo-position`.
 /// - photo-size (auto, length, ratio, relative): The photo's side.
 ///   `auto` is the `photo-size` preference's default, `6em`.
 /// - photo-shape (auto, str): The photo's frame: `"circle"`,

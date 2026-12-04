@@ -180,9 +180,8 @@
     _logo(i, height)
   })
   let qr = if qr == none { () } else { (qr,) }
-  if auto in left { (left: draw(left), right: draw(right) + qr) } else {
-    (left: qr + draw(left), right: draw(right))
-  }
+  let (l, r) = (draw(left), draw(right))
+  if auto in left { (left: l, right: r + qr) } else { (left: qr + l, right: r) }
 }
 
 // `name`, `photo` (framed by `_photo`) and `qr-url` are `none` when
