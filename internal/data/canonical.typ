@@ -389,7 +389,7 @@
 // split row's missing side is `()`. Anything else passes through for
 // the checks to name.
 // #239: the column lists and `layout` both set panic. The lists fold
-// into `layout` after the merge (`_merge-options`), as the fold reads
+// into `layout` after the merge (`_resolved-layout`), as the fold reads
 // their defaults.
 #let _section-aliases = (focusAreas: "focus-areas")
 #let _column-lists = ("left-column-sections", "right-column-sections")

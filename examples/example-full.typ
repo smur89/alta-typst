@@ -347,8 +347,7 @@
 #set page(footer: cv-footer())
 
 //
-// The shipped columns, with `interests` moved left to fill space below
-// the long-form blocks, then the references across the full width.
+// The shipped columns, then the references across the full width.
 #alta(
   cv,
   labels: (publication-types: (paper: "Conference Papers")),
@@ -362,7 +361,7 @@
     max-rating: 6,
     layout: (
       (
-        left: ("work", "volunteer", "projects", "publications", "interests"),
+        left: ("work", "volunteer", "projects", "publications"),
         right: (
           "focus-areas",
           "skills",
@@ -370,6 +369,7 @@
           "education",
           "certificates",
           "awards",
+          "interests",
         ),
       ),
       "references",

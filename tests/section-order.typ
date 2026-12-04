@@ -1,7 +1,7 @@
 // `preferences.layout` controls which sections render in which column,
 // or across the page, and in what order.
-// Sections are placeable in either column; section renderers are
-// width-agnostic so they adapt to wherever they land.
+// Sections are placeable in either column or across the page; section
+// renderers are width-agnostic so they adapt to wherever they land.
 //
 // Six documents exercise the API surface:
 //   1. Reversed right-column order, through the deprecated
@@ -183,7 +183,8 @@
     // default left-aligned header text keeps every line starting at
     // a consistent edge regardless of the photo position.
     photo-position: left,
-    // Side-panel sections take the narrow left column.
+    // Side-panel sections take the narrow left column; experience and
+    // publications the wide right one.
     layout: (
       (
         left: (

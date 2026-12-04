@@ -73,8 +73,8 @@
 }
 #let _icon-names = _icon-table(_enum-rule(_icon-glyphs.keys()))
 
-// A column's section keys; a bare string (`"work"`) is the common
-// slip for `("work",)`.
+// A section list's keys: a column, or one side of a `layout` row; a
+// bare string (`"work"`) is the common slip for `("work",)`.
 #let _column-sections(name, v) = {
   _check(name, v, _list-rule(
     (str,),
@@ -105,7 +105,9 @@
       for (side, keys) in row { _column-sections(row-name + "." + side, keys) }
     }
   }
-  let keys = v.map(row => if type(row) == str { row } else { row.values() })
+  let keys = v.map(row => if type(row) == str { (row,) } else {
+    row.values()
+  })
   let twice = _group-by(keys.flatten(), k => k)
     .pairs()
     .filter(((_, ks)) => ks.len() > 1)

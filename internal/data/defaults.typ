@@ -8,7 +8,7 @@
 
 #let _default-labels = toml("labels-en.toml")
 // The default split row: every section in its spec's column.
-#let _columns = (
+#let _default-columns = (
   left: _keys-for-column("left"),
   right: _keys-for-column("right"),
 )
@@ -58,11 +58,11 @@
   column-ratio: 0.65,
   // Deprecated (#239): one split row of `layout` (`_resolved-layout`).
   // Resolved prefs keep them, but only `layout` places the sections.
-  left-column-sections: _columns.left,
-  right-column-sections: _columns.right,
+  left-column-sections: _default-columns.left,
+  right-column-sections: _default-columns.right,
   // The page's rows, top to bottom: a split row, `(left: .., right:
   // ..)`; a section key alone is one across the page.
-  layout: (_columns,),
+  layout: (_default-columns,),
   // Footer.
   page-footer: none,
   last-modified-footer: false,

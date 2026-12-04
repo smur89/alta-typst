@@ -87,9 +87,8 @@
   _header(cv, ctx)
   _intro(cv, ctx)
   // Renderers are width-agnostic, so any section fits either column,
-  // or the full width.
+  // or the full width, as a row with no right side draws.
   let render(key) = (_renderers.at(key))(sections.at(key), ctx)
-  // A row with no right side draws full width.
   for row in ctx.prefs.layout {
     _columns(
       row.left.map(render),
