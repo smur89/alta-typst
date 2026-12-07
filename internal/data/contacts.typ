@@ -13,7 +13,9 @@
 // without missing-key guards.
 #let _resolve-link-config(value) = {
   let all-channels(v) = _contact-channels.fold((:), (acc, c) => acc + ((c): v))
-  if type(value) == bool { all-channels(value) } else {
+  if type(value) == bool {
+    all-channels(value)
+  } else {
     all-channels(true) + value
   }
 }
@@ -128,7 +130,9 @@
   // The CV's translations (`_translations`): one entry, each language
   // linked to its CV and a fact of its own, so `join-facts` puts the
   // theme's facts separator between them.
-  let lang(t) = if link-config.translations { link(t.url, t.language) } else {
+  let lang(t) = if link-config.translations {
+    link(t.url, t.language)
+  } else {
     t.language
   }
   let translation-entry = (

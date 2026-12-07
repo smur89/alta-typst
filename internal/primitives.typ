@@ -193,7 +193,9 @@
 #let _top-margin() = {
   let margin = page.margin
   let top = if type(margin) == dictionary { margin.top } else { margin }
-  if top == auto { calc.min(page.width, page.height) * 2.5 / 21 } else {
+  if top == auto {
+    calc.min(page.width, page.height) * 2.5 / 21
+  } else {
     let rel = top + 0% // a plain length or ratio, as a relative
     rel.length.to-absolute() + rel.ratio * page.height
   }
@@ -224,7 +226,9 @@
     }
     v(gap * text.size)
   }
-  if here().position().y < _top-margin() + clearance { at-top(body) } else {
+  if here().position().y < _top-margin() + clearance {
+    at-top(body)
+  } else {
     body
   }
 }
@@ -287,7 +291,9 @@
 
 // `body` linked to `dest` when it's present, so an empty `url` never
 // becomes a dead link.
-#let _link-if(dest, body) = if _present(dest) { link(dest, body) } else {
+#let _link-if(dest, body) = if _present(dest) {
+  link(dest, body)
+} else {
   body
 }
 

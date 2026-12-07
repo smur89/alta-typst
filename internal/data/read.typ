@@ -18,12 +18,20 @@
     .pairs()
     .map(((k, x)) => (
       _kebab(k),
-      if k == "identifiers" { x } else if k == "custom" {
+      if k == "identifiers" {
+        x
+      } else if k == "custom" {
         _map-at(x, "altacv", _kebab-fields)
-      } else { _kebab-fields(x) },
+      } else {
+        _kebab-fields(x)
+      },
     ))
     .to-dict()
-} else if type(v) == array { v.map(_kebab-fields) } else { v }
+} else if type(v) == array {
+  v.map(_kebab-fields)
+} else {
+  v
+}
 
 // A bare-string `basics.image` as a `path` from `internal/`, where it
 // has always resolved, so the standalone header and the template's

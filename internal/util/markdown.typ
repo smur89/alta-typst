@@ -41,7 +41,11 @@
       not text.slice(0, m.start).ends-with(_word-char)
         and not text.slice(m.end).starts-with(_word-char)
     )
-    if star != none { emph(star) } else if at-edge { emph(under) } else {
+    if star != none {
+      emph(star)
+    } else if at-edge {
+      emph(under)
+    } else {
       m.text
     }
   },
@@ -64,11 +68,15 @@
     _literal,
     m => {
       let (escaped, code, label, url) = m.captures
-      if escaped != none { escaped } else if code != none {
+      if escaped != none {
+        escaped
+      } else if code != none {
         raw(code)
       } else if url.match(_safe-url) != none {
         [#link(url, _marked(label))<alta-internal-markdown-link>]
-      } else { _marked(label) }
+      } else {
+        _marked(label)
+      }
     },
     _marked,
   )

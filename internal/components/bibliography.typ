@@ -11,7 +11,9 @@
 // separator; `none` when there are none.
 #let _author-names(theme, authors) = (
   authors
-    .map(a => if a.owner { (theme.treatment.owner)(a.name) } else {
+    .map(a => if a.owner {
+      (theme.treatment.owner)(a.name)
+    } else {
       a.name
     })
     .join(theme.separator.items)

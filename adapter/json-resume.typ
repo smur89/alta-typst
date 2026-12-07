@@ -196,7 +196,9 @@
     ((code, items)) => {
       let heading = if code in labels.publication-types {
         labels.publication-types.at(code)
-      } else { adapter.entry-type(items.first()) }
+      } else {
+        adapter.entry-type(items.first())
+      }
       let name = prefs.publication-icons.at(code, default: "file")
       [== #_icon-heading(name, heading)]
       items.map(p => _publication(p, ctx)).join()
@@ -222,7 +224,9 @@
       g.keywords,
       level: if ctx.prefs.skill-level-display == "text" {
         if level != none [#level]
-      } else { adapter.custom(g, "rating", default: level) },
+      } else {
+        adapter.custom(g, "rating", default: level)
+      },
       max: ctx.prefs.max-rating,
     )
   },
@@ -398,7 +402,9 @@
     images: prefs.header-images,
     photo-size: prefs.photo-size,
     photo-shape: prefs.photo-shape,
-    qr: if prefs.qr-code == auto { _field(basics, "url") } else {
+    qr: if prefs.qr-code == auto {
+      _field(basics, "url")
+    } else {
       prefs.qr-code
     },
     uppercase: prefs.uppercase-name,

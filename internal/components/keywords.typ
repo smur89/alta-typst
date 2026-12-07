@@ -36,7 +36,9 @@
     let keywords = group.keywords
     let indent = measure(label).width
     block(above: 0pt, below: row-gap, par(
-      hanging-indent: if indent > indent-max * size.width { 0pt } else {
+      hanging-indent: if indent > indent-max * size.width {
+        0pt
+      } else {
         indent
       },
       leading: row-gap,

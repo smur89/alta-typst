@@ -11,15 +11,27 @@
 #import "_plain.typ": plain
 // Bold as `*…*`, emphasis and code as their text, a link as
 // `label<url>`, so a check pins each mark.
-#let shape(c) = if type(c) == str { c } else if c.func() == emph {
+#let shape(c) = if type(c) == str {
+  c
+} else if c.func() == emph {
   "_" + shape(c.body) + "_"
-} else if c.func() == strong { "*" + shape(c.body) + "*" } else if (
+} else if c.func() == strong {
+  "*" + shape(c.body) + "*"
+} else if (
   c.func() == raw
-) { "`" + c.text + "`" } else if c.func() == link {
+) {
+  "`" + c.text + "`"
+} else if c.func() == link {
   shape(c.body) + "<" + c.dest + ">"
-} else if c.has("children") { c.children.map(shape).join() } else if c.has(
+} else if c.has("children") {
+  c.children.map(shape).join()
+} else if c.has(
   "child",
-) { shape(c.child) } else { plain(c) }
+) {
+  shape(c.child)
+} else {
+  plain(c)
+}
 
 // Marks.
 #assert.eq(

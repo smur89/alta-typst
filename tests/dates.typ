@@ -84,7 +84,9 @@
 #alta(base-cv, preferences: (
   date-format: parts => {
     if parts.month == none { return str(parts.year) }
-    let mm = if parts.month < 10 { "0" + str(parts.month) } else {
+    let mm = if parts.month < 10 {
+      "0" + str(parts.month)
+    } else {
       str(parts.month)
     }
     str(parts.year) + "/" + mm

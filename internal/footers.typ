@@ -38,7 +38,9 @@
 // `none` with no CV placed.
 #let _placed-cv() = {
   let before = query(selector(<alta-cv>).before(here()))
-  if before != () { before.last() } else {
+  if before != () {
+    before.last()
+  } else {
     query(<alta-cv>).at(0, default: none)
   }
 }
@@ -62,7 +64,9 @@
     return if cv-scope == scope { details } else { details + label-details }
   }
   (
-    owner: if document.author != () { document.author.join(", ") } else {
+    owner: if document.author != () {
+      document.author.join(", ")
+    } else {
       document.title
     },
     last-modified: none,
@@ -80,7 +84,9 @@
   } else {
     let details = if args.date != none {
       details + (last-modified: args.date)
-    } else { details }
+    } else {
+      details
+    }
     if details.last-modified != none {
       _part("footer", _updated-footer(
         details.last-modified-label,
@@ -98,7 +104,9 @@
 // the theme where it's read. The args ride in a closure rather than a
 // `metadata`, which would stay in the drawn footer for
 // `query(metadata)` to find on every page.
-#let _footer-mark(args) = [#layout(size => if size == none { args } else {
+#let _footer-mark(args) = [#layout(size => if size == none {
+  args
+} else {
   _draw-footer(
     args,
     args.at("theme", default: _theme()),

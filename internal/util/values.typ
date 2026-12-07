@@ -80,7 +80,9 @@
         if type(v) == dictionary
           and type(base.at(k, default: none)) == dictionary {
           _deep-merge(base.at(k), v)
-        } else { v },
+        } else {
+          v
+        },
       ))
       .to-dict()
 )
@@ -100,7 +102,9 @@
   // pulling its neighbours together, as nothing.
   if it.func() == h {
     let a = it.amount
-    let gap = if type(a) == fraction { a > 0fr } else {
+    let gap = if type(a) == fraction {
+      a > 0fr
+    } else {
       let r = 0% + 0pt + a
       r.ratio > 0% or r.length.abs > 0pt or r.length.em > 0
     }

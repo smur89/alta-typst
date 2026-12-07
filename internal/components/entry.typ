@@ -43,7 +43,9 @@
       theme.type.title.size * text.size,
       facts,
     )
-  } else { (facts, text.size, none) }
+  } else {
+    (facts, text.size, none)
+  }
   // A line's height runs from its top edge (the cap height, or an
   // icon's top when taller) to its baseline. Every row sets its
   // baseline that far down from the taller of its text's capitals and
@@ -82,7 +84,9 @@
       )
     })
   if rows.len() == 0 { return }
-  let below = if title == none or rows.len() > 1 { facts-below } else {
+  let below = if title == none or rows.len() > 1 {
+    facts-below
+  } else {
     theme.subheading.entry.below
   }
   _subheading-block(
@@ -98,7 +102,9 @@
       } else {
         (
           row.left,
-          if own-line { pad(left: side-indent, row.side) } else {
+          if own-line {
+            pad(left: side-indent, row.side)
+          } else {
             align(right, row.dropped)
           },
         )

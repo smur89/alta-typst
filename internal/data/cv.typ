@@ -204,7 +204,9 @@
 // break (`type: "career-break"`, in any case), which has none.
 #let _work-title(entry, label) = {
   let type = _entry-type(entry)
-  if type != none and lower(type) == "career-break" { label } else {
+  if type != none and lower(type) == "career-break" {
+    label
+  } else {
     _field(entry, "position")
   }
 }
@@ -236,7 +238,9 @@
     let type = _entry-type(item)
     let group = if type == none { untyped } else { key(type) }
     let i = acc.position(((g, _)) => g == group)
-    if i == none { acc + ((group, (item,)),) } else {
+    if i == none {
+      acc + ((group, (item,)),)
+    } else {
       let (_, members) = acc.at(i)
       acc.slice(0, i) + ((group, members + (item,)),) + acc.slice(i + 1)
     }
@@ -267,7 +271,9 @@
       if group == none { item } else { group.at("name", default: item) }
     } else if type(item) == dictionary {
       item.at("name", default: none)
-    } else { item })
+    } else {
+      item
+    })
     .filter(_present)
     .dedup()
 }

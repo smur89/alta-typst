@@ -133,7 +133,9 @@
             .map(((i, entry)) => entry + ga.at(i, default: (:)))
         } else if type(ga) == dictionary {
           cv.at(key, default: (:)) + ga
-        } else { ga },
+        } else {
+          ga
+        },
       ))
       .to-dict()
 )
