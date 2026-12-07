@@ -23,7 +23,9 @@
         "(?m)^#import\\s+\"[^\"]*\"\\s*(?:as\\s+([\\w-]+)|:\\s*(\\([^)]*\\)|[^\\n]+))",
       ),
     )
-    .map(m => if m.captures.at(0) != none { (m.captures.at(0),) } else {
+    .map(m => if m.captures.at(0) != none {
+      (m.captures.at(0),)
+    } else {
       m
         .captures
         .at(1)

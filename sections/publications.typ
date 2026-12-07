@@ -48,7 +48,9 @@
       // An unknown code's entries all share a string `type`, so print
       // the first as written. Not `default:`, which is evaluated even
       // when the key exists.
-      let heading = if code in headings { headings.at(code) } else {
+      let heading = if code in headings {
+        headings.at(code)
+      } else {
         items.first().type
       }
       _icon-heading(group-icon, heading)

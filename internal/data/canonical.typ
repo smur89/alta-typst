@@ -21,7 +21,9 @@
 // JSON Resume's prose fields, where its inline Markdown is read (1.8.0),
 // by section: every `summary`, work's and projects' `highlights`, and
 // projects' `description`. Elsewhere marks stay as written.
-#let _markdown-list(v) = if type(v) == array { v.map(_inline-markdown) } else {
+#let _markdown-list(v) = if type(v) == array {
+  v.map(_inline-markdown)
+} else {
   v
 }
 #let _markdown-fields = (
@@ -85,7 +87,9 @@
     ))
     .map(k => (k, obj.at(k)))
     .to-dict()
-  if lifted.len() == 0 { obj } else {
+  if lifted.len() == 0 {
+    obj
+  } else {
     let custom = _dict-or-empty(obj.at("custom", default: none))
     obj + (custom: custom + (altacv: ns + lifted))
   }
@@ -93,14 +97,18 @@
 
 #let _alias-summary(entry) = {
   let description = entry.at("description", default: none)
-  if _field(entry, "summary") != none or description == none { entry } else {
+  if _field(entry, "summary") != none or description == none {
+    entry
+  } else {
     entry + (summary: description)
   }
 }
 
 // `" talk "` groups with `talk`; an all-space `type` becomes untyped.
 // After `_lenient-fields`, so a `type` is a non-empty string.
-#let _trim-type(entry) = if "type" not in entry { entry } else {
+#let _trim-type(entry) = if "type" not in entry {
+  entry
+} else {
   entry + (type: _entry-type(entry))
 }
 
@@ -114,7 +122,9 @@
 // Non-dictionary entries are left for the shape checks to report.
 #let _map-entries(cv, key, f) = {
   let entries = cv.at(key, default: none)
-  if type(entries) != array { cv } else {
+  if type(entries) != array {
+    cv
+  } else {
     cv + ((key): entries.map(e => if type(e) == dictionary { f(e) } else { e }))
   }
 }
@@ -181,7 +191,11 @@
     not prefs.references-available-on-request
       or type(refs) != array
       or refs.any(usable)
-  ) { cv } else { cv + (references: refs + ((availableOnRequest: true),)) }
+  ) {
+    cv
+  } else {
+    cv + (references: refs + ((availableOnRequest: true),))
+  }
 }
 
 // The CV's values in JSON Resume's forms, at any depth. `none` (JSON's
@@ -196,14 +210,18 @@
     .filter(((_, x)) => x != none)
     .map(((k, x)) => (k, _spec-values(x)))
     .to-dict()
-} else if type(v) == array { v.map(_spec-values) } else if (
+} else if type(v) == array {
+  v.map(_spec-values)
+} else if (
   type(v) == datetime and v.year() != none
 ) {
   v.display(
     "[year]-[month]-[day]"
       + if v.hour() != none { "T[hour]:[minute]:[second]" } else { "" },
   )
-} else { v }
+} else {
+  v
+}
 
 // `prefs` is the merged, validated preferences dict.
 #let _canonical-cv(cv, prefs) = (
@@ -239,7 +257,9 @@
       key,
       e => if "skills" in e {
         e + (skills: _entry-skills(e, groups))
-      } else { e },
+      } else {
+        e
+      },
     ))
   },
   _markdown-cv,
@@ -281,7 +301,9 @@
   name,
   default: name.replace(regex("[A-Z]"), m => "-" + lower(m.text)),
 )
-#let _kebab-keys(name) = table => if type(table) != dictionary { table } else {
+#let _kebab-keys(name) = table => if type(table) != dictionary {
+  table
+} else {
   _rekey(
     table,
     _kebab,
@@ -320,7 +342,9 @@
     // `publication-types.article` is set too.
     let articles = if "articles" in overrides {
       (article: overrides.articles)
-    } else { (:) }
+    } else {
+      (:)
+    }
     articles + _lowercase-table(types, "labels.publication-types")
   })
 }
@@ -347,7 +371,9 @@
 // so it becomes `top` or `bottom`. A string with no alignment passes
 // through for validation to name.
 // `v`'s value in `table` when it names one, else `v`.
-#let _named(table, v) = if type(v) == str and v in table { table.at(v) } else {
+#let _named(table, v) = if type(v) == str and v in table {
+  table.at(v)
+} else {
   v
 }
 
@@ -357,7 +383,9 @@
 } else {
   let at(key, default: none) = overrides.at(key, default: default)
   // Only the keys the caller set, so a missing one keeps its default.
-  let set-only(key, value) = if key in overrides { ((key): value) } else {
+  let set-only(key, value) = if key in overrides {
+    ((key): value)
+  } else {
     (:)
   }
   let position = if at("photo-position") == "center" {
@@ -365,7 +393,9 @@
       "image-stack-order",
       default: "above",
     ))
-  } else { _named(_alignments, at("photo-position")) }
+  } else {
+    _named(_alignments, at("photo-position"))
+  }
   (
     overrides
       + set-only("header-text-align", _named(
@@ -401,7 +431,9 @@
     _canonical-keys,
     of: array,
   ))
-} else { _named(_section-aliases, row) }
+} else {
+  _named(_section-aliases, row)
+}
 #let _canonical-layout(overrides) = {
   if type(overrides) != dictionary { return overrides }
   let set-lists = _column-lists.filter(k => k in overrides)
@@ -445,7 +477,11 @@
   let overrides = if (
     type(overrides) == dictionary
       and overrides.at("page-footer", default: none) == "auto"
-  ) { overrides + (page-footer: auto) } else { overrides }
+  ) {
+    overrides + (page-footer: auto)
+  } else {
+    overrides
+  }
   // `publication-icons` is lowercased with its deprecated sources below.
   let overrides = _preference-tables
     .filter(t => t != "publication-icons")
@@ -461,7 +497,9 @@
     )
     let from-label = if type(label-icons) == dictionary {
       _lowercase-table(label-icons, "labels.publication-icons")
-    } else { (:) }
+    } else {
+      (:)
+    }
     (
       _legacy-publication-icons
         + from-label

@@ -25,7 +25,9 @@
     org: org,
     date: str(2024 - i) + " – " + str(2025 - i),
     location: "Dublin, Ireland",
-    keywords: if calc.rem(i, 3) == 0 { ("Scala", "Kafka", "AWS") } else {
+    keywords: if calc.rem(i, 3) == 0 {
+      ("Scala", "Kafka", "AWS")
+    } else {
       ()
     },
   )[

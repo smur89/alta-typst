@@ -19,7 +19,9 @@
 // `auto` reads `basics.url`, which `_read-cv` has checked is set.
 #let _resolve-qr-url(qr-code, basics) = if qr-code == auto {
   basics.url
-} else { qr-code }
+} else {
+  qr-code
+}
 
 // The name is `basics.name`, else the document's title, else none, as
 // the template's mapping reads it (`adapter/json-resume.typ`). In
