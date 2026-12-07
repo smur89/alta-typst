@@ -38,7 +38,9 @@
   } else {
     prefs.layout.map(row => if type(row) == str {
       (left: (row,), right: ())
-    } else { row })
+    } else {
+      row
+    })
   }
   prefs + (layout: rows)
 }
@@ -56,7 +58,9 @@
   // A non-string `labels.lang` has no translation; validation names it.
   let translation = if type(lang) == str {
     _translations.at(lang, default: (:))
-  } else { (:) }
+  } else {
+    (:)
+  }
   let layers = layers
     .pos()
     .map(layer => _canonical-labels(_kebab-keys("labels")(layer)))

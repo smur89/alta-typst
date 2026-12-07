@@ -37,7 +37,9 @@
     if key in tables {
       _check-type(name + "." + key, value, (dictionary,), "a dictionary")
       default + value
-    } else { value }
+    } else {
+      value
+    }
   }
   defaults + overrides.pairs().map(((k, v)) => (k, merge-key(k, v))).to-dict()
 }
@@ -50,7 +52,9 @@
 #let _is-margin-side(v) = type(v) in (length, ratio, relative) or v == auto
 #let _is-margin(v) = if type(v) == dictionary {
   v.values().all(_is-margin-side)
-} else { _is-margin-side(v) }
+} else {
+  _is-margin-side(v)
+}
 
 // A named formatter, a bracketed template (its tokens are left to
 // `_apply-date-template`), or a closure.
@@ -115,12 +119,16 @@
       (str, dictionary),
       "a section key (e.g. \"publications\") or a split row (e.g. (left: (\"work\",), right: (\"skills\",)))",
     )
-    if type(row) == str { _column-sections(row-name, (row,)) } else {
+    if type(row) == str {
+      _column-sections(row-name, (row,))
+    } else {
       _check-keys(row-name, row, ("left", "right"))
       for (side, keys) in row { _column-sections(row-name + "." + side, keys) }
     }
   }
-  let keys = v.map(row => if type(row) == str { (row,) } else {
+  let keys = v.map(row => if type(row) == str {
+    (row,)
+  } else {
     row.values()
   })
   let twice = _group-by(keys.flatten(), k => k)
@@ -232,7 +240,9 @@
 #let _check-preference(key, value, name: auto) = {
   let rule = _preference-rules.at(key)
   let name = if name == auto { key } else { name }
-  if type(rule) == function { rule(name, value) } else if rule != none {
+  if type(rule) == function {
+    rule(name, value)
+  } else if rule != none {
     _check(name, value, rule)
   }
 }

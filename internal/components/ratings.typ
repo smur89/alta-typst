@@ -54,7 +54,11 @@
   }))
   range(1, max + 1)
     .map(i => dot(
-      if value >= i { "full" } else if value > i - 1 { "half" } else {
+      if value >= i {
+        "full"
+      } else if value > i - 1 {
+        "half"
+      } else {
         "empty"
       },
     ))
@@ -95,7 +99,9 @@
 // `fallback` text in their place: a skill level's mark.
 #let _rating-mark(value, max, fallback: none) = if value != none {
   _rating-dots(value, max)
-} else { fallback }
+} else {
+  fallback
+}
 
 // The label's rating as dots on a scale of `max` or, with no `value`,
 // the `fallback` text in their place.

@@ -66,7 +66,9 @@
       if part == none { drawn } else { _part(part, drawn) }
     }),
   )))
-  if alt == none { pdf.artifact(mark) } else {
+  if alt == none {
+    pdf.artifact(mark)
+  } else {
     box(_alt-figure(mark, alt))
   }
   h(if gap == auto { theme.icon.gap * text.size } else { gap })

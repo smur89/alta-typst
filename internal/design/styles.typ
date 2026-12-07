@@ -21,7 +21,9 @@
 // a FontAwesome glyph is drawn to, #211), drawn shapes centre on the
 // x-height, measured in context so they line up whatever the font,
 // size or neighbours.
-#let _inline(body, to: "x-height") = if to == "baseline" { body } else {
+#let _inline(body, to: "x-height") = if to == "baseline" {
+  body
+} else {
   context {
     let height = measure(body).height
     let reference = measure(text(
@@ -224,7 +226,9 @@
   show heading.where(level: 2).or(heading.where(level: 3)): it => {
     let entry = it.at("label", default: none) == <alta-internal-entry>
     if it.level == 3 and not entry { return it }
-    let (role, part) = if entry { (subheading.entry, "entry-title") } else {
+    let (role, part) = if entry {
+      (subheading.entry, "entry-title")
+    } else {
       (subheading.group, "group-title")
     }
     _subheading-block(role, 1em / ty.title.size, _part(part, it.body))

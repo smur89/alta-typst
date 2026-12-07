@@ -112,7 +112,9 @@
   _check-basics-location(basics, "basics-contacts() location", maps-provider)
   let profile-icons = (
     _network-icons
-      + if icons == auto { (:) } else {
+      + if icons == auto {
+        (:)
+      } else {
         icons.pairs().map(((k, v)) => (lower(k), v)).to-dict()
       }
   )
@@ -219,7 +221,9 @@
 /// -> dictionary
 #let language(cv) = if text.lang == "en" and text.region == none {
   _cv-language(cv)
-} else { (:) }
+} else {
+  (:)
+}
 
 /// A CV's `meta.translations` as the contact bar shows them, for
 /// `basics-contacts(translations: ..)`: each with a `language` (its

@@ -82,15 +82,21 @@
 
 // A token of `default`'s kind: a colour, a positive number, strings as
 // many as its own (the citation's issue brackets), or a string.
-#let _kind-rule(default) = if type(default) == color { _colour-rule } else if (
+#let _kind-rule(default) = if type(default) == color {
+  _colour-rule
+} else if (
   type(default) in (int, float)
-) { _positive-number-rule } else if type(default) == array {
+) {
+  _positive-number-rule
+} else if type(default) == array {
   let (is-strings, _) = _list-rule((str,), "")
   (
     v => is-strings(v) and v.len() == default.len(),
     "an array of " + str(default.len()) + " strings",
   )
-} else { _type-rule((str,), "a string") }
+} else {
+  _type-rule((str,), "a string")
+}
 
 #let _token-rule(path, default) = _token-rules.at(
   path.first(),
@@ -109,7 +115,9 @@
     let default = defaults.at(key)
     if type(default) == dictionary {
       _check-tokens(v, default, prefix, path: at)
-    } else { _check(name(at), v, _token-rule(at, default)) }
+    } else {
+      _check(name(at), v, _token-rule(at, default))
+    }
   }
 }
 

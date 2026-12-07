@@ -167,7 +167,9 @@
         period: if type(date) == array {
           let (start, end) = date
           _date-sides(start, end, d => d, labels.present)
-        } else { (date,) },
+        } else {
+          (date,)
+        },
         location: if type(location) == array { location } else { (location,) },
         details: details,
         summary: summary,
@@ -186,9 +188,13 @@
 // homepage (`link`) nothing, their text saying what they are.
 #let _contact-alt(icon, labels) = if icon == "location" {
   labels.location
-} else if icon == "language" { labels.translations } else if (
+} else if icon == "language" {
+  labels.translations
+} else if (
   icon in _network-icons and icon != "link"
-) { icon }
+) {
+  icon
+}
 
 /// One contact-bar entry for `cv-header`: an icon, its text, and an
 /// optional link.
@@ -305,7 +311,9 @@
         .map(row => row.map(c => (
           c
             + (
-              alt: if c.alt == auto { _contact-alt(c.icon, labels) } else {
+              alt: if c.alt == auto {
+                _contact-alt(c.icon, labels)
+              } else {
                 c.alt
               },
             )
@@ -450,7 +458,9 @@
         name: name,
         keywords: keywords,
         mark: _rating-mark(
-          if numeric { level } else {
+          if numeric {
+            level
+          } else {
             _term-rating(level, _skill-levels, max)
           },
           max,
@@ -490,7 +500,9 @@
   // run together.
   if ratio == 1 or right == none {
     (left, right).filter(c => c != none).join(parbreak())
-  } else { _columns((left,), (right,), ratio) }
+  } else {
+    _columns((left,), (right,), ratio)
+  }
 }
 
 /// A labelled line: "Music: Trad, Jazz". The label in the theme's

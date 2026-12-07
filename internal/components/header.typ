@@ -176,7 +176,9 @@
       "The header's images (`header-images`, or cv-header()'s `images`) don't place the photo: add `auto` where it goes, e.g. (left: (auto,), right: (image(\"logo.svg\", alt: \"Acme\"),)), or remove the photo.",
     )
   }
-  let draw(items) = items.map(i => if i == auto { photo } else {
+  let draw(items) = items.map(i => if i == auto {
+    photo
+  } else {
     _logo(i, height)
   })
   let qr = if qr == none { () } else { (qr,) }
@@ -237,9 +239,13 @@
     )
   } else {
     // A side `photo-position` is the photo alone on that side.
-    let images = if images != none { images } else if photo-position == left {
+    let images = if images != none {
+      images
+    } else if photo-position == left {
       (left: (auto,))
-    } else { (right: (auto,)) }
+    } else {
+      (right: (auto,))
+    }
     _side-layout(header-text, theme, _header-sides(
       images,
       photo,
