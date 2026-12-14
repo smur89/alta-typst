@@ -162,16 +162,17 @@ jobs:
           echo "PKG_VERSION=${PKG_VERSION}" >> "${GITHUB_ENV}"
 
       - name: Validate package
-        # The tool must run from the `packages` subdir. The image has
-        # HOME=/, so its Typst looks for the package cache at
-        # /.cache/typst/packages.
+        # `--package-path` points the spec at the staged directory: the
+        # tool no longer resolves it relative to the working directory.
+        # The image has HOME=/, so its Typst looks for the package cache
+        # at /.cache/typst/packages.
         run: |
           docker run --rm \
             -v /tmp/pkg-check:/data \
             -v "$PWD/.typst-cache":/.cache/typst/packages:ro \
-            --workdir /data/packages \
             ${PCHECK_IMAGE} \
-            check @preview/${PACKAGE_NAME}:${PKG_VERSION}
+            check --package-path /data/packages \
+              @preview/${PACKAGE_NAME}:${PKG_VERSION}
 
   # release-please-config.json bumps typst.toml's `package.version`
   # as an extra-file, keeping it in lockstep with the tag.
