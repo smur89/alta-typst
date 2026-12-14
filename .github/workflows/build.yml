@@ -140,7 +140,7 @@ jobs:
       contents: read
     env:
       # Pinned so a checker update can't flip the verdict on the same source.
-      PCHECK_IMAGE: ghcr.io/typst/package-check:0.7.0
+      PCHECK_IMAGE: ghcr.io/typst/package-check:0.8.0
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -162,16 +162,17 @@ jobs:
           echo "PKG_VERSION=${PKG_VERSION}" >> "${GITHUB_ENV}"
 
       - name: Validate package
-        # The tool must run from the `packages` subdir. The image has
-        # HOME=/, so its Typst looks for the package cache at
-        # /.cache/typst/packages.
+        # `--package-path` points the spec at the staged directory: the
+        # tool no longer resolves it relative to the working directory.
+        # The image has HOME=/, so its Typst looks for the package cache
+        # at /.cache/typst/packages.
         run: |
           docker run --rm \
             -v /tmp/pkg-check:/data \
             -v "$PWD/.typst-cache":/.cache/typst/packages:ro \
-            --workdir /data/packages \
             ${PCHECK_IMAGE} \
-            check @preview/${PACKAGE_NAME}:${PKG_VERSION}
+            check --package-path /data/packages \
+              @preview/${PACKAGE_NAME}:${PKG_VERSION}
 
   # release-please-config.json bumps typst.toml's `package.version`
   # as an extra-file, keeping it in lockstep with the tag.

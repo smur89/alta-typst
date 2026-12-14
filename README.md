@@ -90,7 +90,7 @@ Load a JSON Resume file with [gairm-import](https://typst.app/universe/package/g
 #import "@preview/altacv:1.11.0": alta, altacv
 ```
 <!-- x-release-please-end -->
-```typst
+```typst no-run
 #import "@preview/gairm-import:1.0.0": parse, schema-from-json-schema
 
 #show: altacv.with()
@@ -103,7 +103,7 @@ JSON Resume's schema leaves its objects open, so a misspelt key such as `positon
 
 Both routes take the same data: anything the dict holds, altacv's [extensions](docs/reference.md#extensions) included, a `resume.json` can too. Typst can't load a photo from a JSON string (a bare path resolves inside the package), so set it from your own file:
 
-```typst
+```typst no-run
 #let cv = parse(schema, path("resume.json"))
 #alta(cv + (basics: cv.basics + (image: path("photo.jpg"))))
 ```
@@ -116,7 +116,7 @@ Settings layer in order: the template's theme, then your `set` and `show` rules 
 
 The template's `theme` picks the look. The built-in themes are `themes.teal` (the default), `navy`, `crimson`, `forest`, `plum`, `charcoal`, `altacv`, `rust`, `bauhaus`, `riso`, `phosphor` and `catppuccin`. A theme is a dict of [tokens](docs/reference.md#theme-tokens): colour roles, the font, the type sizes and weights, the spacing and the separators. A theme of your own sets only what it changes; the rest is the default theme's:
 
-```typst
+```typst no-run
 #show: altacv.with(theme: (
   font: "Libertinus Serif",
   type: (headline: (size: 1.2)),  // section titles
@@ -141,7 +141,7 @@ Groups are level-2 headings and entry titles one level below their section or gr
 
 `layout` lists the page's rows, top to bottom. `(left: .., right: ..)` is a stretch in two columns, the left taking `column-ratio` of the width, and a section key on its own spans the full width. A section in no row isn't drawn. By default one two-column row holds every section, the long-form ones (experience, volunteering, projects, publications) in the wide left column. To put the side panel on the narrow left, with publications across the page below:
 
-```typst
+```typst no-run
 #alta(cv, preferences: (
   column-ratio: 0.35,
   layout: (
@@ -164,7 +164,7 @@ The contact bar shows `basics.email`, `phone`, `location`, `url` and `profiles`,
 
 For more images beside the text, such as an employer's or a university's logo, `header-images` lists each side's images in page order. `auto` is the photo, and any other image is drawn uncropped at the photo's height. It places the photo too, so it replaces `photo-position`, and a photo that no side lists panics rather than vanishing. The QR code takes the side without the photo, at the page's edge:
 
-```typst
+```typst no-run
 #alta(cv, preferences: (
   header-images: (
     left: (auto,),
@@ -177,7 +177,7 @@ For more images beside the text, such as an employer's or a university's logo, `
 
 Every string the template prints is a label, and the labels follow the document's language, set with Typst's own rule after the show line: `#set text(lang: "ga")`. The language also drives hyphenation, smart quotes and the PDF's language tag. A CV whose `meta.language` names its language (`"ga"`) is drawn in it when you haven't set one, though only the document's own rule tags the PDF. English and Irish are built in ([a CV in Irish](https://github.com/smur89/alta-typst/blob/v1.11.0/examples/example-ga.typ) <!-- x-release-please-version -->); any other language keeps the English labels. Override any of them for the whole document with the template's `labels`:
 
-```typst
+```typst no-run
 #show: altacv.with(labels: (
   work: "Berufserfahrung",
   present: "Heute",
@@ -267,7 +267,7 @@ Inside the template, `alta(cv)` draws the CV with [`adapter/json-resume.typ`](ht
 #import "@preview/altacv:1.11.0": altacv
 ```
 <!-- x-release-please-end -->
-```typst
+```typst no-run
 // cv.typ, continued
 #import "@preview/gairm-import:1.0.0": parse, schema-from-json-schema
 #import "json-resume.typ": resume
