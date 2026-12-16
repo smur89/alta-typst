@@ -12,7 +12,7 @@
 
 <!-- Relative path so the preview tracks the codebase: GitHub renders the README from main, Universe from the package version's snapshot. examples/ ships in the typst/packages submission but is `exclude`d from the compiler bundle (see typst.toml). -->
 <p align="center">
-  <img alt="Animated preview: one CV in each built-in theme, each with a different layout" src="examples/preview.webp" width="420">
+  <img alt="Animated preview: one CV in each built-in theme, each with a different layout" src="examples/preview.webp" width="480">
 </p>
 <p align="center"><sub>One CV in every built-in theme, each frame with a different layout: columns, photo position and shape, header alignment, date format, QR code, justified text, single column, a CV in Irish, and show rules restyling the ratings and keywords.</sub></p>
 
