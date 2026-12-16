@@ -204,6 +204,7 @@ Standalone `alta()` (deprecated, see the README's [Upgrading](../README.md#upgra
 | `leading` | 0.55 | Line spacing, in `em`. |
 | `separator` | `facts` `" · "`, `items` `", "`, `label` `": "`, `range` `" – "`, `keywords` `" · "` | Between groups of facts, between items in a group, after a label (`Music: Trad`), between two dates, and between an entry's keywords. |
 | `treatment` | `preamble` italic, `link` `emph`, `owner` `strong`, `label` `strong` | How a summary, a publication title, your name among authors and an interest's name stand out: a function of the content (`emph`, `strong`, `upper`, `underline`, `it => it` for none). The italic default sets the style rather than toggling it as `emph` does, so a show rule on the summary keeps its own style. |
+| `case` | `section` `"upper"` | A section title's case: `"upper"` capitals, `"lower"` lower case, `"small-caps"` small capitals (the label's capitals stay full size, its lower-case letters become capitals at 0.8em, in any font), `"title"` each word's initial a capital (`Work Experience`), `"sentence"` only the first word's (`Work experience`), `"as-is"` the label as written. Lower, title and sentence case lowercase the rest of each word, so an acronym (`AWS`) keeps its capitals only with `"as-is"`. |
 | `citation` | `issue` `("(", ")")`, `pages` `", "`, `source` `" "`, `page-range` `"–"` | The punctuation of `ACM 12(3), 45–67`. |
 
 ### Colour roles
