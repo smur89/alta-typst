@@ -170,18 +170,17 @@
       ),
   ),
 
-  // ── Frame 4 ─ crimson + photo left + logo and QR right + Irish ──
-  // Image swung to the left of the header, an employer's logo and a QR
-  // matrix on the right (`header-images`). Section columns swap
-  // emphasis (compact / support blocks lead, work and volunteer move
-  // right). In Irish (`in-irish`).
+  // ── Frame 4 ─ crimson + photo left + logo right + Irish ─────────
+  // Image swung to the left of the header, an employer's logo on the
+  // right (`header-images`), the two the same height. Section columns
+  // swap emphasis (compact / support blocks lead, work and volunteer
+  // move right). In Irish (`in-irish`).
   (
     cv: in-irish(cv),
     theme: themes.crimson,
     prefs: base
       + (
         header-images: (left: (auto,), right: (logo,)),
-        qr-code: auto,
         layout: (
           (
             left: (

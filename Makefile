@@ -25,7 +25,7 @@ export TYPST_IGNORE_SYSTEM_FONTS := true
 export TYPST_FONT_PATHS := $(FONT_PATHS)
 endif
 PPI       ?= 150 ## preview PNG resolution
-PREVIEW_PPI ?= 100 ## animated preview resolution (the README shows it at about this width)
+PREVIEW_PPI ?= 100 ## animated preview resolution (about twice the README's display width, sharp on HiDPI screens)
 PREVIEW_DELAY ?= 2500 ## animated preview: milliseconds per frame
 
 # Quantises PNGs in place to a 256-colour palette, about a third of the
