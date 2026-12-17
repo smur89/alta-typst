@@ -59,8 +59,10 @@
     (children.join(default: []), state)
   } else if it.func() == smartquote {
     // A single quote between letters is an apostrophe: the word
-    // continues.
-    (it, state + (in-word: state.in-word and not it.double))
+    // continues. `double` is unset in `#smartquote()`, which is
+    // double by default.
+    let double = it.at("double", default: true)
+    (it, state + (in-word: state.in-word and not double))
   } else if it.func() in _body-funcs {
     let (body, state) = _recase-content(fields.remove("body"), mode, state)
     ((it.func())(..fields, body), state)

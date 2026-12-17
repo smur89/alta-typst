@@ -30,3 +30,11 @@
 #assert.eq(recased.func(), strong)
 #assert.eq(recased.delta, 200)
 #assert.eq(recased.label, <x>)
+// `#smartquote()` leaves `double` unset, a double quote: it ends the
+// word. A single one between letters is an apostrophe: it doesn't.
+#let texts(body) = body.children.filter(c => c.func() == text).map(c => c.text)
+#assert.eq(texts(title-case([foo#smartquote()BAR])), ("Foo", "Bar"))
+#assert.eq(
+  texts(title-case([foo#smartquote(double: false)BAR])),
+  ("Foo", "bar"),
+)
