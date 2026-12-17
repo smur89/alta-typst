@@ -28,11 +28,13 @@
     "palettes",
     "publication",
     "rating",
+    "sentence-case",
     "skill-row",
     "styled-link",
     "tag",
     "term",
     "themes",
+    "title-case",
   ),
 )
 

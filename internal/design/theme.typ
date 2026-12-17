@@ -97,6 +97,11 @@
     owner: strong,
     label: strong,
   ),
+  // A section title's case: a function of the content, as a treatment
+  // is. E.g. Typst's `upper` (capitals), `lower` and `smallcaps`, `it => it`
+  // for the label as written, or the exported `title-case` and
+  // `sentence-case` (`util/case.typ`), which rewrite the text.
+  case: (section: upper),
   // CSS's size keywords.
   space: (
     xx-small: 0.15,
@@ -142,7 +147,7 @@
       above: sp.small,
       rule-gap: -0.7,
       below: sp.xx-small,
-      case: upper,
+      case: tokens.case.section,
       tracking: 0.04em,
     ),
     // Entry and group headings.

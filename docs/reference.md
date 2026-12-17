@@ -204,6 +204,7 @@ Standalone `alta()` (deprecated, see the README's [Upgrading](../README.md#upgra
 | `leading` | 0.55 | Line spacing, in `em`. |
 | `separator` | `facts` `" · "`, `items` `", "`, `label` `": "`, `range` `" – "`, `keywords` `" · "` | Between groups of facts, between items in a group, after a label (`Music: Trad`), between two dates, and between an entry's keywords. |
 | `treatment` | `preamble` italic, `link` `emph`, `owner` `strong`, `label` `strong` | How a summary, a publication title, your name among authors and an interest's name stand out: a function of the content (`emph`, `strong`, `upper`, `underline`, `it => it` for none). The italic default sets the style rather than toggling it as `emph` does, so a show rule on the summary keeps its own style. |
+| `case` | `section` `upper` | A section title's case: a function of the content. `upper`: all capitals (`WORK EXPERIENCE`); `lower`: all lowercase (`work experience`); `smallcaps`: small capitals (only in a font that has them: the default _Lato_ doesn't, and without them the lower-case letters show as they are); `title-case`: each word's initial capitalized (`Work Experience`); `sentence-case`: only the first word's initial capitalized (`Work experience`); `it => it` can be used to render the label as written in the input data; any arbitrary function `(title) => {modified-title}` can be supplied to customize the rendered style. **Note**: Lower, title and sentence case cause the rest of each word to be lower-cased, so acronyms, proper nouns and other words with intentional mixed casing (e.g. `GitHub`, `iOS`) lose their capitals; as this is usually undesired, you may want to input them in the desired case and use `it => it`. |
 | `citation` | `issue` `("(", ")")`, `pages` `", "`, `source` `" "`, `page-range` `"–"` | The punctuation of `ACM 12(3), 45–67`. |
 
 ### Colour roles
@@ -319,6 +320,7 @@ Every export has a doc comment, shown on hover in Tinymist and other Typst edito
 | `themes` | The built-in themes, by name, for `altacv.with(theme: ..)`. |
 | `maps-providers` | Map link templates for `maps-provider`. |
 | `avatar-placeholder` | A generic silhouette (SVG bytes) for `basics.image`. |
+| `title-case(body)`, `sentence-case(body)` | A string or content in title case (`Work Experience`) or sentence case (`Work experience`), its markup kept: values for the theme's [`case.section`](#theme-tokens), which Typst has no built-in for. |
 | `icon(name, size:, shift:, fill:, alt:)` | A glyph from the icon set: `book`, `calendar`, `cubes`, `email`, `file`, `flask`, `folder`, `language`, `laptop-code`, `location`, `microphone`, `newspaper`, `phone`, `terminal` and the profile networks. |
 | `adapter` | The readers for a mapping of your own ([below](#adapter)). |
 

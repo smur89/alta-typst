@@ -75,6 +75,10 @@
     "a function of the content (e.g. emph, strong, upper)",
   ),
   separator: _separator-rule,
+  case: _type-rule(
+    (function,),
+    "a function of the content (e.g. upper, lower, smallcaps, it => it)",
+  ),
   font-weight: _weight-rule,
   weight: _weight-rule,
   space: _space-rule,
