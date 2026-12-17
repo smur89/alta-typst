@@ -19,6 +19,7 @@
 #import "internal/design/presets.typ": palettes, themes
 #import "internal/primitives.typ": divider, name, styled-link, tag, term
 #import "internal/icons.typ": icon
+#import "internal/util/case.typ": sentence-case, title-case
 #import "internal/components/ratings.typ": rating
 #import "internal/blocks.typ": (
   contact, cv-columns, cv-header, entry, label-row, publication, skill-row,

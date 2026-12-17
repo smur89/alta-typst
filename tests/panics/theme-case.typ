@@ -1,4 +1,4 @@
-// expect: theme.case.section must be one of "upper", "lower", "small-caps", "title", "sentence", "as-is", got: "bold"
+// expect: theme.case.section must be a function of the content (e.g. upper, lower, smallcaps, it => it), got: "upper"
 #import "/lib.typ": altacv
 
-#show: altacv.with(theme: (case: (section: "bold")))
+#show: altacv.with(theme: (case: (section: "upper")))

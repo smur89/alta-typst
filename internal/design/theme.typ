@@ -12,7 +12,6 @@
 // the text they sit in. `em` roles follow their own text; `pt` and
 // `cm` lengths don't scale.
 
-#import "../util/case.typ": _recase
 #import "../util/values.typ": _deep-merge
 #import "presets/teal.typ"
 
@@ -50,28 +49,6 @@
   set text(style: "italic")
   body
 }
-
-// Small capitals drawn from the capitals: each run of lower-case
-// letters in capitals at 0.8em, the capitals as they are. Typst's
-// `smallcaps` takes the font's own small-caps glyphs and has no
-// fallback, and Lato has none, so it would change nothing.
-#let _small-caps(body) = {
-  show regex(`\p{Ll}+`.text): it => text(size: 0.8em, upper(it.text))
-  body
-}
-
-// The `case` tokens' values, each a function of the content. Capitals,
-// lower case and small capitals are styles, so they reach a show rule's
-// replacement of the part too; title and sentence case rewrite the text
-// (`util/case.typ`).
-#let _cases = (
-  upper: upper,
-  lower: lower,
-  small-caps: _small-caps,
-  title: body => _recase(body, "title"),
-  sentence: body => _recase(body, "sentence"),
-  as-is: _as-is,
-)
 
 #let _tokens = (
   // The family, or a fallback array of them. Must be installed on the
@@ -120,11 +97,11 @@
     owner: strong,
     label: strong,
   ),
-  // A section title's case, by name (`_cases`): `"upper"` capitals,
-  // `"lower"` lower case, `"small-caps"` small capitals, `"title"` each
-  // word's initial a capital, `"sentence"` the first word's only,
-  // `"as-is"` the label as written.
-  case: (section: "upper"),
+  // A section title's case: a function of the content, as a treatment
+  // is. E.g. Typst's `upper` (capitals), `lower` and `smallcaps`, `it => it`
+  // for the label as written, or the exported `title-case` and
+  // `sentence-case` (`util/case.typ`), which rewrite the text.
+  case: (section: upper),
   // CSS's size keywords.
   space: (
     xx-small: 0.15,
@@ -170,7 +147,7 @@
       above: sp.small,
       rule-gap: -0.7,
       below: sp.xx-small,
-      case: _cases.at(tokens.case.section),
+      case: tokens.case.section,
       tracking: 0.04em,
     ),
     // Entry and group headings.

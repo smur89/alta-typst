@@ -6,7 +6,7 @@
 #import "../util/checks.typ": (
   _check, _check-keys, _check-type, _list-rule, _type-rule,
 )
-#import "theme.typ": _cases, _tokens
+#import "theme.typ": _tokens
 
 // A family name, or a fallback list of names / `(name, covers)` dicts.
 // A dictionary entry is Typst's `(name: …, covers: …)`; a stray key,
@@ -75,9 +75,9 @@
     "a function of the content (e.g. emph, strong, upper)",
   ),
   separator: _separator-rule,
-  case: (
-    v => type(v) == str and v in _cases,
-    "one of " + _cases.keys().map(repr).join(", "),
+  case: _type-rule(
+    (function,),
+    "a function of the content (e.g. upper, lower, smallcaps, it => it)",
   ),
   font-weight: _weight-rule,
   weight: _weight-rule,

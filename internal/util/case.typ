@@ -80,3 +80,19 @@
   if body == none { return none }
   _recase-content(body, mode, (first: true, in-word: false)).first()
 }
+
+/// `body` in title case: each word's initial a capital, the rest lower
+/// case (`Work Experience`), its markup kept. For the theme's
+/// `case.section`: `altacv.with(theme: (case: (section: title-case)))`.
+///
+/// - body (str, content, none): The text to recase.
+/// -> str, content, none
+#let title-case(body) = _recase(body, "title")
+
+/// `body` in sentence case: only the first word's initial a capital,
+/// the rest lower case (`Work experience`), its markup kept. For the
+/// theme's `case.section`, as `title-case` is.
+///
+/// - body (str, content, none): The text to recase.
+/// -> str, content, none
+#let sentence-case(body) = _recase(body, "sentence")
