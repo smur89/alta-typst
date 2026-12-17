@@ -120,7 +120,7 @@ The template's `theme` picks the look. The built-in themes are `themes.teal` (th
 #show: altacv.with(theme: (
   font: "Libertinus Serif",
   type: (headline: (size: 1.2)),  // section titles
-  case: (section: "title"),       // Work Experience, not WORK EXPERIENCE
+  case: (section: it => it),      // Experience, not EXPERIENCE
   separator: (facts: " | "),
 ))
 ```
